@@ -1,5 +1,5 @@
 import React from 'react';
-import { PhoneFrame } from '../kit';
+import { PhoneFrame } from '../KkSystems/kit';
 
 /** Phone screens with captions: a swipe row on small screens, four across on large ones. */
 const PhoneRow = ({ app, screens }) => (
