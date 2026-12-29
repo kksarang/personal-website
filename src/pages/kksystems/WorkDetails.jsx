@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowRight, ExternalLink, CheckCircle2, Star, Briefcase, ShieldCheck } from 'lucide-react';
 import { portfolio } from '../../data/enitexaPortfolio';
+import { workGallery } from '../../data/enitexaShowcase';
+import { BrowserFrame, PhoneFrame } from '../../components/KkSystems/kit';
 import ProjectVisual from '../../components/KkSystems/ProjectVisual';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 
@@ -26,6 +28,7 @@ export default function WorkDetails() {
         );
     }
 
+    const gallery = workGallery[project.slug];
     const isFullStudy = Boolean(project.problem || project.solution);
     const primaryLink = project.playStore || (project.github && project.github !== '#' ? project.github : null);
     const quickSpecs = [
@@ -223,6 +226,22 @@ export default function WorkDetails() {
                     </section>
                 </aside>
             </div>
+
+            {gallery ? (
+                <section className="pt-20 sm:pt-28">
+                    <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">More screens</h2>
+                    <ul className={`mt-10 grid gap-x-8 gap-y-10 ${gallery.desktop ? 'md:grid-cols-2' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'}`}>
+                        {gallery.shots.map(([src, caption]) => (
+                            <li key={src}>
+                                {gallery.desktop
+                                    ? <BrowserFrame src={src} alt={`${project.title}: ${caption}`} url={project.title} />
+                                    : <PhoneFrame src={src} alt={`${project.title}: ${caption}`} className="mx-auto max-w-[17rem]" />}
+                                <p className={`mt-3 text-lg font-semibold ${gallery.desktop ? '' : 'mx-auto max-w-[17rem]'}`}>{caption}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ) : null}
         </EnitexaPageShell>
     );
 }

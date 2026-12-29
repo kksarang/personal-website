@@ -20,6 +20,23 @@ export const workShots = {
     duotrack: { phones: ['/assets/work/duotrack.webp', '/assets/work/duotrack-2.webp'], color: '#4b3fd6' },
 };
 
+/** Extra real screens for project pages: [image, caption] */
+export const workGallery = {
+    'infopark-daily': { desktop: true, shots: [['/assets/work/gallery/infopark-1.webp', 'Job search with filters'], ['/assets/work/gallery/infopark-2.webp', 'Resume builder'], ['/assets/work/gallery/infopark-3.webp', 'Tech park news'], ['/assets/work/gallery/infopark-4.webp', 'Free tutorials']] },
+    'nexus-playzone': { desktop: true, shots: [['/assets/work/gallery/nexus-1.webp', 'Stations and availability'], ['/assets/work/gallery/nexus-2.webp', 'Game library'], ['/assets/work/gallery/nexus-3.webp', 'Hourly rates'], ['/assets/work/gallery/nexus-4.webp', 'Session booking']] },
+    'new-scotland-tours': { desktop: true, shots: [['/assets/work/gallery/newscotland-1.webp', 'Tours with filters'], ['/assets/work/gallery/newscotland-2.webp', 'Cabot Trail destination page'], ['/assets/work/gallery/newscotland-3.webp', 'Trip request form'], ['/assets/work/gallery/newscotland-4.webp', 'Travel guides']] },
+    'holybro-qatar': { desktop: true, shots: [['/assets/work/gallery/holybro-1.webp', 'Services'], ['/assets/work/gallery/holybro-2.webp', 'About the group'], ['/assets/work/gallery/holybro-3.webp', 'Oil and gas service page'], ['/assets/work/gallery/holybro-4.webp', 'Contact and quote request']] },
+    'kk-traveler': { desktop: true, shots: [['/assets/work/gallery/kktravel-1.webp', 'Destinations'], ['/assets/work/gallery/kktravel-2.webp', 'Tour packages'], ['/assets/work/gallery/kktravel-3.webp', 'Five-step booking'], ['/assets/work/gallery/kktravel-4.webp', 'Admin sign-in']] },
+    'kkr-group': { desktop: true, shots: [['/assets/work/gallery/kkrgroup-1.webp', 'Shop by category'], ['/assets/work/gallery/kkrgroup-2.webp', 'Special cake offer']] },
+    'kkcars': { desktop: true, shots: [['/assets/work/gallery/kkcars-1.webp', 'Sell your car form'], ['/assets/work/gallery/kkcars-2.webp', 'About page']] },
+    'hn-perfumes': { desktop: true, shots: [['/assets/work/gallery/perfume-2.webp', 'Brand story'], ['/assets/work/gallery/perfume-3.webp', 'Three-step checkout']] },
+    'infopark-daily-app': { shots: [['/assets/work/infopark-app-2.webp', 'Welcome'], ['/assets/work/gallery/ipapp-1.webp', 'Introduction'], ['/assets/work/infopark-app.webp', 'Resume templates'], ['/assets/work/gallery/ipapp-2.webp', 'Sign in']] },
+    'resumex': { shots: [['/assets/work/gallery/resumex-1.webp', 'Introduction'], ['/assets/work/gallery/resumex-2.webp', 'Create an account'], ['/assets/work/resumex.webp', 'Home'], ['/assets/work/gallery/resumex-3.webp', 'Saved resumes']] },
+    'duotrack': { shots: [['/assets/work/duotrack.webp', 'Choose a module'], ['/assets/work/gallery/duotrack-1.webp', 'Monthly expenses'], ['/assets/work/gallery/duotrack-2.webp', 'New entry'], ['/assets/work/duotrack-2.webp', 'Today’s habits'], ['/assets/work/gallery/duotrack-3.webp', 'New habit'], ['/assets/work/gallery/duotrack-4.webp', 'Overview']] },
+    'activity-tracker': { shots: [['/assets/work/activity.webp', 'Wallet'], ['/assets/work/gallery/activity-1.webp', 'Daily budget'], ['/assets/work/gallery/activity-2.webp', 'Analytics'], ['/assets/work/gallery/activity-3.webp', 'Budget by category'], ['/assets/work/gallery/activity-4.webp', 'Add an expense'], ['/assets/work/activity-2.webp', 'Split a bill'], ['/assets/work/gallery/activity-5.webp', 'New group']] },
+    'sarang-connect': { shots: [['/assets/work/gallery/connect-1.webp', 'Welcome'], ['/assets/work/connect-2.webp', 'Sign in'], ['/assets/work/gallery/connect-2.webp', 'Create an account'], ['/assets/work/connect.webp', 'Contacts']] },
+};
+
 export const heroShowcase = [
     {
         id: 'infopark-daily',

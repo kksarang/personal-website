@@ -1,31 +1,30 @@
 import React from 'react';
 import { Bike, Check, ChevronRight, MapPin, QrCode, Shirt, Star } from 'lucide-react';
 import { journey, ORDER_ID } from '../../../data/cleanso';
+import { STAGES, T } from './theme';
 
-/* Illustrated product screens. Colours are Cleanso's own, so they stay fixed in both site themes. */
-const T = { ink: '#12302d', muted: '#4f6a67', line: '#dbe7e5', teal: '#0f6f67', soft: '#e3f2f0', bg: '#f6faf9' };
-const STAGES = ['Booked', 'Picked up', 'Tagged', 'Washing', 'On the way', 'Delivered'];
+/* Illustrated product screens */
 
-const Phone = ({ label, children, className = '' }) => (
+export const Phone = ({ label, children, className = '' }) => (
     <div role="img" aria-label={label} className={`w-[15.5rem] shrink-0 overflow-hidden rounded-[1.9rem] border-[6px] shadow-[0_30px_60px_-24px_rgba(0,0,0,0.6)] ${className}`} style={{ borderColor: '#14201f', background: T.bg, color: T.ink }}>
         <div aria-hidden="true" className="flex h-[27rem] flex-col text-[0.8125rem] leading-snug">{children}</div>
     </div>
 );
 
-const Bar = ({ children }) => (
+export const Bar = ({ children }) => (
     <div className="mt-auto p-3">
         <div className="rounded-xl py-2.5 text-center text-sm font-semibold" style={{ background: T.teal, color: '#fff' }}>{children}</div>
     </div>
 );
 
-const Top = ({ title, sub }) => (
+export const Top = ({ title, sub }) => (
     <div className="px-4 pb-3 pt-4" style={{ background: T.teal, color: '#fff' }}>
         <p className="text-base font-bold">{title}</p>
         <p style={{ color: '#cdeae6' }}>{sub}</p>
     </div>
 );
 
-const RouteMap = ({ progress }) => (
+export const RouteMap = ({ progress }) => (
     <svg viewBox="0 0 230 120" className="block w-full shrink-0" style={{ background: '#e6efed' }}>
         <g stroke="#fff" strokeWidth="9" fill="none">
             <path d="M-5 32H235M-5 88H235M48 -5V125M126 -5V125M196 -5V125" />

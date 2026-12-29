@@ -247,12 +247,43 @@ const FEATURES = [
     ['Branches and delivery', 'Send trays from the main kitchen to every outlet and track returns.'],
 ];
 
+const DAY = [
+    ['4:30 am', 'Kitchen', 'The baking plan is ready, based on the weekday and pending orders.'],
+    ['6:30 am', 'Kitchen', 'Finished trays are added to the shelf and ingredients go down.'],
+    ['7:00 am', 'Counter', 'Billing opens. Every sale lowers the shelf count.'],
+    ['11:00 am', 'Orders', 'A birthday cake is booked with a photo, message and advance.'],
+    ['4:00 pm', 'Manager', 'Slow items show up, so they can be offered at a lower price.'],
+    ['9:00 pm', 'Owner', 'Sales, wastage and cash are checked against the day’s bills.'],
+];
+
+/* Sample recipe for one 500 g plum cake: [ingredient, amount, cost] */
+const RECIPE = [['Flour', '180 g', 9], ['Butter', '110 g', 62], ['Eggs', '2', 14], ['Dry fruits and nuts', '120 g', 78], ['Sugar', '120 g', 6], ['Box and label', '1', 12]];
+
+const ROLES = [
+    ['Baker', 'Baking plan, trays and recipe amounts'],
+    ['Counter staff', 'Bills, returns and cake pickups'],
+    ['Store keeper', 'Ingredients, suppliers and expiry dates'],
+    ['Manager', 'Prices, plans, staff and daily reports'],
+    ['Owner', 'Every branch, profit by item and full history'],
+];
+
+const FAQS = [
+    ['Is this a finished product?', 'It is a working demo of our bakery system. For your bakery we set up the items, recipes, billing and branches, and build anything the demo does not cover.'],
+    ['Will it work with our printer and barcode scanner?', 'Most USB and network receipt printers and scanners can be supported. Send us the model names and we will confirm.'],
+    ['Can it run when the internet is down?', 'Billing can be set up to continue offline and sync later. Tell us if you need this, because it affects how we build it.'],
+    ['Can customers order cakes online?', 'Yes. We can add an ordering website or app that sends orders straight to the cake board.'],
+    ['Can we bring in our current item list?', 'Yes. An Excel sheet with items and prices is enough to start.'],
+];
+
 export default function BakeryDemo() {
     const navigate = useNavigate();
     const [s, set] = useState(start);
     const [tab, setTab] = useState('Counter');
     const [message, setMessage] = useState('Try it: add a few items and take a payment.');
     const View = VIEWS[tab];
+    const [price, setPrice] = useState(320);
+    const cost = RECIPE.reduce((n, r) => n + r[2], 0);
+    const margin = price > 0 ? Math.round(((price - cost) / price) * 100) : 0;
 
     return (
         <EnitexaPageShell
@@ -276,6 +307,36 @@ export default function BakeryDemo() {
             </section>
 
             <section className="pt-24 sm:pt-32">
+                <SectionHead title="One day, one system" />
+                <ol className="mt-10 border-t-2 border-ex-ink">
+                    {DAY.map(([time, who, text]) => (
+                        <li key={time} className="grid gap-x-8 gap-y-1 border-b border-ex-line py-5 sm:grid-cols-[8rem_9rem_1fr]">
+                            <span className="ex-display text-xl font-bold">{time}</span>
+                            <span className="text-lg font-semibold text-ex-accent-text">{who}</span>
+                            <span className="text-lg text-ex-muted">{text}</span>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            <section className="mt-24 grid gap-10 rounded-2xl bg-ex-surface p-6 sm:mt-32 sm:p-12 lg:grid-cols-2 lg:gap-16">
+                <div>
+                    <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">Know what a cake earns</h2>
+                    <p className="mt-4 text-lg leading-relaxed text-ex-muted">Recipe costing adds up the ingredients at today’s prices. Change the selling price to see the margin. Labour, gas and rent are not included in this sample.</p>
+                    <label className="mt-8 block font-semibold" htmlFor="cake-price">Selling price: {inr(price)}</label>
+                    <input id="cake-price" type="range" min="200" max="600" step="10" value={price} onChange={(e) => setPrice(Number(e.target.value))} className="mt-3 h-11 w-full" style={{ accentColor: 'var(--ex-accent)' }} />
+                    <p className="mt-4 text-xl" aria-live="polite">You keep <b className="ex-display text-4xl">{inr(price - cost)}</b> per cake, a margin of <b>{margin}%</b>.</p>
+                </div>
+                <table className="w-full self-start text-left text-lg">
+                    <caption className="pb-4 text-left text-xl font-bold">Plum cake, 500 g (sample)</caption>
+                    <tbody>
+                        {RECIPE.map(([name, amount, c]) => <tr key={name} className="border-t border-ex-line"><th scope="row" className="py-3 font-normal">{name}</th><td className="py-3 text-ex-muted">{amount}</td><td className="py-3 text-right tabular-nums">{inr(c)}</td></tr>)}
+                        <tr className="border-t-2 border-ex-ink font-bold"><th scope="row" className="py-3">Ingredient cost</th><td /><td className="py-3 text-right tabular-nums">{inr(cost)}</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section className="pt-24 sm:pt-32">
                 <SectionHead title="What we set up for a real bakery" text="The demo shows the core. A full setup is built around your counter, kitchen and branches." />
                 <dl className="mt-10 grid gap-x-12 border-t border-ex-line md:grid-cols-2">
                     {FEATURES.map(([name, text]) => (
@@ -286,6 +347,26 @@ export default function BakeryDemo() {
                     ))}
                 </dl>
                 <div className="mt-10"><Btn to="/enitexa.ai/contact" arrow>Plan it for my bakery</Btn></div>
+            </section>
+
+            <section className="grid gap-14 pt-24 sm:pt-32 lg:grid-cols-2 lg:gap-20">
+                <div>
+                    <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight">Who uses which screen</h2>
+                    <dl className="mt-8 border-t border-ex-line">
+                        {ROLES.map(([who, what]) => <div key={who} className="border-b border-ex-line py-4"><dt className="text-xl font-bold">{who}</dt><dd className="mt-1 text-lg text-ex-muted">{what}</dd></div>)}
+                    </dl>
+                </div>
+                <div>
+                    <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight">Questions from bakers</h2>
+                    <div className="mt-8 border-t border-ex-line">
+                        {FAQS.map(([q, a]) => (
+                            <details key={q} className="group border-b border-ex-line">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">{q}<Plus className="h-5 w-5 shrink-0 text-ex-accent-text transition-transform duration-200 group-open:rotate-45" aria-hidden="true" /></summary>
+                                <p className="pb-6 leading-relaxed text-ex-muted">{a}</p>
+                            </details>
+                        ))}
+                    </div>
+                </div>
             </section>
         </EnitexaPageShell>
     );
