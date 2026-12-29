@@ -109,6 +109,11 @@ const ServiceDetail = () => {
     const industries = (service.industries && service.industries.length)
         ? service.industries
         : ['Startups', 'SMBs', 'Enterprise Teams', 'Agencies', 'Local Businesses', 'Growth-stage Products'];
+    const faqSchema = service.faqs?.length ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: service.faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    } : null;
     const relatedServices = Object.entries(servicesData)
         .filter(([key]) => key !== slug)
         .slice(0, 3)
@@ -135,6 +140,7 @@ const ServiceDetail = () => {
                 </button>
             )}
         >
+            {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} /> : null}
             <div className="space-y-16">
                 <ul aria-label="Technologies used" className="ex-display flex flex-wrap gap-x-8 gap-y-2 border-y border-ex-line py-6 text-xl font-bold sm:text-2xl">
                     {service.techStack.map((tech) => <li key={tech}>{tech}</li>)}

@@ -1037,7 +1037,7 @@ function MobileLearningExperience({ navigate }) {
         <div className="space-y-8 pb-28 md:pb-0">
             <section className="premium-surface gradient-stroke rounded-2xl p-5 sm:rounded-3xl sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.13em] text-indigo-300">Academy learning mode</p>
-                <h1 className="mt-2 text-[clamp(1.6rem,6vw,2.25rem)] font-black leading-tight text-white">{mobileLearningExperienceData.title}</h1>
+                <h2 className="mt-2 text-[clamp(1.6rem,6vw,2.25rem)] font-black leading-tight text-white">{mobileLearningExperienceData.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">{mobileLearningExperienceData.subtitle}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                     {mobileLearningExperienceData.conversionBadges.map((badge) => (

@@ -63,7 +63,7 @@ export default function SaaSDevelopment() {
                 <Sub>See it: one product, three customers</Sub>
                 <div className="mt-8"><TenantDemo /></div>
                 <Sub>SaaS and one-time software compared</Sub>
-                <Table head={['', 'One-time software', 'SaaS']} rows={saasVsOwned} />
+                <Table head={['', 'One-time software', 'SaaS']} rows={saasVsOwned} min="max-sm:text-base max-sm:[&_:is(td,th)]:pr-3" />
                 <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-14">
                     <div><h3 className="text-2xl font-bold">Your idea suits SaaS if</h3><CheckList items={goodFit} className="mt-5 text-lg" /></div>
                     <div><h3 className="text-2xl font-bold">Choose something else if</h3><ul className="mt-5 list-disc space-y-2.5 pl-5 text-lg text-ex-muted">{poorFit.map((x) => <li key={x}>{x}</li>)}</ul></div>
