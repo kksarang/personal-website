@@ -40,7 +40,7 @@ const Sidebar = () => {
   return (
     <div className="w-64 bg-[#0B0F19] h-full flex flex-col border-r border-white/5 transition-all duration-300">
       <div className="p-6 flex items-center gap-3 border-b border-white/5">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg">H</div>
+        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold !text-ex-accent-text">E</div>
         <span className="text-lg font-bold tracking-tight text-white/90">Enitexa.Ai <span className="text-indigo-400">ERP</span></span>
       </div>
 

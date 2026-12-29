@@ -72,10 +72,9 @@ const AUDIENCES = [
     'Hotel / corporate garment contracts',
 ];
 
-function SectionLabel({ index, label }) {
+function SectionLabel({ label }) {
     return (
         <div className="pf-mono mb-3 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-            <span className="text-indigo-300">({index})</span>
             <span>{label}</span>
             <span className="h-px flex-1 bg-white/[0.08]" />
         </div>
@@ -149,7 +148,7 @@ export default function CleansoLaundry() {
 
                 {/* Modules */}
                 <section>
-                    <SectionLabel index="01" label="Product modules" />
+                    <SectionLabel label="Product modules" />
                     <h2 className="pf-display mb-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold text-white">
                         What Cleanso is built to cover
                     </h2>
@@ -181,7 +180,7 @@ export default function CleansoLaundry() {
 
                 {/* Product planning */}
                 <section>
-                    <SectionLabel index="02" label="Product planning" />
+                    <SectionLabel label="Product planning" />
                     <h2 className="pf-display mb-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold text-white">
                         How we plan the custom laundry build
                     </h2>
@@ -220,7 +219,7 @@ export default function CleansoLaundry() {
                 {/* Who it's for + why Enitexa.Ai */}
                 <section className="grid gap-6 lg:grid-cols-2">
                     <div className="rounded-3xl border border-white/[0.08] bg-[#0B0F19] p-7 sm:p-8">
-                        <SectionLabel index="03" label="Built for" />
+                        <SectionLabel label="Built for" />
                         <h3 className="pf-display mb-5 text-2xl font-bold text-white">Operators we design for</h3>
                         <ul className="space-y-3">
                             {AUDIENCES.map((item) => (
@@ -232,7 +231,7 @@ export default function CleansoLaundry() {
                         </ul>
                     </div>
                     <div className="rounded-3xl border border-indigo-300/20 bg-indigo-500/10 p-7 sm:p-8">
-                        <SectionLabel index="04" label="Enitexa.Ai role" />
+                        <SectionLabel label="Enitexa.Ai role" />
                         <h3 className="pf-display mb-4 text-2xl font-bold text-white">Software studio behind Cleanso</h3>
                         <p className="text-sm leading-relaxed text-slate-300">
                             Enitexa.Ai owns product planning, UX, engineering, and white-label delivery for Cleanso —

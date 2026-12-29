@@ -67,13 +67,10 @@ const EnitexaAI = () => {
     };
 
     return (
-        <div className="h-screen overflow-hidden bg-[#030303] text-white font-inter selection:bg-indigo-500/30">
-            <div className="flex h-[calc(100vh-6rem)] w-full pt-24 md:h-[calc(100vh-7rem)] md:pt-28">
+        <div className="h-screen overflow-hidden bg-ex-bg pt-[4.5rem] text-white font-inter selection:bg-indigo-500/30">
+            <div className="flex h-full w-full">
             {/* 🌌 DYNAMIC BACKGROUND BLOBS */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden">
-                <div className="absolute w-[800px] h-[800px] bg-indigo-600/10 blur-[160px] rounded-full -top-40 -left-40 animate-pulse" />
-                <div className="absolute w-[600px] h-[600px] bg-purple-600/10 blur-[140px] rounded-full bottom-0 right-0" />
-                <div className="absolute w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay" />
             </div>
 
             {/* 🛠️ SIDEBAR */}
@@ -214,9 +211,8 @@ const EnitexaAI = () => {
                 </div>
 
                 {/* INPUT AREA */}
-                <div className="p-6 md:p-10 bg-gradient-to-t from-black via-black/80 to-transparent">
+                <div className="p-6 md:p-10 bg-ex-bg">
                     <div className="max-w-4xl mx-auto relative group">
-                        <div className="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-500" />
                         <div className="relative bg-[#0B0F19] rounded-2xl border border-white/10 flex items-center p-2 shadow-2xl">
                             <input 
                                 type="text"

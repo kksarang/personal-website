@@ -25,6 +25,7 @@ const KksystemsLearningLiveCode = lazyRoute(() => import('./pages/kksystems/Lear
 const KksystemsContact = lazyRoute(() => import('./pages/kksystems/Contact'));
 const KksystemsAbout = lazyRoute(() => import('./pages/kksystems/About'));
 const KksystemsServices = lazyRoute(() => import('./pages/kksystems/Services'));
+const KksystemsProducts = lazyRoute(() => import('./pages/kksystems/Products'));
 const CoreEnitexa = lazyRoute(() => import('./pages/kksystems/CoreEnitexa'));
 const EnitexaAI = lazyRoute(() => import('./pages/kksystems/EnitexaAI'));
 const EnitexaSaaS = lazyRoute(() => import('./pages/kksystems/EnitexaSaaS'));
@@ -72,7 +73,7 @@ function LegacyBrandRedirect({ fromPrefix }) {
 function RouteLoader() {
   return (
     <div className="flex min-h-[30vh] items-center justify-center">
-      <div className="h-7 w-7 animate-spin rounded-full border-2 border-indigo-500/40 border-t-indigo-500" />
+      <div className="h-7 w-7 animate-spin rounded-full border-2 border-gray-400/40 border-t-gray-500" />
     </div>
   );
 }
@@ -100,6 +101,7 @@ function App() {
               <Route index element={<KksystemsHome />} />
               <Route path="services" element={<KksystemsServices />} />
               <Route path="services/:slug" element={<ServiceDetail />} />
+              <Route path="products" element={<KksystemsProducts />} />
               <Route path="work" element={<KksystemsWork />} />
               <Route path="work/:id" element={<KksystemsWorkDetails />} />
               <Route path="learning" element={<KksystemsLearning />} />

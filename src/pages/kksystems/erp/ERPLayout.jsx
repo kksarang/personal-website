@@ -38,13 +38,13 @@ const ERPLayout = ({ children }) => {
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Topbar toggleSidebar={toggleSidebar} />
         
-        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-[#0B0F19] p-4 md:p-8">
+        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-ex-bg p-4 md:p-8">
           <div className="max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700">
             {children}
 
             <footer className="mt-20 pb-8 border-t border-white/5 pt-8 text-center">
               <p className="text-[10px] font-bold text-white/20 tracking-[0.2em] uppercase">
-                Enitexa.Ai ERP Console • Built with ⚡ by <span className="text-white/40 font-black">Enitexa.Ai</span>
+                Enitexa.Ai ERP Console • Built by <span className="text-white/40 font-black">Enitexa.Ai</span>
               </p>
             </footer>
           </div>

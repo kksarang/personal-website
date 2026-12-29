@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowRight, ExternalLink, CheckCircle2, Star, Briefcase, ShieldCheck } from 'lucide-react';
 import { projects } from '../../data/projects';
+import ProjectVisual from '../../components/KkSystems/ProjectVisual';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 
 export default function WorkDetails() {
@@ -79,21 +80,17 @@ export default function WorkDetails() {
         >
             <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr]">
                 <div className="space-y-14">
-                    {project.heroImage ? (
-                        <section className="overflow-hidden rounded-3xl border border-white/[0.08]">
-                            <img src={project.heroImage} alt={project.title} className="h-72 w-full object-cover md:h-96" />
-                        </section>
-                    ) : null}
+                    <ProjectVisual slug={project.slug} title={project.title} />
 
                     <section>
-                        <SectionHeader index="01" label="Summary" />
+                        <SectionHeader label="Summary" />
                         <h2 className="pf-display mb-4 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold text-white">Executive summary</h2>
                         <p className="whitespace-pre-line max-w-3xl leading-relaxed text-slate-300">{project.overview || project.content || project.description}</p>
                     </section>
 
                     {isFullStudy ? (
                         <section>
-                            <SectionHeader index="02" label="Challenge / Solution" />
+                            <SectionHeader label="Challenge / Solution" />
                             <div className="grid gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2">
                                 <ContentPanel title="Business Challenge" content={project.problem} />
                                 <ContentPanel title="Strategic Solution" content={project.solution} />
@@ -103,7 +100,7 @@ export default function WorkDetails() {
 
                     {project.features?.length ? (
                         <section>
-                            <SectionHeader index="03" label="Capabilities" />
+                            <SectionHeader label="Capabilities" />
                             <h2 className="pf-display mb-4 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold text-white">Capabilities delivered</h2>
                             <div className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2">
                                 {project.features.map((feature) => (
@@ -118,7 +115,7 @@ export default function WorkDetails() {
 
                     {project.techStack?.length ? (
                         <section>
-                            <SectionHeader index="04" label="Stack" />
+                            <SectionHeader label="Stack" />
                             <h2 className="pf-display mb-4 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold text-white">Engineering stack</h2>
                             <div className="flex flex-wrap gap-2.5">
                                 {project.techStack.map((tech) => (
@@ -135,7 +132,7 @@ export default function WorkDetails() {
 
                     {project.technicalArchitecture?.length ? (
                         <section>
-                            <SectionHeader index="05" label="Architecture" />
+                            <SectionHeader label="Architecture" />
                             <h2 className="pf-display mb-4 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold text-white">Architecture notes</h2>
                             <div className="border-t border-white/[0.08]">
                                 {project.technicalArchitecture.map((item) => (
@@ -150,7 +147,7 @@ export default function WorkDetails() {
 
                     {project.userFeedback?.length ? (
                         <section>
-                            <SectionHeader index="06" label="Feedback" />
+                            <SectionHeader label="Feedback" />
                             <h2 className="pf-display mb-4 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold text-white">Client & user feedback</h2>
                             <div className="space-y-6">
                                 {project.userFeedback.slice(0, 3).map((feedback) => (
@@ -230,10 +227,9 @@ export default function WorkDetails() {
     );
 }
 
-function SectionHeader({ index, label }) {
+function SectionHeader({ label }) {
     return (
         <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-            <span className="text-indigo-300">({index})</span>
             <span>{label}</span>
             <span className="h-px flex-1 bg-white/[0.08]" />
         </div>

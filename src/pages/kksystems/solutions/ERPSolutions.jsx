@@ -94,7 +94,7 @@ export default function ERPSolutions() {
           </p>
           <button
             onClick={() => navigate("/enitexa.ai/erp/dashboard")}
-            className="mx-auto flex w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-3.5 text-sm font-bold text-white shadow-2xl transition-all duration-300 hover:scale-[1.02] active:scale-95 sm:w-auto sm:gap-3 sm:rounded-2xl sm:px-10 sm:py-5 sm:text-lg"
+            className="ex-btn ex-btn--primary"
           >
             <Rocket className="h-5 w-5 sm:h-6 sm:w-6" />
             Launch ERP Demo

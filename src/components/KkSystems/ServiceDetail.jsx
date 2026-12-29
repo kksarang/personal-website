@@ -139,7 +139,6 @@ const ServiceDetail = () => {
 
                 <section>
                     <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                        <span className="text-indigo-300">(01)</span>
                         <span>Outcomes</span>
                         <span className="h-px flex-1 bg-white/[0.08]" />
                         <TrendingUp className="h-4 w-4 text-indigo-300" />
@@ -180,7 +179,6 @@ const ServiceDetail = () => {
                     <div className="space-y-16">
                         <section>
                             <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                <span className="text-indigo-300">(02)</span>
                                 <span>Service Scope</span>
                                 <span className="h-px flex-1 bg-white/[0.08]" />
                                 <Sparkles className="h-4 w-4 text-indigo-300" />
@@ -200,7 +198,6 @@ const ServiceDetail = () => {
 
                         <section>
                             <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                <span className="text-indigo-300">(03)</span>
                                 <span>Process</span>
                                 <span className="h-px flex-1 bg-white/[0.08]" />
                             </div>
@@ -226,7 +223,6 @@ const ServiceDetail = () => {
                         {service.deliveryModes?.length ? (
                             <section>
                                 <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                    <span className="text-indigo-300">(04)</span>
                                     <span>Technology</span>
                                     <span className="h-px flex-1 bg-white/[0.08]" />
                                 </div>
@@ -249,7 +245,6 @@ const ServiceDetail = () => {
                         {service.executionModel?.length ? (
                             <section>
                                 <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                    <span className="text-indigo-300">(05)</span>
                                     <span>Execution</span>
                                     <span className="h-px flex-1 bg-white/[0.08]" />
                                 </div>
@@ -276,7 +271,6 @@ const ServiceDetail = () => {
 
                         <section>
                             <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                <span className="text-indigo-300">(06)</span>
                                 <span>Industries</span>
                                 <span className="h-px flex-1 bg-white/[0.08]" />
                             </div>
@@ -295,7 +289,6 @@ const ServiceDetail = () => {
 
                         <section>
                             <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                <span className="text-indigo-300">(07)</span>
                                 <span>Working Modes</span>
                                 <span className="h-px flex-1 bg-white/[0.08]" />
                                 <GitBranch className="h-4 w-4 text-indigo-300" />
@@ -317,7 +310,6 @@ const ServiceDetail = () => {
 
                         <section>
                             <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                <span className="text-indigo-300">(08)</span>
                                 <span>Architecture</span>
                                 <span className="h-px flex-1 bg-white/[0.08]" />
                                 <Layers3 className="h-4 w-4 text-indigo-300" />
@@ -345,7 +337,6 @@ const ServiceDetail = () => {
                         {service.techStack?.length ? (
                             <section>
                                 <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                    <span className="text-indigo-300">(09)</span>
                                     <span>Stack</span>
                                     <span className="h-px flex-1 bg-white/[0.08]" />
                                 </div>
@@ -382,7 +373,6 @@ const ServiceDetail = () => {
                         {service.faqs?.length ? (
                             <section>
                                 <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                    <span className="text-indigo-300">(10)</span>
                                     <span>FAQ</span>
                                     <span className="h-px flex-1 bg-white/[0.08]" />
                                 </div>
@@ -403,7 +393,6 @@ const ServiceDetail = () => {
 
                         <section>
                             <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                                <span className="text-indigo-300">(11)</span>
                                 <span>More</span>
                                 <span className="h-px flex-1 bg-white/[0.08]" />
                             </div>

@@ -613,15 +613,15 @@ function OperationsVariant() {
                         <AreaChart data={spendCurve} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="opsSpend" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#818cf8" stopOpacity={0.45} />
-                                    <stop offset="100%" stopColor="#818cf8" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="var(--ex-accent)" stopOpacity={0.45} />
+                                    <stop offset="100%" stopColor="var(--ex-accent)" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.08)" vertical={false} />
-                            <XAxis dataKey="x" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <XAxis dataKey="x" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
                             <YAxis hide />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Area type="monotone" dataKey="v" stroke="#a5b4fc" strokeWidth={2} fill="url(#opsSpend)" />
+                            <Area type="monotone" dataKey="v" stroke="var(--ex-accent)" strokeWidth={2} fill="url(#opsSpend)" />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -646,10 +646,10 @@ function OperationsVariant() {
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={benchBars} margin={{ top: 2, right: 4, left: -18, bottom: 0 }}>
                                 <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.06)" vertical={false} />
-                                <XAxis dataKey="n" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
+                                <XAxis dataKey="n" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
                                 <YAxis hide domain={[0, 100]} />
                                 <Tooltip contentStyle={tip.contentStyle} />
-                                <Bar dataKey="u" fill="#22d3ee" radius={[5, 5, 0, 0]} />
+                                <Bar dataKey="u" fill="var(--ex-chart-2)" radius={[5, 5, 0, 0]} />
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
@@ -713,10 +713,10 @@ function FinanceVariant() {
                     <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={renewalCash} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.08)" vertical={false} />
-                            <XAxis dataKey="m" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
-                            <YAxis tick={{ fill: '#64748b', fontSize: 10 }} width={36} />
+                            <XAxis dataKey="m" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <YAxis tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} width={36} />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Bar dataKey="k" fill="#34d399" radius={[6, 6, 0, 0]} />
+                            <Bar dataKey="k" fill="var(--ex-ok)" radius={[6, 6, 0, 0]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -778,15 +778,15 @@ function ExecutiveVariant() {
                         <AreaChart data={execRunwayMonths} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="execRunwayGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#a78bfa" stopOpacity={0.4} />
-                                    <stop offset="100%" stopColor="#a78bfa" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="var(--ex-accent)" stopOpacity={0.4} />
+                                    <stop offset="100%" stopColor="var(--ex-accent)" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.08)" vertical={false} />
-                            <XAxis dataKey="m" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
-                            <YAxis tick={{ fill: '#64748b', fontSize: 10 }} width={32} domain={['dataMin - 1', 'dataMax + 1']} />
+                            <XAxis dataKey="m" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <YAxis tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} width={32} domain={['dataMin - 1', 'dataMax + 1']} />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Area type="monotone" dataKey="runway" stroke="#c4b5fd" strokeWidth={2} fill="url(#execRunwayGrad)" />
+                            <Area type="monotone" dataKey="runway" stroke="var(--ex-accent)" strokeWidth={2} fill="url(#execRunwayGrad)" />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -834,9 +834,9 @@ function DiscoveryVariant() {
                         <BarChart data={discoveryOverlap} layout="vertical" margin={{ top: 4, left: 4, right: 8, bottom: 4 }}>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(245,158,11,0.1)" horizontal={false} />
                             <XAxis type="number" domain={[0, 100]} hide />
-                            <YAxis type="category" dataKey="cat" width={64} tick={{ fill: '#94a3b8', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <YAxis type="category" dataKey="cat" width={64} tick={{ fill: 'var(--ex-muted)', fontSize: 10 }} tickLine={false} axisLine={false} />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Bar dataKey="d" radius={[0, 5, 5, 0]} fill="#f59e0b" />
+                            <Bar dataKey="d" radius={[0, 5, 5, 0]} fill="var(--ex-warn)" />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -935,10 +935,10 @@ function LifecycleVariant() {
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={spendCurve.map((x, i) => ({ ...x, sla: 94 + (i % 3) }))} margin={{ top: 4, right: 4, left: -12, bottom: 0 }}>
                                 <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.07)" vertical={false} />
-                                <XAxis dataKey="x" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
+                                <XAxis dataKey="x" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
                                 <YAxis hide domain={[92, 98]} />
                                 <Tooltip contentStyle={tip.contentStyle} />
-                                <Line type="monotone" dataKey="sla" stroke="#34d399" strokeWidth={2} dot={{ r: 2 }} />
+                                <Line type="monotone" dataKey="sla" stroke="var(--ex-ok)" strokeWidth={2} dot={{ r: 2 }} />
                             </LineChart>
                         </ResponsiveContainer>
                     </div>
@@ -973,15 +973,15 @@ function IntegrationVariant() {
                         <AreaChart data={webhookRps} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="whGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#2dd4bf" stopOpacity={0.35} />
-                                    <stop offset="100%" stopColor="#2dd4bf" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="var(--ex-chart-2)" stopOpacity={0.35} />
+                                    <stop offset="100%" stopColor="var(--ex-chart-2)" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.08)" vertical={false} />
-                            <XAxis dataKey="t" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <XAxis dataKey="t" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
                             <YAxis hide />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Area type="monotone" dataKey="r" stroke="#5eead4" strokeWidth={2} fill="url(#whGrad)" />
+                            <Area type="monotone" dataKey="r" stroke="var(--ex-chart-2)" strokeWidth={2} fill="url(#whGrad)" />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -1033,9 +1033,9 @@ function ProcurementVariant() {
                         <BarChart data={procurementSLA} layout="vertical" margin={{ top: 4, left: 4, right: 16, bottom: 4 }}>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(217,70,239,0.09)" horizontal={false} />
                             <XAxis type="number" domain={[0, 100]} hide />
-                            <YAxis type="category" dataKey="lane" width={72} tick={{ fill: '#94a3b8', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <YAxis type="category" dataKey="lane" width={72} tick={{ fill: 'var(--ex-muted)', fontSize: 10 }} tickLine={false} axisLine={false} />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Bar dataKey="risk" radius={[0, 6, 6, 0]} fill="#e879f9" />
+                            <Bar dataKey="risk" radius={[0, 6, 6, 0]} fill="var(--ex-accent)" />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -1127,25 +1127,25 @@ function IncidentVariant() {
                         <AreaChart data={incidentMix} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="svP3" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#94a3b8" stopOpacity={0.4} />
-                                    <stop offset="100%" stopColor="#94a3b8" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="var(--ex-muted)" stopOpacity={0.4} />
+                                    <stop offset="100%" stopColor="var(--ex-muted)" stopOpacity={0} />
                                 </linearGradient>
                                 <linearGradient id="svP2" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#fb7185" stopOpacity={0.45} />
-                                    <stop offset="100%" stopColor="#fb7185" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="var(--ex-bad)" stopOpacity={0.45} />
+                                    <stop offset="100%" stopColor="var(--ex-bad)" stopOpacity={0} />
                                 </linearGradient>
                                 <linearGradient id="svP1" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#f87171" stopOpacity={0.55} />
-                                    <stop offset="100%" stopColor="#f87171" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="var(--ex-bad)" stopOpacity={0.55} />
+                                    <stop offset="100%" stopColor="var(--ex-bad)" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(248,113,113,0.07)" vertical={false} />
-                            <XAxis dataKey="d" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <XAxis dataKey="d" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
                             <YAxis hide />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Area type="monotone" dataKey="p3" stackId="inc" stroke="#cbd5e1" fill="url(#svP3)" />
-                            <Area type="monotone" dataKey="p2" stackId="inc" stroke="#fb7185" fill="url(#svP2)" />
-                            <Area type="monotone" dataKey="p1" stackId="inc" stroke="#fecaca" fill="url(#svP1)" />
+                            <Area type="monotone" dataKey="p3" stackId="inc" stroke="var(--ex-muted)" fill="url(#svP3)" />
+                            <Area type="monotone" dataKey="p2" stackId="inc" stroke="var(--ex-bad)" fill="url(#svP2)" />
+                            <Area type="monotone" dataKey="p1" stackId="inc" stroke="var(--ex-warn)" fill="url(#svP1)" />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -1190,10 +1190,10 @@ function AllocateVariant() {
                         <BarChart data={allocateBars} layout="vertical" margin={{ top: 4, left: 4, right: 8, bottom: 4 }}>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(45,212,191,0.08)" horizontal={false} />
                             <XAxis type="number" domain={[0, 56]} hide />
-                            <YAxis type="category" dataKey="cc" width={52} tick={{ fill: '#94a3b8', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <YAxis type="category" dataKey="cc" width={52} tick={{ fill: 'var(--ex-muted)', fontSize: 10 }} tickLine={false} axisLine={false} />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Bar dataKey="tagged" stackId="stk" radius={[0, 0, 0, 0]} fill="#5eead4" />
-                            <Bar dataKey="pooled" stackId="stk" radius={[0, 5, 5, 0]} fill="#4f46e5" />
+                            <Bar dataKey="tagged" stackId="stk" radius={[0, 0, 0, 0]} fill="var(--ex-chart-2)" />
+                            <Bar dataKey="pooled" stackId="stk" radius={[0, 5, 5, 0]} fill="var(--ex-accent)" />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -1230,16 +1230,16 @@ function BudgetVariant() {
                         <AreaChart data={budgetBurndown} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="bdCap" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#64748b" stopOpacity={0.15} />
-                                    <stop offset="100%" stopColor="#64748b" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="var(--ex-faint)" stopOpacity={0.15} />
+                                    <stop offset="100%" stopColor="var(--ex-faint)" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.08)" vertical={false} />
-                            <XAxis dataKey="w" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <XAxis dataKey="w" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
                             <YAxis hide domain={[0, 115]} />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Area type="monotone" dataKey="cap" stroke="#64748b" strokeDasharray="4 4" fill="none" strokeWidth={1.5} />
-                            <Area type="monotone" dataKey="burn" stroke="#a78bfa" strokeWidth={2} fill="url(#bdCap)" />
+                            <Area type="monotone" dataKey="cap" stroke="var(--ex-faint)" strokeDasharray="4 4" fill="none" strokeWidth={1.5} />
+                            <Area type="monotone" dataKey="burn" stroke="var(--ex-accent)" strokeWidth={2} fill="url(#bdCap)" />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -1276,11 +1276,11 @@ function BenchmarkVariant() {
                     <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={benchmarkPeers} margin={{ top: 12, right: 8, left: -8, bottom: 0 }}>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(34,211,238,0.08)" vertical={false} />
-                            <XAxis dataKey="cat" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
-                            <YAxis tick={{ fill: '#64748b', fontSize: 10 }} width={36} domain={[0, 100]} />
+                            <XAxis dataKey="cat" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <YAxis tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} width={36} domain={[0, 100]} />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Bar dataKey="median" name="Median" fill="#475569" radius={[4, 4, 0, 0]} />
-                            <Bar dataKey="you" name="You" fill="#22d3ee" radius={[4, 4, 0, 0]} />
+                            <Bar dataKey="median" name="Median" fill="var(--ex-line)" radius={[4, 4, 0, 0]} />
+                            <Bar dataKey="you" name="You" fill="var(--ex-chart-2)" radius={[4, 4, 0, 0]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -1309,9 +1309,9 @@ function SecurityVariant() {
                         <BarChart data={controlEvents} layout="vertical" margin={{ top: 4, left: 4, right: 8, bottom: 4 }}>
                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(244,114,182,0.08)" horizontal={false} />
                             <XAxis type="number" hide />
-                            <YAxis type="category" dataKey="t" width={72} tick={{ fill: '#94a3b8', fontSize: 10 }} tickLine={false} axisLine={false} />
+                            <YAxis type="category" dataKey="t" width={72} tick={{ fill: 'var(--ex-muted)', fontSize: 10 }} tickLine={false} axisLine={false} />
                             <Tooltip contentStyle={tip.contentStyle} />
-                            <Bar dataKey="c" radius={[0, 6, 6, 0]} fill="#f472b6" />
+                            <Bar dataKey="c" radius={[0, 6, 6, 0]} fill="var(--ex-accent)" />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -1336,10 +1336,10 @@ function SecurityVariant() {
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={renewalCash} margin={{ top: 4, right: 4, left: -12, bottom: 0 }}>
                                 <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.07)" vertical={false} />
-                                <XAxis dataKey="m" tick={{ fill: '#64748b', fontSize: 10 }} tickLine={false} axisLine={false} />
+                                <XAxis dataKey="m" tick={{ fill: 'var(--ex-faint)', fontSize: 10 }} tickLine={false} axisLine={false} />
                                 <YAxis hide />
                                 <Tooltip contentStyle={tip.contentStyle} />
-                                <Line type="step" dataKey="k" stroke="#22d3ee" strokeWidth={2} dot={{ r: 3, fill: '#22d3ee' }} />
+                                <Line type="step" dataKey="k" stroke="var(--ex-chart-2)" strokeWidth={2} dot={{ r: 3, fill: 'var(--ex-chart-2)' }} />
                             </LineChart>
                         </ResponsiveContainer>
                     </div>

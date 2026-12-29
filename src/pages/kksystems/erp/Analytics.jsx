@@ -40,7 +40,7 @@ const pieData = [
   { name: 'Search', value: 200 },
 ];
 
-const COLORS = ['#4F46E5', '#9333EA', '#22D3EE', '#f59e0b'];
+const COLORS = ['var(--ex-accent)', 'var(--ex-chart-2)', 'var(--ex-chart-2)', 'var(--ex-warn)'];
 
 const Analytics = () => {
   return (
@@ -64,12 +64,12 @@ const Analytics = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
+        <div className="bg-ex-surface border border-white/10 p-6 rounded-2xl">
           <div className="flex items-center justify-between mb-8">
             <h3 className="text-lg font-semibold text-white">Revenue vs Growth</h3>
             <div className="flex items-center gap-4 text-xs">
               <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#4F46E5]"></span> Revenue</div>
-              <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#9333EA]"></span> Users</div>
+              <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[var(--ex-chart-2)]"></span> Users</div>
             </div>
           </div>
           <div className="h-[350px]">
@@ -77,56 +77,56 @@ const Analytics = () => {
               <AreaChart data={data}>
                 <defs>
                   <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#4F46E5" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="var(--ex-accent)" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="var(--ex-accent)" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ex-line)" vertical={false} />
                 <XAxis 
                   dataKey="name" 
                   axisLine={false} 
                   tickLine={false} 
-                  tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12 }}
+                  tick={{ fill: 'var(--ex-muted)', fontSize: 12 }}
                   dy={10}
                 />
                 <YAxis 
                   axisLine={false} 
                   tickLine={false} 
-                  tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12 }}
+                  tick={{ fill: 'var(--ex-muted)', fontSize: 12 }}
                 />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
+                  contentStyle={{ backgroundColor: 'var(--ex-surface)', border: '1px solid var(--ex-line)', borderRadius: '12px' }}
                 />
-                <Area type="monotone" dataKey="revenue" stroke="#4F46E5" fillOpacity={1} fill="url(#colorRev)" strokeWidth={3} />
-                <Area type="monotone" dataKey="users" stroke="#9333EA" fill="transparent" strokeWidth={3} strokeDasharray="5 5" />
+                <Area type="monotone" dataKey="revenue" stroke="var(--ex-accent)" fillOpacity={1} fill="url(#colorRev)" strokeWidth={3} />
+                <Area type="monotone" dataKey="users" stroke="var(--ex-chart-2)" fill="transparent" strokeWidth={3} strokeDasharray="5 5" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
+        <div className="bg-ex-surface border border-white/10 p-6 rounded-2xl">
           <h3 className="text-lg font-semibold text-white mb-8">Order Distribution</h3>
           <div className="h-[350px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ex-line)" vertical={false} />
                 <XAxis 
                   dataKey="name" 
                   axisLine={false} 
                   tickLine={false} 
-                  tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12 }}
+                  tick={{ fill: 'var(--ex-muted)', fontSize: 12 }}
                   dy={10}
                 />
                 <YAxis 
                   axisLine={false} 
                   tickLine={false} 
-                  tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12 }}
+                  tick={{ fill: 'var(--ex-muted)', fontSize: 12 }}
                 />
                 <Tooltip 
-                  cursor={{ fill: 'rgba(255,255,255,0.05)' }}
-                  contentStyle={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
+                  cursor={{ fill: 'var(--ex-surface-2)' }}
+                  contentStyle={{ backgroundColor: 'var(--ex-surface)', border: '1px solid var(--ex-line)', borderRadius: '12px' }}
                 />
-                <Bar dataKey="orders" fill="#22D3EE" radius={[6, 6, 0, 0]} barSize={40} />
+                <Bar dataKey="orders" fill="var(--ex-chart-2)" radius={[6, 6, 0, 0]} barSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -134,7 +134,7 @@ const Analytics = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div className="bg-white/5 border border-white/10 p-6 rounded-2xl flex flex-col items-center">
+        <div className="bg-ex-surface border border-white/10 p-6 rounded-2xl flex flex-col items-center">
           <h3 className="text-lg font-semibold text-white mb-4 w-full text-left">Traffic Sources</h3>
           <div className="h-[250px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -153,7 +153,7 @@ const Analytics = () => {
                   ))}
                 </Pie>
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
+                  contentStyle={{ backgroundColor: 'var(--ex-surface)', border: '1px solid var(--ex-line)', borderRadius: '12px' }}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -168,7 +168,7 @@ const Analytics = () => {
           </div>
         </div>
         
-        <div className="lg:col-span-2 bg-white/5 border border-white/10 p-6 rounded-2xl overflow-x-auto">
+        <div className="lg:col-span-2 bg-ex-surface border border-white/10 p-6 rounded-2xl overflow-x-auto">
           <h3 className="text-lg font-semibold text-white mb-6">Regional Metrics</h3>
           <table className="w-full min-w-[500px]">
             <thead>

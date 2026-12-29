@@ -22,7 +22,7 @@ const miniData = [
 ];
 
 const StatCard = ({ title, value, change, isPositive, icon: Icon, iconClass }) => (
-  <div className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:border-white/20 transition-all group">
+  <div className="bg-ex-surface border border-white/10 p-6 rounded-2xl hover:border-white/20 transition-all group">
     <div className="flex items-start justify-between mb-4">
       <div className={`p-3 rounded-xl bg-white/5 ${iconClass}`}>
         <Icon className="w-6 h-6" />
@@ -40,17 +40,17 @@ const StatCard = ({ title, value, change, isPositive, icon: Icon, iconClass }) =
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={miniData}>
           <defs>
-            <linearGradient id={`gradient-${title}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor={isPositive ? '#10b981' : '#f43f5e'} stopOpacity={0.3}/>
-              <stop offset="95%" stopColor={isPositive ? '#10b981' : '#f43f5e'} stopOpacity={0}/>
+            <linearGradient id={`gradient-${title.replace(/\s+/g, '-')}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={isPositive ? 'var(--ex-ok)' : 'var(--ex-bad)'} stopOpacity={0.3}/>
+              <stop offset="95%" stopColor={isPositive ? 'var(--ex-ok)' : 'var(--ex-bad)'} stopOpacity={0}/>
             </linearGradient>
           </defs>
           <Area 
             type="monotone" 
             dataKey="v" 
-            stroke={isPositive ? '#10b981' : '#f43f5e'} 
+            stroke={isPositive ? 'var(--ex-ok)' : 'var(--ex-bad)'} 
             fillOpacity={1} 
-            fill={`url(#gradient-${title})`} 
+            fill={`url(#gradient-${title.replace(/\s+/g, '-')})`} 
             strokeWidth={2}
           />
         </AreaChart>
@@ -80,10 +80,10 @@ const Dashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white/5 border border-white/10 p-6 rounded-2xl">
+        <div className="lg:col-span-2 bg-ex-surface border border-white/10 p-6 rounded-2xl">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-semibold text-white">Project Momentum</h3>
-            <button className="text-xs text-[#a5b4fc] hover:text-white transition-colors bg-[#4F46E5]/10 px-3 py-1.5 rounded-lg border border-[#4F46E5]/20">
+            <button className="text-xs !text-ex-accent-text transition-colors bg-[#4F46E5]/10 px-3 py-1.5 rounded-lg border border-[#4F46E5]/20">
               View Report
             </button>
           </div>
@@ -91,15 +91,15 @@ const Dashboard = () => {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={miniData}>
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
-                  itemStyle={{ color: '#fff' }}
+                  contentStyle={{ backgroundColor: 'var(--ex-surface)', border: '1px solid var(--ex-line)', borderRadius: '12px' }}
+                  itemStyle={{ color: 'var(--ex-ink)' }}
                 />
                 <Line 
                   type="monotone" 
                   dataKey="v" 
-                  stroke="#4F46E5" 
+                  stroke="var(--ex-accent)" 
                   strokeWidth={4} 
-                  dot={{ r: 4, fill: '#4F46E5' }}
+                  dot={{ r: 4, fill: 'var(--ex-accent)' }}
                   activeDot={{ r: 6, strokeWidth: 0 }}
                 />
               </LineChart>
@@ -107,7 +107,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white/5 border border-white/10 p-6 rounded-2xl flex flex-col">
+        <div className="bg-ex-surface border border-white/10 p-6 rounded-2xl flex flex-col">
           <h3 className="text-lg font-semibold text-white mb-6">Recent Activity</h3>
           <div className="space-y-6 flex-1">
             {[1, 2, 3, 4].map((i) => (

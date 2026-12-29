@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion as Motion } from 'framer-motion';
-import { ArrowRight, BrainCircuit, Building2, CheckCircle2, Layers3, Rocket, ShieldCheck, Sparkles, Workflow, Bot, BarChart3 } from 'lucide-react';
+import { ArrowRight, BrainCircuit, Building2, CheckCircle2, Layers3, Rocket, ShieldCheck, Workflow, Bot, BarChart3 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 
@@ -74,7 +74,6 @@ export default function CoreEnitexa() {
             <div className="space-y-20">
                 <section>
                     <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                        <span className="text-indigo-300">(01)</span>
                         <span>Operating Model</span>
                         <span className="h-px flex-1 bg-white/[0.08]" />
                     </div>
@@ -109,7 +108,6 @@ export default function CoreEnitexa() {
 
                 <section>
                     <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                        <span className="text-indigo-300">(02)</span>
                         <span>Pillars</span>
                         <span className="h-px flex-1 bg-white/[0.08]" />
                     </div>
@@ -147,7 +145,6 @@ export default function CoreEnitexa() {
 
                 <section>
                     <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                        <span className="text-indigo-300">(03)</span>
                         <span>Why Enitexa.Ai</span>
                         <span className="h-px flex-1 bg-white/[0.08]" />
                         <ShieldCheck className="h-4 w-4 text-indigo-300" />
@@ -167,7 +164,6 @@ export default function CoreEnitexa() {
 
                 <section>
                     <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-                        <span className="text-indigo-300">(04)</span>
                         <span>Platforms</span>
                         <span className="h-px flex-1 bg-white/[0.08]" />
                         <Layers3 className="h-4 w-4 text-indigo-300" />
@@ -203,40 +199,6 @@ export default function CoreEnitexa() {
                     </div>
                 </section>
 
-                <section className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0B0F19] p-10 text-center sm:p-14">
-                    <div className="pf-dotgrid absolute inset-0 opacity-30" aria-hidden="true" />
-                    <div className="relative">
-                        <p className="pf-mono inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-indigo-300">
-                            <Sparkles className="h-3.5 w-3.5" />
-                            Next Step
-                        </p>
-                        <h2 className="pf-display mx-auto mt-4 max-w-2xl text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold leading-tight text-white">
-                            Need a clear plan for your next build?
-                        </h2>
-                        <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-slate-400">Let’s align your business goals, technical scope, and delivery timeline in one strategic call.</p>
-                        <button
-                            onClick={() => navigate('/enitexa.ai/contact')}
-                            data-cursor="Book"
-                            className="mt-8 inline-flex items-center gap-2 rounded-full border border-white bg-white px-8 py-4 text-sm font-semibold text-black transition-all duration-500 hover:bg-transparent hover:text-white"
-                        >
-                            Book Strategy Call
-                            <ArrowRight className="h-4 w-4" />
-                        </button>
-                    </div>
-                </section>
-
-                <section className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
-                    {[
-                        { value: '50+', label: 'Projects Delivered' },
-                        { value: '8+', label: 'Years Experience' },
-                        { value: '100%', label: 'Delivery Commitment' },
-                    ].map((item) => (
-                        <article key={item.label} className="group bg-[#0B0F19] p-8 text-center transition-colors duration-500 hover:bg-[#10152a]">
-                            <p className="pf-display text-4xl font-extrabold text-white">{item.value}</p>
-                            <p className="pf-mono mt-3 text-[9px] uppercase tracking-[0.22em] text-slate-500">{item.label}</p>
-                        </article>
-                    ))}
-                </section>
             </div>
         </EnitexaPageShell>
     );

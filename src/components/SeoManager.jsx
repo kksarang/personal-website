@@ -26,6 +26,11 @@ const ENITEXA_BY_PATH = {
     description:
       'Enitexa.Ai services: mobile app development, website development, UI/UX design, branding, and scalable software solutions.',
   },
+  '/enitexa.ai/products': {
+    title: 'Products | Enitexa.Ai — ERP, Laundry Software & SaaS',
+    description:
+      'Software products by Enitexa.Ai: an ERP console, Cleanso laundry software, a SaaS platform and a planning assistant. Open the demos in your browser.',
+  },
   '/enitexa.ai/work': {
     title: 'Work & Case Studies | Enitexa.Ai',
     description:
@@ -52,9 +57,9 @@ const ENITEXA_BY_PATH = {
       'Core Enitexa.Ai — our principles, process, and approach to building modern software products.',
   },
   '/enitexa.ai/learning': {
-    title: 'Learning | Enitexa.Ai',
+    title: 'Learning | Free Coding Tutorials & Career Roadmaps — Enitexa.Ai',
     description:
-      'Enitexa.Ai learning resources for mobile and software development.',
+      'Free tutorials in HTML, JavaScript, React, Python, Java, SQL and more, with in-depth guides, interview questions and career roadmaps.',
   },
 };
 

@@ -1,12 +1,9 @@
 import React, { useEffect } from 'react';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import Lenis from 'lenis';
-import { ArrowUpRight, ArrowUp } from 'lucide-react';
 import KksystemsNavbar from '../components/KkSystems/KksystemsNavbar';
-import StickyCTA from '../components/KkSystems/StickyCTA';
-import PremiumCursor from '../components/ui/PremiumCursor';
-import Magnetic from '../components/ui/Magnetic';
 import EnitexaMark from '../components/KkSystems/EnitexaMark';
+import { Btn, Container } from '../components/KkSystems/kit';
 
 const ScrollToSection = () => {
     const { pathname, hash } = useLocation();
@@ -40,11 +37,7 @@ const ScrollToSection = () => {
 
 /* App-like routes (dashboards/demos) keep native scrolling for nested panes */
 const isAppRoute = (pathname) =>
-    pathname.includes('/erp') || pathname.includes('/saas/demo') || pathname.includes('/learning/practice');
-
-/* Pages with their own mobile sticky bars — avoid stacking global StickyCTA */
-const hideGlobalStickyCta = (pathname) =>
-    pathname.includes('/learning/mobile-development');
+    pathname.startsWith('/enitexa.ai/erp') || pathname.includes('/saas/demo') || pathname.includes('/learning/practice');
 
 const useSmoothScroll = (enabled) => {
     useEffect(() => {
@@ -78,117 +71,69 @@ const FOOTER_LINKS = [
         title: 'Company',
         links: [
             { label: 'About', to: '/enitexa.ai/about' },
-            { label: 'Services', to: '/enitexa.ai/services' },
+            { label: 'How we work', to: '/enitexa.ai/core-enitexa' },
             { label: 'Work', to: '/enitexa.ai/work' },
-            { label: 'Core Enitexa.Ai', to: '/enitexa.ai/core-enitexa' },
+            { label: 'Learning', to: '/enitexa.ai/learning' },
         ],
     },
     {
         title: 'Products',
         links: [
-            { label: 'Enitexa.Ai', to: '/enitexa.ai/ai' },
-            { label: 'SaaS Platform', to: '/enitexa.ai/saas' },
-            { label: 'ERP Demo', to: '/enitexa.ai/erp/dashboard' },
-            { label: 'Learning', to: '/enitexa.ai/learning' },
+            { label: 'ERP', to: '/enitexa.ai/solutions/erp' },
+            { label: 'Cleanso', to: '/enitexa.ai/cleanso' },
+            { label: 'SaaS platform', to: '/enitexa.ai/saas' },
+            { label: 'Assistant', to: '/enitexa.ai/ai' },
         ],
     },
     {
-        title: 'Solutions',
+        title: 'Services',
         links: [
-            { label: 'Mobile Apps', to: '/enitexa.ai/solutions/mobile' },
-            { label: 'Web Platforms', to: '/enitexa.ai/solutions/web' },
-            { label: 'ERP Systems', to: '/enitexa.ai/solutions/erp' },
-            { label: 'Contact', to: '/enitexa.ai/contact' },
+            { label: 'Mobile apps', to: '/enitexa.ai/solutions/mobile' },
+            { label: 'Web platforms', to: '/enitexa.ai/solutions/web' },
+            { label: 'All services', to: '/enitexa.ai/services' },
         ],
     },
 ];
 
-const EnitexaFooter = () => (
-    <footer className="enitexa-footer relative z-10 overflow-hidden border-t border-white/[0.08] bg-[#050507]">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9eb0ff]/45 to-transparent" aria-hidden="true" />
-        <div className="absolute left-1/2 top-0 h-72 w-[720px] -translate-x-1/2 rounded-full bg-[#7d96ff]/[0.08] blur-[110px]" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-[90rem] px-4 pt-16 sm:px-10 sm:pt-20 lg:px-16">
-            {/* Giant CTA */}
-            <div className="flex flex-col items-start justify-between gap-8 pb-12 sm:gap-10 sm:pb-16 md:flex-row md:items-end">
-                <Link to="/enitexa.ai/contact" data-cursor="Say hi" className="group block min-w-0">
-                    <p className="pf-mono mb-4 text-[10px] uppercase tracking-[0.3em] text-white/35 sm:mb-5 sm:text-[11px] sm:tracking-[0.35em]">
-                        Next step
-                    </p>
-                    <h2 className="pf-cta-giant pf-display text-[clamp(1.85rem,8vw,4.25rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-white">
-                        Let’s build
-                        <br />
-                        <span className="pf-outline-text">what’s next</span>
-                        <span className="pf-gradient-text">.</span>
-                    </h2>
-                </Link>
-                <Magnetic strength={0.35}>
-                    <Link
-                        to="/enitexa.ai/contact"
-                        aria-label="Contact Enitexa.Ai"
-                        className="enitexa-footer-orb group flex h-20 w-20 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-500 hover:border-indigo-400 hover:bg-indigo-500 sm:h-32 sm:w-32"
-                    >
-                        <ArrowUpRight className="h-7 w-7 sm:h-8 sm:w-8 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                    </Link>
-                </Magnetic>
-            </div>
-
-            {/* Link columns */}
-            <div className="grid grid-cols-2 gap-8 border-t border-white/[0.07] py-10 sm:gap-10 sm:py-14 md:grid-cols-5">
+const EnitexaFooter = ({ showCta }) => (
+    <footer className="enitexa-saas-shell-dark relative z-10">
+        <Container className="pb-8 pt-16 sm:pt-20">
+            {showCta ? (
+                <div className="flex flex-col items-start gap-8 pb-16 sm:pb-20 lg:flex-row lg:items-end lg:justify-between">
+                    <h2 className="max-w-3xl text-[clamp(2.25rem,6vw,4.75rem)] leading-none">Tell us what you need built.</h2>
+                    <Btn to="/enitexa.ai/contact" arrow>Start a project</Btn>
+                </div>
+            ) : null}
+            <div className={`grid grid-cols-2 gap-10 pb-12 md:grid-cols-5 ${showCta ? 'border-t border-ex-line pt-12' : ''}`}>
                 <div className="col-span-2">
-                    <div className="flex max-w-full items-center overflow-hidden">
-                        <EnitexaMark height={26} className="sm:[&_img]:h-[30px]" alt="Enitexa.Ai" />
-                    </div>
-                    <p className="pf-mono mt-5 text-[10px] uppercase tracking-[0.3em] text-indigo-300/80">
-                        Digital & Software Solutions
-                    </p>
-                    <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/50">
-                        Apps, platforms, AI, branding, and growth systems —
-                        <span className="text-white/80"> under one partner model.</span>
-                    </p>
+                    <EnitexaMark height={28} tone="light" />
+                    <address className="mt-5 space-y-1.5 not-italic text-ex-muted">
+                        <a className="block w-fit hover:text-ex-ink" href="mailto:info.enitexa@gmail.com">info.enitexa@gmail.com</a>
+                        <a className="block w-fit hover:text-ex-ink" href="tel:+919995254290">+91 99952 54290</a>
+                        <span className="block">Kakkanad, Kochi, India</span>
+                    </address>
                 </div>
                 {FOOTER_LINKS.map((col) => (
-                    <div key={col.title} className="min-w-0">
-                        <p className="pf-mono mb-4 text-[10px] uppercase tracking-[0.3em] text-white/30 sm:mb-5">
-                            {col.title}
-                        </p>
-                        <ul className="space-y-2.5 sm:space-y-3">
+                    <nav key={col.title} aria-label={col.title}>
+                        <p className="font-semibold">{col.title}</p>
+                        <ul className="mt-4 space-y-2.5">
                             {col.links.map((link) => (
                                 <li key={link.label}>
-                                    <Link
-                                        to={link.to}
-                                        className="text-sm text-white/55 transition-colors duration-300 hover:text-white"
-                                    >
-                                        {link.label}
-                                    </Link>
+                                    <Link to={link.to} className="text-ex-muted hover:text-ex-ink">{link.label}</Link>
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </nav>
                 ))}
             </div>
-
-            {/* Bottom bar */}
-            <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] py-7 text-[11px] text-white/30 md:flex-row">
-                <p className="pf-mono uppercase tracking-[0.2em]">
-                    © {new Date().getFullYear()} Enitexa.Ai — All rights reserved
-                </p>
-                <button
-                    type="button"
-                    onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' }))}
-                    className="pf-mono flex items-center gap-2 uppercase tracking-[0.2em] transition-colors hover:text-white"
-                >
-                    Back to top <ArrowUp className="h-3.5 w-3.5" />
-                </button>
-            </div>
-        </div>
+            <p className="border-t border-ex-line pt-6 text-sm text-ex-faint">© {new Date().getFullYear()} Enitexa.Ai</p>
+        </Container>
     </footer>
 );
 
 const KksystemsLayout = () => {
-    const location = useLocation();
-    const appRoute = isAppRoute(location.pathname);
-    const showStickyCta = !appRoute && !hideGlobalStickyCta(location.pathname);
+    const { pathname } = useLocation();
+    const appRoute = isAppRoute(pathname);
     useSmoothScroll(!appRoute);
 
     useEffect(() => {
@@ -197,24 +142,15 @@ const KksystemsLayout = () => {
     }, []);
 
     return (
-        <div className="enitexa-root relative flex min-h-screen flex-col overflow-x-hidden">
-            {!appRoute && <PremiumCursor />}
-            {!appRoute && <div className="pf-grain" aria-hidden="true" />}
-            {!appRoute && (
-                <div className="pointer-events-none fixed inset-0 z-0">
-                    <div className="enitexa-ambient absolute inset-0" />
-                    <div className="enitexa-theme-orb enitexa-theme-orb--a absolute" aria-hidden />
-                    <div className="enitexa-theme-orb enitexa-theme-orb--b absolute" aria-hidden />
-                    <div className="enitexa-theme-veil absolute inset-0" aria-hidden />
-                </div>
-            )}
+        <div className="enitexa-root relative flex min-h-screen flex-col">
             {!appRoute && <KksystemsNavbar />}
             {!appRoute && <ScrollToSection />}
-            <main className="relative z-10 min-h-0 min-w-0 w-full flex-1 pb-[env(safe-area-inset-bottom,0px)]">
+            <main className="relative min-h-0 w-full min-w-0 flex-1">
                 <Outlet />
             </main>
-            {showStickyCta && <StickyCTA />}
-            {!appRoute && location.pathname !== '/enitexa.ai/ai' && <EnitexaFooter />}
+            {!appRoute && pathname !== '/enitexa.ai/ai' && (
+                <EnitexaFooter showCta={!pathname.startsWith('/enitexa.ai/contact')} />
+            )}
         </div>
     );
 };

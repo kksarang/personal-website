@@ -1,0 +1,222 @@
+/* ===========================================================
+   ENITEXA.AI THEME
+   One set of tokens drives every page under .enitexa-root.
+   Light is the default; .dark and .enitexa-saas-shell-dark
+   only change token values, never individual components.
+   =========================================================== */
+
+.enitexa-root {
+  --ex-bg: #f4f5f6;
+  --ex-surface: #ffffff;
+  --ex-surface-2: #eaecee;
+  --ex-ink: #111315;
+  --ex-muted: #50565e;
+  --ex-faint: #666c75;
+  --ex-line: #d9dce0;
+  --ex-accent: #d63a02;
+  --ex-accent-hover: #b53000;
+  --ex-on-accent: #ffffff;
+  --ex-accent-text: #bd3300;
+  --ex-accent-dim: #fdebe4;
+  --ex-ok: #067245;
+  --ex-ok-dim: #e0f4ea;
+  --ex-warn: #8a5a00;
+  --ex-bad: #c02636;
+  --ex-chart-2: #2b6f8c;
+
+  overflow-x: clip;
+  background: var(--ex-bg);
+  color: var(--ex-ink);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+.dark .enitexa-root,
+.enitexa-root .enitexa-saas-shell-dark {
+  --ex-bg: #0e1011;
+  --ex-surface: #17191b;
+  --ex-surface-2: #212427;
+  --ex-ink: #f3f4f5;
+  --ex-muted: #aab0b7;
+  --ex-faint: #8b929a;
+  --ex-line: #2c3034;
+  --ex-accent: #ff6532;
+  --ex-accent-hover: #ff814f;
+  --ex-on-accent: #160600;
+  --ex-accent-text: #ff8a61;
+  --ex-accent-dim: #33190f;
+  --ex-ok: #54c792;
+  --ex-ok-dim: #12291f;
+  --ex-warn: #e8b04b;
+  --ex-bad: #ff7a85;
+  --ex-chart-2: #6cb6d4;
+}
+.enitexa-root .enitexa-saas-shell-dark { color: var(--ex-ink); }
+.enitexa-page, .enitexa-saas-shell-dark { background: var(--ex-bg); }
+
+/* ---------- Type ---------- */
+.enitexa-root :is(h1, h2, h3, h4, h5, .pf-display, .ex-display) {
+  font-family: 'Bricolage Grotesque', 'Instrument Sans', sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.enitexa-root :is(h1, h2, h3, h4, h5) { color: var(--ex-ink); }
+.enitexa-root :is(h1, h2) { font-weight: 700; }
+.enitexa-root p { text-wrap: pretty; }
+
+/* Former micro-labels: readable sentence-case text */
+.enitexa-root .pf-mono,
+.enitexa-root .uppercase[class*='tracking-'] {
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.enitexa-root .pf-mono:not(.text-sm, .text-base),
+.enitexa-root :is([class~='text-[8px]'], [class~='text-[9px]'], [class~='text-[10px]'], [class~='text-[11px]']) {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.enitexa-root .pf-outline-text { color: var(--ex-faint); }
+.enitexa-root .pf-gradient-text { color: var(--ex-accent-text); }
+
+.enitexa-root ::selection { background: var(--ex-accent); color: var(--ex-on-accent); }
+.enitexa-root :is(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--ex-accent);
+  outline-offset: 3px;
+}
+
+/* A label directly above its own heading only repeats it */
+.enitexa-root .pf-mono:has(> .h-px):has(+ :is(h2, .pf-display)) { display: none; }
+
+.enitexa-root .pf-mono:has(> .h-px) { margin-bottom: 1rem; }
+
+/* ---------- Shared surfaces ---------- */
+.enitexa-root :is(.premium-surface, .enitexa-glass) {
+  background: var(--ex-surface);
+  border: 1px solid var(--ex-line);
+}
+.enitexa-root .premium-gradient-text { color: var(--ex-accent-text); }
+.enitexa-contained-scroll {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Tailwind palette → tokens ----------
+   Inner pages were written against a dark slate/indigo palette.
+   Mapping the utilities once keeps them correct in both themes. */
+.enitexa-root :is([class~='text-white'], [class~='text-white/90'], [class~='text-white/80'], [class~='text-slate-50'], [class~='text-slate-100'], [class~='text-slate-200'], [class~='text-gray-100'], [class~='text-gray-900']) { color: var(--ex-ink) !important; }
+.enitexa-root :is([class~='text-white/70'], [class~='text-white/60'], [class~='text-white/55'], [class~='text-white/50'], [class~='text-white/40'], [class~='text-slate-300'], [class~='text-slate-400'], [class~='text-gray-300'], [class~='text-gray-400'], [class~='text-gray-500'], [class~='text-gray-600']) { color: var(--ex-muted) !important; }
+.enitexa-root :is([class~='text-white/35'], [class~='text-white/30'], [class~='text-white/20'], [class~='text-white/10'], [class~='text-white/5'], [class~='text-slate-500'], [class~='text-slate-600'], [class~='text-slate-700']) { color: var(--ex-faint) !important; }
+.enitexa-root :is([class~='text-white/[0.07]'], [class~='text-white/[0.08]']) { color: var(--ex-line) !important; }
+.enitexa-root :is([class*='text-indigo-'], [class*='text-violet-'], [class*='text-purple-'], [class*='text-cyan-'], [class*='text-sky-'], [class*='text-fuchsia-'], [class~='text-[#a5b4fc]'], [class~='text-[#9eb0ff]'], [class~='text-[#22D3EE]'], [class~='text-[#4F46E5]']):not([class*='hover:text-indigo'], [class*='hover:text-violet'], [class*='hover:text-['], [class*='text-white'], [class*='text-slate']) { color: var(--ex-accent-text) !important; }
+.enitexa-root [class*='text-emerald-']:not([class*='text-white']) { color: var(--ex-ok) !important; }
+.enitexa-root :is([class*='text-amber-'], [class*='text-yellow-']) { color: var(--ex-warn) !important; }
+.enitexa-root :is([class*='text-rose-'], [class*='text-red-']) { color: var(--ex-bad) !important; }
+.enitexa-root :is([class~='hover:text-white'], [class~='hover:text-indigo-200'], [class~='hover:text-indigo-300']):hover,
+.enitexa-root .group:hover :is([class~='group-hover:text-white'], [class~='group-hover:text-slate-300'], [class~='group-hover:text-white/70'], [class~='group-hover:text-white/75'], [class~='group-hover:text-slate-200']) { color: var(--ex-ink) !important; }
+
+.enitexa-root :is([class*=' border-white/'], [class^='border-white/'], [class*=' border-slate-'], [class*=' border-gray-'], [class*=' border-indigo-'], [class*=' border-purple-'], [class*=' border-cyan-'], [class*=' divide-white/'] > *) { border-color: var(--ex-line) !important; }
+.enitexa-root :is([class*='hover:border-indigo'], [class*='hover:border-white']):hover { border-color: var(--ex-ink) !important; }
+.enitexa-root [class*='focus:border-']:focus { border-color: var(--ex-accent) !important; }
+
+.enitexa-root :is([class*=' bg-[#0'], [class^='bg-[#0'], [class*=' bg-[#1'], [class^='bg-[#1'], [class*=' bg-slate-9'], [class*=' bg-gray-9']) { background-color: var(--ex-surface) !important; }
+.enitexa-root :is([class*=' bg-white/'], [class^='bg-white/'], [class~='bg-black/20'], [class~='bg-black/25'], [class~='bg-black/30'], [class~='bg-black/35'], [class~='bg-black/40'], [class~='bg-gray-50']) { background-color: var(--ex-surface-2) !important; }
+.enitexa-root :is(.gap-px, .h-px, .w-px)[class*='bg-white/'] { background-color: var(--ex-line) !important; }
+.enitexa-root :is([class*='hover:bg-[#10152a]'], [class*='hover:bg-white/']):hover { background-color: var(--ex-surface-2) !important; }
+.enitexa-root :is([class*=' bg-indigo-500/'], [class*=' bg-indigo-400/'], [class*=' bg-indigo-300/'], [class*=' bg-purple-500/'], [class*=' bg-violet-'], [class*=' bg-cyan-'], [class*=' bg-fuchsia-'], [class*=' bg-[#4F46E5]/']) { background-color: var(--ex-accent-dim) !important; }
+.enitexa-root :is([class*=' bg-emerald-300/'], [class*=' bg-emerald-400/'], [class*=' bg-emerald-500/']) { background-color: var(--ex-ok-dim) !important; }
+
+/* Gradients carried no meaning: flatten to the accent */
+.enitexa-root :is([class*='from-indigo-'], [class*='from-purple-'], [class*='from-violet-'], [class*='from-cyan-'], [class*='from-blue-'], [class*='from-pink-'], [class*='from-rose-'], [class*='from-emerald-'], [class*='from-sky-'], [class*='from-fuchsia-'], [class*='from-[#4F46E5]'], [class*='from-[#9eb0ff]'], [class*='from-[#7d96ff]']) {
+  background-image: none !important;
+  background-color: var(--ex-accent-dim) !important;
+}
+/* Decorative gradient overlays */
+.enitexa-root .pointer-events-none[class*='gradient'] { display: none; }
+/* Dark navy washes become a plain surface */
+.enitexa-root :is([class*='from-[#0'], [class*='from-slate-'], [class*='from-[#1'], [class*='bg-[linear-gradient'], [class*='bg-[radial-gradient']) {
+  background-image: none !important;
+  background-color: var(--ex-surface) !important;
+}
+.enitexa-root .pf-row-link { transition: background-color 0.2s; }
+.enitexa-root .pf-row-link:hover { background-color: var(--ex-surface); }
+
+/* Solid accent and solid ink buttons (last: these win over text rules) */
+.enitexa-root :is([class~='bg-indigo-400'], [class~='bg-indigo-500'], [class~='bg-indigo-600'], [class~='bg-[#4F46E5]'], .saas-dash-tab-active),
+.enitexa-root :is([class~='hover:bg-indigo-500'], [class~='hover:bg-indigo-400'], [class~='hover:bg-indigo-600']):hover {
+  background-color: var(--ex-accent) !important;
+  color: var(--ex-on-accent) !important;
+}
+.enitexa-root :is(button, a)[class~='bg-white'] {
+  background-color: var(--ex-ink) !important;
+  border-color: var(--ex-ink) !important;
+  color: var(--ex-bg) !important;
+}
+.enitexa-root :is(button, a)[class~='bg-white']:hover {
+  background-color: var(--ex-accent) !important;
+  border-color: var(--ex-accent) !important;
+  color: var(--ex-on-accent) !important;
+}
+
+/* ---------- Components ---------- */
+.ex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.375rem;
+  border-radius: 0.625rem;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+.ex-btn--sm { min-height: 2.5rem; padding: 0 1rem; font-size: 0.9375rem; }
+.ex-btn--primary { background: var(--ex-accent); color: var(--ex-on-accent); }
+.ex-btn--primary:hover { background: var(--ex-accent-hover); }
+.ex-btn--ghost { border-color: var(--ex-line); background: var(--ex-surface); color: var(--ex-ink); }
+.ex-btn--ghost:hover { border-color: var(--ex-ink); }
+
+.ex-link {
+  color: var(--ex-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ex-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.ex-link:hover { color: var(--ex-accent-text); }
+
+.ex-field {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8125rem 1rem;
+  border: 1px solid var(--ex-line);
+  border-radius: 0.625rem;
+  background: var(--ex-bg);
+  color: var(--ex-ink);
+}
+.enitexa-root ::placeholder { color: var(--ex-faint) !important; opacity: 1; }
+
+/* Hero stage: the panel takes the colour of the product on show */
+.ex-stage { transition: background-color 0.6s ease; }
+@keyframes ex-screen-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+.ex-screen { animation: ex-screen-in 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.ex-screen--late { animation-delay: 0.1s; animation-fill-mode: backwards; }
+@keyframes ex-progress { from { transform: scaleX(0); } }
+.ex-progress { transform-origin: left; animation: ex-progress linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-stage, .ex-screen, .ex-progress { animation: none; transition: none; }
+}
+
+/* Buttons that used a gradient fill are primary actions */
+.enitexa-root :is(button, a)[class*='bg-gradient-to'] {
+  background-color: var(--ex-accent) !important;
+  color: var(--ex-on-accent) !important;
+}

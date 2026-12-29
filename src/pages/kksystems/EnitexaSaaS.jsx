@@ -79,7 +79,7 @@ const auditActivity = [
     { t: 'Exports', val: 7 },
 ];
 
-const chartMutedAxis = { stroke: '#64748b', fontSize: 10 };
+const chartMutedAxis = { stroke: 'var(--ex-faint)', fontSize: 10 };
 const tooltipStyles = {
     contentStyle: {
         background: 'rgba(15,23,42,0.95)',
@@ -150,7 +150,7 @@ function SpotlightHero({ navigate }) {
             <div
                 className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-300"
                 style={{
-                    background: `radial-gradient(680px circle at ${glow.x}px ${glow.y}px, rgba(99,102,241,0.12), transparent 55%)`,
+                    background: `radial-gradient(680px circle at ${glow.x}px ${glow.y}px, transparent, transparent)`,
                 }}
             />
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_85%_70%_at_50%_30%,black,transparent)]" />
@@ -235,15 +235,15 @@ function SpotlightHero({ navigate }) {
                                         <AreaChart data={spendTrend} margin={{ top: 4, right: 4, left: -18, bottom: 0 }}>
                                             <defs>
                                                 <linearGradient id="saasSpend" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stopColor="#818cf8" stopOpacity={0.45} />
-                                                    <stop offset="100%" stopColor="#818cf8" stopOpacity={0} />
+                                                    <stop offset="0%" stopColor="var(--ex-accent)" stopOpacity={0.45} />
+                                                    <stop offset="100%" stopColor="var(--ex-accent)" stopOpacity={0} />
                                                 </linearGradient>
                                             </defs>
                                             <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.08)" vertical={false} />
                                             <XAxis dataKey="m" {...chartMutedAxis} tickLine={false} axisLine={false} />
                                             <YAxis hide />
                                             <Tooltip contentStyle={tooltipStyles.contentStyle} />
-                                            <Area type="monotone" dataKey="v" stroke="#a5b4fc" strokeWidth={2} fill="url(#saasSpend)" />
+                                            <Area type="monotone" dataKey="v" stroke="var(--ex-accent)" strokeWidth={2} fill="url(#saasSpend)" />
                                         </AreaChart>
                                     </ResponsiveContainer>
                                 </div>
@@ -314,8 +314,8 @@ function SpotlightHero({ navigate }) {
                                             <Bar dataKey="pct" radius={[4, 4, 0, 0]} fill="url(#saasBarGrad)" />
                                             <defs>
                                                 <linearGradient id="saasBarGrad" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stopColor="#22d3ee" />
-                                                    <stop offset="100%" stopColor="#6366f1" />
+                                                    <stop offset="0%" stopColor="var(--ex-chart-2)" />
+                                                    <stop offset="100%" stopColor="var(--ex-accent)" />
                                                 </linearGradient>
                                             </defs>
                                         </BarChart>
@@ -512,7 +512,7 @@ export default function EnitexaSaaS() {
                         <XAxis dataKey="name" {...chartMutedAxis} tickLine={false} axisLine={false} />
                         <YAxis {...chartMutedAxis} tickLine={false} axisLine={false} width={36} domain={[0, 100]} />
                         <Tooltip contentStyle={tooltipStyles.contentStyle} />
-                        <Bar dataKey="pct" fill="#818cf8" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="pct" fill="var(--ex-accent)" radius={[6, 6, 0, 0]} />
                     </BarChart>
                 </ResponsiveContainer>
             );
@@ -538,7 +538,7 @@ export default function EnitexaSaaS() {
                         <XAxis type="number" hide />
                         <YAxis type="category" dataKey="t" {...chartMutedAxis} width={72} tickLine={false} axisLine={false} />
                         <Tooltip contentStyle={tooltipStyles.contentStyle} />
-                        <Bar dataKey="val" radius={[0, 6, 6, 0]} fill="#34d399" />
+                        <Bar dataKey="val" radius={[0, 6, 6, 0]} fill="var(--ex-ok)" />
                     </BarChart>
                 </ResponsiveContainer>
             );
@@ -548,15 +548,15 @@ export default function EnitexaSaaS() {
                 <AreaChart data={spendTrend} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
                 <defs>
                         <linearGradient id="showcaseSpend" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#818cf8" stopOpacity={0.5} />
-                            <stop offset="100%" stopColor="#818cf8" stopOpacity={0} />
+                            <stop offset="0%" stopColor="var(--ex-accent)" stopOpacity={0.5} />
+                            <stop offset="100%" stopColor="var(--ex-accent)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                     <CartesianGrid strokeDasharray="4 8" stroke="rgba(148,163,184,0.08)" vertical={false} />
                     <XAxis dataKey="m" {...chartMutedAxis} tickLine={false} axisLine={false} />
                     <YAxis {...chartMutedAxis} tickLine={false} axisLine={false} width={32} />
                     <Tooltip contentStyle={tooltipStyles.contentStyle} />
-                    <Area type="monotone" dataKey="v" stroke="#6366f1" strokeWidth={2} fill="url(#showcaseSpend)" />
+                    <Area type="monotone" dataKey="v" stroke="var(--ex-accent)" strokeWidth={2} fill="url(#showcaseSpend)" />
               </AreaChart>
             </ResponsiveContainer>
         );
@@ -805,7 +805,7 @@ export default function EnitexaSaaS() {
                                             <ResponsiveContainer width="100%" height="100%">
                                                 <LineChart data={renewalLine} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
                                                     <Tooltip contentStyle={tooltipStyles.contentStyle} cursor={false} />
-                                                    <Line type="monotone" dataKey="risk" stroke="#a5b4fc" strokeWidth={2} dot={false} />
+                                                    <Line type="monotone" dataKey="risk" stroke="var(--ex-accent)" strokeWidth={2} dot={false} />
                                                 </LineChart>
                                             </ResponsiveContainer>
                                         </div>
@@ -815,7 +815,7 @@ export default function EnitexaSaaS() {
                                             <ResponsiveContainer width="100%" height="100%">
                                                 <BarChart data={utilizationBars.slice(0, 3)}>
                                                     <Tooltip contentStyle={tooltipStyles.contentStyle} cursor={false} />
-                                                    <Bar dataKey="pct" fill="#22d3ee" radius={[4, 4, 0, 0]} />
+                                                    <Bar dataKey="pct" fill="var(--ex-chart-2)" radius={[4, 4, 0, 0]} />
                                                 </BarChart>
                                             </ResponsiveContainer>
                                         </div>
@@ -1166,7 +1166,7 @@ export default function EnitexaSaaS() {
                     className="relative overflow-hidden rounded-[1.75rem] border border-white/[0.14] px-8 py-16 text-center md:py-20"
                     style={{
                         background:
-                            'radial-gradient(ellipse 120% 100% at 50% -20%, rgba(99,102,241,0.35), transparent 52%), linear-gradient(to bottom, #10173a, #080c18)',
+                            'var(--ex-surface)',
                         boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 40px 120px -52px rgba(99,102,241,0.45)',
                     }}
                 >

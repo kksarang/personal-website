@@ -241,25 +241,25 @@ export const projects = [
     },
     {
         id: 2,
-        title: "HOLY BRO INTERNATIONAL",
+        title: "Holy Bro Group",
         slug: "holybro-qatar",
         description: "A comprehensive digital presence for Qatar's leading diversified service provider.",
         tags: ["React", "Corporate Website", "UI/UX Design"],
         technologies: ["React.js", "Tailwind CSS", "Vite", "Framer Motion"],
-        github: "https://kksarang.github.io/holybro/",
+        github: "https://holybrogroupqatar.com/",
         playStore: null,
         featured: true,
         heroImage: "https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
         appDetails: {
             category: "Corporate Services",
             platform: "Web Application",
-            client: "HOLY BRO INTERNATIONAL W.L.L",
+            client: "Holy Bro Group W.L.L",
             techStack: "React + TailwindCSS",
             releaseType: "Production",
-            availability: "Live",
+            availability: "Live — holybrogroupqatar.com",
             targetAudience: "B2B / B2C Services in Qatar"
         },
-        overview: "HOLY BRO INTERNATIONAL W.L.L is a premier service-based organization in Qatar, delivering exceptional value across Real Estate, Trading, Contracting, Transportation, and Manpower Supply. To establish a formidable digital footprint, we architected a modern, extremely fast-loading corporate website tailored to showcase their diversified portfolio.\n\nThe core objective was to move away from legacy templated corporate sites and instead build a highly engaging, custom-coded platform that perfectly highlights their 10+ years of operational excellence in the Middle East. The site architecture needed to support rapid scalability as the company expands its service offerings.",
+        overview: "Holy Bro Group W.L.L is a premier service-based organization in Qatar, delivering exceptional value across Real Estate, Trading, Contracting, Transportation, and Manpower Supply. To establish a formidable digital footprint, we architected a modern, extremely fast-loading corporate website tailored to showcase their diversified portfolio.\n\nThe core objective was to move away from legacy templated corporate sites and instead build a highly engaging, custom-coded platform that perfectly highlights their 10+ years of operational excellence in the Middle East. The site architecture needed to support rapid scalability as the company expands its service offerings.",
         problem: "The client needed a centralized digital hub that could distinctly separate and heavily promote their 5 core business pillars (Real Estate, Contracting, Limousine Services, Security Services, and General Trading) without overwhelming the visitor. Furthermore, representing a highly professional Qatar-based enterprise required an interface that instills immediate trust and prestige, moving beyond basic HTML architectures.",
         solution: "We engineered a dynamic Single Page Application (SPA) using React.js and Tailwind CSS. The solution implements smooth viewport transitions, strictly modular service routing, and highly optimized asset delivery. By heavily utilizing custom component structures, we ensured that the client's brand prestige translates seamlessly into the digital experience, regardless of the user's device.",
         features: [
@@ -281,10 +281,10 @@ export const projects = [
             { layer: "Frontend Engine", stack: "React.js orchestrated via Vite for lightning-fast HMR and optimized production bundling." },
             { layer: "Styling & UI", stack: "Tailwind CSS for utility-first responsive design, ensuring minimal CSS payload." },
             { layer: "State Management", stack: "React Context API and native Hooks for lightweight, prop-drilling-free architecture." },
-            { layer: "Deployment", stack: "Automated GitHub Actions CI/CD pipeline directly integrated with GitHub Pages." }
+            { layer: "Deployment", stack: "Production build served from the client's own domain, holybrogroupqatar.com." }
         ],
-        deployment: "The application is statically generated and deployed via a secure, edge-cached CDN on GitHub Pages, ensuring virtually instantaneous global load times with zero server-side maintenance required.",
-        results: "By establishing this optimized digital presence, HOLY BRO INTERNATIONAL successfully consolidated their 5 distinct service verticals into a single, cohesive brand platform, dramatically improving their online credibility and lead-generation inbound funnels."
+        deployment: "Live at https://holybrogroupqatar.com/ on the client's own domain.",
+        results: "By establishing this optimized digital presence, Holy Bro Group successfully consolidated their 5 distinct service verticals into a single, cohesive brand platform, dramatically improving their online credibility and lead-generation inbound funnels."
     },
     {
         id: 3,
