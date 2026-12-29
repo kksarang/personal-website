@@ -10,7 +10,7 @@ import { productDetails, productFaqs, setupSteps } from '../../data/enitexaProdu
 import { products } from '../../data/enitexaShowcase';
 
 const tabs = [...products.map(({ id }) => ({ id, label: productDetails[id].short })), { id: 'compare', label: 'Compare' }, { id: 'more', label: 'Build to order' }];
-const WIDE = ['cleanso', 'infopark', 'saas'];
+const WIDE = ['orders', 'cleanso', 'infopark', 'saas'];
 
 const faqSchema = {
     '@context': 'https://schema.org',

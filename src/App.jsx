@@ -7,6 +7,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import SeoManager from './components/SeoManager';
 import { lazyRoute } from './utils/lazyRoute';
 
+const OrdersProduct = lazyRoute(() => import('./pages/kksystems/OrdersProduct'));
 const ProjectDetail = lazyRoute(() => import('./components/Projects/ProjectDetail'));
 const WorkPage = lazyRoute(() => import('./components/Work/WorkPage'));
 const LearningPage = lazyRoute(() => import('./components/Learning/LearningPage'));
@@ -105,6 +106,7 @@ function App() {
               <Route path="services/saas-product-development" element={<SaaSDevelopment />} />
               <Route path="services/:slug" element={<ServiceDetail />} />
               <Route path="products" element={<KksystemsProducts />} />
+              <Route path="products/orders" element={<OrdersProduct />} />
               <Route path="products/bakery" element={<BakeryDemo />} />
               <Route path="work" element={<KksystemsWork />} />
               <Route path="work/:id" element={<KksystemsWorkDetails />} />

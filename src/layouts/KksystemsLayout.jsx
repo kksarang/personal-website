@@ -79,6 +79,7 @@ const FOOTER_LINKS = [
     {
         title: 'Products',
         links: [
+            { label: 'Shop and Admin apps', to: '/enitexa.ai/products/orders' },
             { label: 'ERP', to: '/enitexa.ai/solutions/erp' },
             { label: 'Cleanso', to: '/enitexa.ai/cleanso' },
             { label: 'Bakery system', to: '/enitexa.ai/products/bakery' },

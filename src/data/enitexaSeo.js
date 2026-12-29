@@ -21,9 +21,9 @@ export const enitexaSeo = {
       'Mobile app development, React and Angular websites, Django backends, MySQL databases, SaaS, UI/UX, logo design, digital marketing and SEO.',
   },
   '/enitexa.ai/products': {
-    title: 'SaaS Products: Laundry, Bakery, ERP and More | Enitexa.Ai',
+    title: 'Business Apps: Orders, Laundry, Bakery, ERP | Enitexa.Ai',
     description:
-      'Cleanso laundry software, a bakery management system, InfoparkDaily and an ERP. Try the demos, or ask for POS, clinic, school and CRM software.',
+      'Shop and Admin apps to manage your business, Cleanso laundry software, a bakery system and ERP. Try the demos, or ask for POS, clinic, school and CRM software.',
   },
   '/enitexa.ai/work': {
     title: 'Portfolio: Apps, Websites and Platforms | Enitexa.Ai',
@@ -55,6 +55,11 @@ export const enitexaSeo = {
     title: 'Free Coding Tutorials and Career Roadmaps | Enitexa.Ai',
     description:
       'Free tutorials in HTML, JavaScript, React, Python, Java, SQL and more, with in-depth guides, interview questions and career roadmaps.',
+  },
+  '/enitexa.ai/products/orders': {
+    title: 'Shop and Admin Apps for Multi-Branch Business | Enitexa.Ai',
+    description:
+      'Two Android apps to manage your business: shops send orders, you control products, stock, staff and sales. Optional website and CMS.',
   },
   '/enitexa.ai/products/bakery': {
     title: 'Bakery Management System with POS, Live Demo | Enitexa.Ai',

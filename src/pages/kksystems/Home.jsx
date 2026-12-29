@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import HeroShowcase from '../../components/KkSystems/HeroShowcase';
 import BrandPreview from '../../components/KkSystems/BrandPreview';
 import OrderJourney from '../../components/KkSystems/cleanso/OrderJourney';
+import ProductShowcase from '../../components/KkSystems/products/ProductShowcase';
 import ProductRow from '../../components/KkSystems/ProductRow';
 import FounderList from '../../components/KkSystems/FounderList';
 import FAQ from '../../components/KkSystems/FAQ';
@@ -46,6 +47,7 @@ const SERVICE_GROUPS = [
     },
 ];
 
+const MAIN_PRODUCT = products.find((p) => p.id === 'orders');
 const HOME_PRODUCTS = ['bakery', 'infopark'].map((id) => products.find((p) => p.id === id));
 const PICTURED = ['new-scotland-tours', 'nexus-playzone', 'holybro-qatar', 'infopark-daily-app', 'hn-perfumes', 'resumex'].map((slug) => portfolio.find((p) => p.slug === slug));
 const LISTED = ['kk-traveler', 'kkcars', 'kkr-group', 'duotrack', 'activity-tracker', 'expenser-app'].map((slug) => portfolio.find((p) => p.slug === slug));
@@ -111,7 +113,8 @@ const KksystemsHome = () => (
                     text="Software we designed and developed ourselves. Look around, or open a demo in your browser."
                     action={<Link to="/enitexa.ai/products" className="ex-link">All products</Link>}
                 />
-                <div className="mt-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-12">
+                <ProductShowcase product={MAIN_PRODUCT} wide />
+                <div className="mt-24 flex flex-col gap-4 sm:mt-32 md:flex-row md:items-end md:justify-between md:gap-12">
                     <div className="max-w-2xl">
                         <h3 className="text-[clamp(1.6rem,2.8vw,2.25rem)] font-bold leading-tight">Cleanso: a laundry run like a food delivery app</h3>
                         <p className="mt-3 text-lg text-ex-muted">Follow one order through the customer app, the store and the rider app.</p>
