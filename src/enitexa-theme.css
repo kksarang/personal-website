@@ -55,6 +55,9 @@
 .enitexa-root .enitexa-saas-shell-dark { color: var(--ex-ink); }
 .enitexa-page, .enitexa-saas-shell-dark { background: var(--ex-bg); }
 
+/* "hidden" would turn body and #root into scroll containers and stop position: sticky from working */
+html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
+
 /* ---------- Type ---------- */
 .enitexa-root :is(h1, h2, h3, h4, h5, .pf-display, .ex-display) {
   font-family: 'Bricolage Grotesque', 'Instrument Sans', sans-serif;

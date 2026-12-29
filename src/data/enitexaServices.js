@@ -4,7 +4,9 @@ const S = '/enitexa.ai/services';
 export const serviceCatalog = [
     {
         id: 'product-saas',
+        visual: 'saas-product-development',
         title: 'Product and SaaS',
+        short: 'SaaS',
         text: 'Turn an idea or an internal process into software people subscribe to.',
         link: ['SaaS product development', `${S}/saas-product-development`],
         items: [
@@ -18,7 +20,9 @@ export const serviceCatalog = [
     },
     {
         id: 'mobile',
+        visual: 'mobile-app-development',
         title: 'Mobile app development',
+        short: 'Mobile apps',
         text: 'Native and cross-platform apps, from first screen to store approval.',
         link: ['Mobile app development', `${S}/mobile-app-development`],
         items: [
@@ -32,7 +36,9 @@ export const serviceCatalog = [
     },
     {
         id: 'web',
+        visual: 'website-development',
         title: 'Website and web app development',
+        short: 'Websites',
         text: 'Company websites, online shops and browser-based software.',
         link: ['Website development', `${S}/website-development`],
         items: [
@@ -46,7 +52,9 @@ export const serviceCatalog = [
     },
     {
         id: 'backend',
+        visual: 'backend-development',
         title: 'Backend, database and cloud',
+        short: 'Backend and cloud',
         text: 'The server side that keeps apps fast, secure and in sync.',
         link: ['Backend and database development', `${S}/backend-development`],
         items: [
@@ -60,7 +68,9 @@ export const serviceCatalog = [
     },
     {
         id: 'business',
+        visual: 'erp-development',
         title: 'Business software',
+        short: 'Business software',
         text: 'Replace registers, spreadsheets and disconnected tools.',
         link: ['ERP development', `${S}/erp-development`],
         items: [
@@ -74,7 +84,9 @@ export const serviceCatalog = [
     },
     {
         id: 'design',
+        visual: 'ui-ux-design',
         title: 'UI, UX and brand design',
+        short: 'Design',
         text: 'Screens that are easy to use and a brand that is easy to remember.',
         link: ['UI and UX design', `${S}/ui-ux-design`],
         items: [
@@ -88,7 +100,9 @@ export const serviceCatalog = [
     },
     {
         id: 'growth',
+        visual: 'seo-services',
         title: 'Digital marketing and SEO',
+        short: 'Marketing and SEO',
         text: 'Get found, get enquiries and see which channel brought them.',
         link: ['Digital marketing', `${S}/digital-marketing`],
         items: [
@@ -102,7 +116,9 @@ export const serviceCatalog = [
     },
     {
         id: 'support',
+        visual: 'support',
         title: 'Support and maintenance',
+        short: 'Support',
         text: 'Keep what you have running, or hand us something half-finished.',
         link: ['Ask about support', '/enitexa.ai/contact'],
         items: [
@@ -133,4 +149,58 @@ export const techStack = [
     ['Cloud', ['AWS', 'Google Cloud', 'Firebase', 'Vercel', 'Docker', 'GitHub Actions']],
     ['Design', ['Figma', 'Photoshop', 'Illustrator', 'Design systems']],
     ['Growth', ['Search Console', 'Google Analytics', 'Google Ads', 'Meta Ads', 'Tag Manager']],
+];
+
+/** "Not sure what to ask for?" on the services page. steps: [service, why, link]; type and brief prefill the contact form. */
+export const serviceGoals = [
+    {
+        label: 'I have an app idea',
+        type: 'Mobile app',
+        brief: 'I have an app idea and need help planning the first version.',
+        steps: [
+            ['UX design and prototype', 'Click through the idea before paying to build it.', `${S}/ui-ux-design`],
+            ['Mobile app development', 'One Flutter or React Native app for both stores, or native if it needs it.', `${S}/mobile-app-development`],
+            ['Backend and database', 'Accounts, data and notifications behind the app.', `${S}/backend-development`],
+        ],
+    },
+    {
+        label: 'My business runs on Excel and WhatsApp',
+        type: 'ERP or operations system',
+        brief: 'We run our business on Excel and WhatsApp and want one system instead.',
+        steps: [
+            ['ERP or business software', 'Orders, stock, staff and billing in one place.', `${S}/erp-development`],
+            ['Data move', 'Bring in your existing sheets, cleaned up.', `${S}/backend-development`],
+            ['Staff or customer app', 'Add it once the main system is running well.', `${S}/mobile-app-development`],
+        ],
+    },
+    {
+        label: 'I need more customers',
+        type: 'Marketing',
+        brief: 'We want more enquiries from Google and social media.',
+        steps: [
+            ['SEO and local SEO', 'Be found when people nearby search for what you sell.', `${S}/seo-services`],
+            ['Google and Meta ads', 'Enquiries sooner, with a clear cost for each.', `${S}/digital-marketing`],
+            ['Social media', 'Regular posts that show your work and build trust.', `${S}/social-media-marketing`],
+        ],
+    },
+    {
+        label: 'My website looks old or loads slowly',
+        type: 'Web platform',
+        brief: 'Our website looks old or loads slowly and we want to improve it.',
+        steps: [
+            ['Website development', 'A faster site you can update yourself.', `${S}/website-development`],
+            ['Logo and brand', 'Refresh the look at the same time, if it needs it.', `${S}/logo-design-branding`],
+            ['SEO', 'Keep the rankings you have during the move, then grow them.', `${S}/seo-services`],
+        ],
+    },
+    {
+        label: 'I want to sell software by subscription',
+        type: 'SaaS product',
+        brief: 'I want to build a SaaS product and sell it by subscription.',
+        steps: [
+            ['SaaS development', 'Planning, architecture, billing and admin, explained in plain words.', `${S}/saas-product-development`],
+            ['UI and UX design', 'Sign-up and first steps decide who stays.', `${S}/ui-ux-design`],
+            ['SEO', 'Bring in trial users without paying for each click.', `${S}/seo-services`],
+        ],
+    },
 ];

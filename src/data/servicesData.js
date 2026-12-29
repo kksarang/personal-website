@@ -1,508 +1,186 @@
 import { extraServices } from './servicesDataExtra';
 
+/** Service detail pages, rendered by ServiceDetail. timeline entries are 'Name' or [name, duration]. */
 export const servicesData = {
     ...extraServices,
-    "mobile-app-development": {
-        title: "Mobile App Development",
-        overview: "We design and engineer premium mobile products for founders, enterprises, and growth teams with structured execution from product strategy to launch and post-launch scale.",
-        techStack: ["Flutter", "React Native", "Swift", "Kotlin", "Node.js", "Firebase", "Supabase", "AWS"],
-        toolingStack: ["Android Studio", "Xcode", "VS Code", "Firebase Console", "Postman", "Figma", "Jira", "GitHub Actions"],
-        typesTitle: "Mobile Product Categories We Deliver",
-        types: [
-            "Consumer-grade Mobile Products",
-            "Enterprise Operations Apps",
-            "Marketplace & Booking Platforms",
-            "E-Commerce & D2C Mobile Commerce",
-            "Field-force and Internal Team Apps",
-            "Startup MVP to Scale-ready Architecture",
-            "Subscription and Community Platforms"
-        ],
-        processTitle: "Mobile Product Delivery Workflow",
+    'mobile-app-development': {
+        title: 'Mobile App Development',
+        overview: 'iOS and Android apps designed, built and released by one team, in Flutter, React Native, Swift or Kotlin.',
+        techStack: ['Flutter', 'React Native', 'Swift', 'SwiftUI', 'Kotlin', 'Jetpack Compose', 'Node.js', 'Firebase', 'Supabase', 'AWS'],
+        typesTitle: 'Apps we build',
+        types: ['Customer apps for shops and services', 'Booking and marketplace apps', 'E-commerce apps with payments', 'Staff, rider and field team apps', 'First versions for startups', 'Subscription and community apps', 'Upgrades and rescue of existing apps', 'App Store and Play Store release'],
         process: [
-            { step: "Product Discovery", desc: "We align on business objective, target user segments, success metrics, and scope boundaries before execution begins." },
-            { step: "UX Architecture", desc: "Information architecture, user flows, and wireframes are validated for conversion, usability, and retention." },
-            { step: "UI Design System", desc: "A clean, brand-ready mobile interface system is prepared with reusable components and interaction states." },
-            { step: "Engineering Build", desc: "Frontend, backend integration, data architecture, and environment setup are executed in sprint-based delivery cycles." },
-            { step: "QA and Device Validation", desc: "Manual and automated QA, regression checks, performance profiling, and real-device testing are completed." },
-            { step: "Store Launch and Release Governance", desc: "We manage App Store and Play Store submissions, policy compliance, release notes, and phased rollout." },
-            { step: "Scale and Support", desc: "Post-launch analytics review, iteration planning, and long-term support governance are maintained with your team." }
+            { step: 'Agree the goal', desc: 'Who uses the app, what they need to finish, and what the first version leaves out.' },
+            { step: 'Map the screens', desc: 'Wireframes show every step, so gaps are found before design.' },
+            { step: 'Design the look', desc: 'Finished screens and a clickable prototype in your brand.' },
+            { step: 'Build in rounds', desc: 'The app and its backend grow together. You install a new test version regularly.' },
+            { step: 'Test on real phones', desc: 'Old and new devices, slow networks, and every permission turned off.' },
+            { step: 'Release to the stores', desc: 'We prepare the listings, answer the review and roll out in stages.' },
+            { step: 'Improve', desc: 'Crash reports and usage show what to fix and what to add next.' },
         ],
-        deliveryModes: [
-            {
-                mode: "Native Build",
-                useCase: "Best for performance-critical products, deep device feature usage, and enterprise security requirements.",
-                stack: "Swift (iOS), Kotlin (Android)"
-            },
-            {
-                mode: "Cross-platform Build",
-                useCase: "Best for faster time-to-market and single-codebase delivery while maintaining quality UX across platforms.",
-                stack: "Flutter or React Native"
-            },
-            {
-                mode: "Hybrid Product Strategy",
-                useCase: "Best when core journeys require native performance while secondary modules can move faster using shared layers.",
-                stack: "Native modules + cross-platform core"
-            },
-            {
-                mode: "MVP to Scale Path",
-                useCase: "Best for startups launching quickly with a roadmap to enterprise-grade architecture.",
-                stack: "Cross-platform MVP + modular backend"
-            }
+        optionsTitle: 'Which kind of app suits you?',
+        options: [
+            ['Native', 'Heavy use of camera, sensors, background work or Apple and Google features', 'Swift, Kotlin'],
+            ['Cross-platform', 'Both stores at once, with one team and one codebase', 'Flutter, React Native'],
+            ['Mixed', 'A shared app with a few parts written natively for speed', 'Flutter with Swift and Kotlin modules'],
         ],
-        executionModel: [
-            {
-                stage: "UX and Product Stage",
-                focus: "User journey mapping, wireframes, prioritization, and milestone definition.",
-                deliverables: "PRD draft, feature map, screen flow"
-            },
-            {
-                stage: "UI and Design Stage",
-                focus: "Brand-consistent component system, app screens, and interactive prototypes.",
-                deliverables: "Design system, clickable prototype, handoff specs"
-            },
-            {
-                stage: "Development Stage",
-                focus: "Architecture setup, API integration, feature implementation, and sprint reviews.",
-                deliverables: "Sprint releases, source code, staging builds"
-            },
-            {
-                stage: "QA and Reliability Stage",
-                focus: "Functional testing, device matrix validation, crash analysis, and performance improvements.",
-                deliverables: "QA reports, bug log, acceptance checklist"
-            },
-            {
-                stage: "Launch and Handover Stage",
-                focus: "Store deployment, access transfer, documentation, and support readiness.",
-                deliverables: "Published app, handover docs, support plan"
-            }
-        ],
-        workingModes: [
-            {
-                title: "Dedicated Product Squad",
-                detail: "A focused cross-functional team from Enitexa.Ai drives discovery, design, development, QA, and release under one delivery lead.",
-                bestFit: "Founders and teams that need end-to-end ownership"
-            },
-            {
-                title: "Co-build with Internal Team",
-                detail: "We integrate with your existing product or engineering team and handle high-priority modules, quality gates, and release management.",
-                bestFit: "Organizations scaling internal delivery capacity"
-            },
-            {
-                title: "Build-Operate-Transfer (BOT)",
-                detail: "Enitexa.Ai builds and stabilizes the mobile product, then transitions processes, documentation, and operational ownership to your team.",
-                bestFit: "Companies planning long-term in-house operations"
-            },
-            {
-                title: "MVP Fast-track Mode",
-                detail: "An accelerated scope-to-launch model for market validation with roadmap clarity for version-two scale architecture.",
-                bestFit: "Startups validating product-market fit quickly"
-            }
-        ],
-        architectureModel: {
-            summary: "Our mobile architecture prioritizes long-term maintainability, release safety, and measurable product performance across iOS and Android ecosystems.",
-            layers: [
-                {
-                    name: "Experience Layer",
-                    detail: "UI components, design system standards, responsive states, accessibility rules, and mobile interaction behavior."
-                },
-                {
-                    name: "Application Layer",
-                    detail: "Feature modules, business logic orchestration, offline sync handling, and role-based interaction controls."
-                },
-                {
-                    name: "Integration Layer",
-                    detail: "Secure API contracts, third-party services, payments, push notifications, and analytics event pipelines."
-                },
-                {
-                    name: "Data and Security Layer",
-                    detail: "Data modeling, authentication controls, encrypted storage, and backend governance for compliance-ready operations."
-                },
-                {
-                    name: "Release and Observability Layer",
-                    detail: "CI/CD automation, crash monitoring, performance dashboards, QA gates, and release rollback safeguards."
-                }
-            ]
-        },
-        statusGovernance: [
-            {
-                title: "Weekly Executive Status Update",
-                detail: "Sprint outcomes, milestone completion, open risks, and next-priority decisions are shared with clear accountability.",
-                cadence: "Weekly"
-            },
-            {
-                title: "Build and QA Progress Dashboard",
-                detail: "Feature readiness, defect trends, build health, and release confidence are tracked through transparent progress indicators.",
-                cadence: "2-3 times per week"
-            },
-            {
-                title: "Milestone Acceptance Review",
-                detail: "Each milestone is reviewed against scope, quality standards, and business outcomes before sign-off and transition.",
-                cadence: "Per milestone"
-            },
-            {
-                title: "Post-launch Stability Monitoring",
-                detail: "Crash rates, performance metrics, user feedback, and iteration priorities are monitored immediately after release.",
-                cadence: "First 2-4 weeks post-launch"
-            }
-        ],
-        timeline: [
-            "MVP Launch – 4 to 6 Weeks",
-            "Growth-ready Product – 8 to 12 Weeks",
-            "Enterprise Mobile Platform – 12+ Weeks"
-        ],
-        timelineNote: "(Timeline is defined after scope, integrations, and compliance requirements are finalized.)",
-        whatYouGet: [
-            "Architecture planning with scale-readiness",
-            "Mobile-first design system and UX flows",
-            "Secure API and backend integration",
-            "CI/CD-ready build and release process",
-            "Documented source code and deployment checklist",
-            "Post-launch support and optimization roadmap"
-        ],
-        clientBenefits: [
-            "Faster product launch cycles with predictable milestone execution.",
-            "Higher user retention through structured UX and performance optimization.",
-            "Lower delivery risk with QA governance and release control.",
-            "Clear ownership model with transparent reporting and collaboration."
-        ],
-        salesImpact: [
-            "Improved conversion from mobile-first purchase and onboarding flows.",
-            "Higher repeat revenue through stronger app stability and engagement loops.",
-            "Better upsell opportunities using analytics-driven feature iteration.",
-            "Stronger brand trust that supports enterprise and premium customer acquisition."
-        ],
-        clientCollaboration: [
-            "Weekly sprint reviews with clear progress and blockers",
-            "Dedicated communication channel for rapid decision-making",
-            "Milestone approvals for scope control and predictability",
-            "Access transparency for repository, builds, and QA status"
-        ],
-        growthSupport: [
-            "App Store Optimization basics (listing quality and positioning)",
-            "Analytics instrumentation for activation and retention tracking",
-            "Event funnel setup for product and marketing teams",
-            "Feature iteration roadmap based on user behavior insights"
-        ],
+        timeline: [['First version', '4 to 6 weeks'], ['Full product', '8 to 12 weeks'], ['Large platform', '12 weeks or more']],
+        timelineNote: 'Dates are confirmed after we agree the features and the systems the app connects to.',
+        whatYouGet: ['iOS and Android apps', 'Figma design files', 'Backend and admin access', 'Store listings in your account', 'Source code and setup guide', 'Crash and usage reporting'],
+        clientBenefits: ['One team covers design, code, testing and release.', 'You try working versions during the build, not only at the end.', 'Store accounts and code stay in your name.', 'Support continues after launch if you want it.'],
         faqs: [
-            { q: "How do you decide between native and cross-platform?", a: "We evaluate business timeline, budget, feature depth, performance expectations, and long-term scale requirements, then recommend the right mode with clear trade-offs." },
-            { q: "Can you manage UI, development, QA, and launch end-to-end?", a: "Yes. Our delivery model covers product strategy, UX/UI, engineering, QA, release governance, and post-launch support under one execution framework." },
-            { q: "How can clients contribute to a better mobile product outcome?", a: "Fast decision cycles, clear business priorities, domain inputs, and timely review feedback help us accelerate delivery quality and reduce rework risk." }
-        ]
+            { q: 'Should we go native or cross-platform?', a: 'Most business apps do well with Flutter or React Native, because one codebase covers both stores. We suggest native when the app depends on device features or needs the highest performance.' },
+            { q: 'Can you handle everything from design to release?', a: 'Yes. We cover planning, design, development, testing, store submission and support.' },
+            { q: 'Can you take over an existing app?', a: 'Yes. We review the code, the crash reports and the store status first, then give you a list of fixes in order.' },
+            { q: 'Do we need our own App Store and Play Store accounts?', a: 'Yes, and we help you open them. The app then belongs to your business from the first day.' },
+        ],
     },
-    "website-development": {
-        title: "Website Development",
-        overview: "We develop modern, responsive, and SEO-optimized websites tailored to your business goals.",
-        techStack: ["React.js", "Next.js", "Node.js", "Tailwind CSS", "MongoDB", "WordPress"],
-        typesTitle: "Types of Websites",
-        types: [
-            "Business Websites",
-            "Portfolio Websites",
-            "E-Commerce Websites",
-            "Landing Pages",
-            "Custom Web Applications",
-            "Admin Dashboards"
-        ],
-        processTitle: "Website Development Process",
+    'website-development': {
+        title: 'Website Development',
+        overview: 'Business websites, online shops and web apps that load quickly, work on every screen and are ready for search.',
+        techStack: ['React', 'Next.js', 'Angular', 'Tailwind CSS', 'Node.js', 'Django', 'MongoDB', 'WordPress'],
+        typesTitle: 'Websites we build',
+        types: ['Business and company websites', 'Online shops with cart and payment', 'Landing pages for campaigns', 'Booking and enquiry websites', 'Portfolio websites', 'Customer portals and web apps', 'Admin dashboards', 'Redesigns of older websites'],
         process: [
-            { step: "Requirement & Planning", desc: "We begin by diagnosing your business objectives, target audience demographics, and core functional needs." },
-            { step: "Wireframe & Structure", desc: "Creating the skeletal framework of the website, establishing core navigation paths, and planning content hierarchy." },
-            { step: "UI Design", desc: "Elevating the wireframes into pixel-perfect, premium-grade mockups with strategic color palettes and micro-interactions." },
-            { step: "Development", desc: "Translating the designs into clean, semantic, and highly performant code with robust API and CMS integrations." },
-            { step: "SEO Optimization", desc: "Applying advanced on-page SEO best practices natively into the HTML structure to ensure maximum discoverability." },
-            { step: "Testing & Deployment", desc: "Conducting extensive cross-browser styling and load testing before securely migrating the site to your live host." }
+            { step: 'Plan the pages', desc: 'What visitors look for, what you want them to do, and the pages that connect the two.' },
+            { step: 'Sketch the structure', desc: 'Simple layouts settle the order of content before colours and photos.' },
+            { step: 'Design the screens', desc: 'Phone and desktop designs in your brand, ready for your comments.' },
+            { step: 'Build', desc: 'Clean code, connected to your forms, payments or content editor.' },
+            { step: 'Prepare for search', desc: 'Titles, descriptions, page speed, sitemap and structured data.' },
+            { step: 'Test and go live', desc: 'We check browsers and devices, then move your domain without losing email.' },
         ],
-        timeline: [
-            "Basic Website – 1 to 2 Weeks",
-            "Business Website – 2 to 4 Weeks",
-            "Custom Web App – 5+ Weeks"
-        ],
-        timelineNote: "",
-        whatYouGet: [
-            "Responsive Design",
-            "Fast Loading Speed",
-            "SEO-Friendly Structure",
-            "CMS Integration (Optional)",
-            "Hosting & Deployment Support"
-        ],
-        clientBenefits: [
-            "Professional digital presence aligned to brand and business goals.",
-            "Improved user trust with clean, fast, and secure web experience.",
-            "Operational simplicity through manageable CMS and scalable codebase.",
-            "Reduced maintenance overhead with structured deployment standards."
-        ],
-        salesImpact: [
-            "Higher inquiry-to-lead conversion through optimized landing journeys.",
-            "Increased organic visibility from SEO-friendly site architecture.",
-            "Better campaign performance due to faster load times and UX clarity.",
-            "Improved checkout or booking completion rates for growth-focused funnels."
-        ],
+        timeline: [['Basic website', '1 to 2 weeks'], ['Business website', '2 to 4 weeks'], ['Custom web app', '5 weeks or more']],
+        timelineNote: 'Having your text and photos ready is the quickest way to an earlier launch.',
+        whatYouGet: ['Phone, tablet and desktop layouts', 'Search-ready pages', 'Content editor, if you need one', 'Contact form and WhatsApp link', 'Analytics setup', 'Hosting and domain help'],
+        clientBenefits: ['Pages open quickly, even on mobile data.', 'You can change text and photos yourself.', 'Search basics are included, not sold later.', 'The same team can add an app or backend.'],
         faqs: [
-            { q: "Will my website be mobile-friendly and responsive?", a: "Yes, every website we build is 100% responsive and strictly optimized to look stunning on mobile, tablet, and desktop screens." },
-            { q: "Is basic SEO included in the development?", a: "Yes, we implement technical on-page SEO best practices natively into the code to ensure better search engine rankings from day one." },
-            { q: "Can I update the website content myself?", a: "We can integrate easy-to-use CMS (Content Management Systems) so you can seamlessly update text, images, and blogs without deep technical knowledge." }
-        ]
+            { q: 'Will the website work on phones?', a: 'Yes. We design the phone version first and test it on real devices.' },
+            { q: 'Is SEO included?', a: 'The technical basics are: titles, descriptions, speed, sitemap and structured data. Ongoing content and ranking work is a separate SEO service.' },
+            { q: 'Can I update the website myself?', a: 'Yes, if you choose a content editor. We set it up and show your team how to use it.' },
+            { q: 'Can you redesign our current site without losing rankings?', a: 'We keep or redirect your existing addresses and move the content that already brings visitors.' },
+        ],
     },
-    "ui-ux-design": {
-        title: "UI/UX & Design",
-        overview: "We design intuitive digital experiences that improve engagement and usability.",
-        techStack: ["Figma", "Adobe XD", "Illustrator", "Photoshop", "Framer", "Miro"],
-        typesTitle: "Our Design Services",
-        types: [
-            "UI Strategy & Consultation",
-            "Wireframing & Prototyping",
-            "Mobile App Design",
-            "Web Interface Design",
-            "Logo Design",
-            "Brand Identity Creation",
-            "Social Media Creatives"
-        ],
-        processTitle: "Design Process",
+    'ui-ux-design': {
+        title: 'UI/UX Design',
+        overview: 'App and website screens that people understand the first time, designed in Figma and tested before anyone writes code.',
+        techStack: ['Figma', 'Framer', 'Illustrator', 'Photoshop', 'Miro'],
+        typesTitle: 'Design work we do',
+        types: ['Mobile app design', 'Website and landing page design', 'Dashboards and admin panels', 'User flows and wireframes', 'Clickable prototypes', 'Design systems', 'Usability review of an existing product', 'Social media and marketing creatives'],
         process: [
-            { step: "Research & Analysis", desc: "Studying direct competitors and user psychology models to uncover what drives maximum interaction for your niche." },
-            { step: "Wireframe Creation", desc: "Drafting the foundational blueprint for screen layouts focusing entirely on layout flow over aesthetics." },
-            { step: "Visual Design", desc: "Injecting brand personality through bespoke typography, whitespace manipulation, and modern UI patterns like glassmorphism." },
-            { step: "Prototype Testing", desc: "Transforming static designs into clickable, interactive prototypes to validate assumptions before engineering starts." },
-            { step: "Final Design Delivery", desc: "Exporting organized design files alongside robust style guides and asset libraries for seamless developer handoff." }
+            { step: 'Understand the users', desc: 'Who they are, what they are trying to do, and where they get stuck today.' },
+            { step: 'Draw the flow', desc: 'Every step from opening the app to finishing the task.' },
+            { step: 'Wireframe', desc: 'Grey boxes first, so we discuss order and wording, not colour.' },
+            { step: 'Design', desc: 'Type, colour, spacing and every state: empty, loading, error and success.' },
+            { step: 'Test the prototype', desc: 'Real people try it. We fix what confuses them.' },
+            { step: 'Hand over', desc: 'Organised Figma files, components and assets, ready for developers.' },
         ],
-        timeline: [
-            "Logo Design – 3 to 5 Days",
-            "UI Design (App/Web) – 1 to 3 Weeks",
-            "Full Brand Identity – 2 to 4 Weeks"
-        ],
-        timelineNote: "",
-        whatYouGet: [
-            "High-Fidelity Mockups",
-            "Interactive Prototypes",
-            "Design System Guidelines",
-            "Exported Assets",
-            "Source Files (Figma)"
-        ],
-        clientBenefits: [
-            "Clear product direction with documented UX decisions and interaction logic.",
-            "Consistent brand expression across mobile, web, and marketing touchpoints.",
-            "Faster development handoff through structured design systems.",
-            "Reduced rework by validating user flows before engineering begins."
-        ],
-        salesImpact: [
-            "Higher conversion through frictionless journeys and stronger CTA placement.",
-            "Better onboarding completion with simplified interaction patterns.",
-            "Increased customer confidence from premium interface quality.",
-            "Improved campaign outcomes by aligning visuals with buyer intent."
-        ],
+        timeline: [['App or website screens', '1 to 3 weeks'], ['With full brand identity', '2 to 4 weeks']],
+        timelineNote: 'The number of screens and rounds of changes decides the final date.',
+        whatYouGet: ['User flows and wireframes', 'Finished screens', 'Clickable prototype', 'Reusable components', 'Exported assets', 'Figma source files'],
+        clientBenefits: ['Changes happen in design, where they cost little.', 'Developers get every state, so there is less guesswork.', 'App, website and marketing share one look.', 'You keep the source files.'],
         faqs: [
-            { q: "How many design revisions do you offer?", a: "We believe in collaborative design. We offer multiple revision cycles during the wireframing and initial UI phases to ensure the final product aligns perfectly with your vision." },
-            { q: "Do you design for both web and mobile platforms?", a: "Yes, we construct comprehensive, responsive design systems that cover everything from vertical mobile app screens to intricate web dashboards." },
-            { q: "Will I receive the original source files?", a: "Absolutely. Upon completion, we hand over all organized source files (typically Figma) along with exported transparent assets and rigid style guides." }
-        ]
+            { q: 'How many changes can we ask for?', a: 'Each stage includes rounds of changes, and we agree the number in the quote. Early feedback on wireframes saves the most time.' },
+            { q: 'Do you design for both web and mobile?', a: 'Yes. We design phone, tablet and desktop layouts from one set of components.' },
+            { q: 'Will we get the source files?', a: 'Yes. You receive the Figma files, exported assets and notes on how to use them.' },
+            { q: 'Can your team build it too?', a: 'Yes. The same team can develop the app or website, or work with your own developers.' },
+        ],
     },
-    "logo-design-branding": {
-        title: "Logo Design & Brand Identity",
-        overview: "We craft distinctive logo systems and brand identity foundations that help businesses look premium, memorable, and trusted across every channel.",
-        techStack: ["Adobe Illustrator", "Figma", "Photoshop", "Brand Strategy Framework", "Typography Systems"],
-        typesTitle: "Brand Identity Services",
-        types: [
-            "Primary Logo Design",
-            "Secondary / Alternate Logo Variants",
-            "Icon and Monogram Systems",
-            "Typography and Color Direction",
-            "Brand Usage Guidelines",
-            "Social and Digital Brand Asset Kit"
-        ],
-        processTitle: "Logo and Branding Workflow",
+    'logo-design-branding': {
+        title: 'Logo Design and Brand Identity',
+        overview: 'A logo people remember, with the colours, lettering and rules that keep your business looking the same everywhere.',
+        techStack: ['Illustrator', 'Figma', 'Photoshop'],
+        typesTitle: 'What we design',
+        types: ['Main logo', 'Short and stacked versions', 'App icon and social profile image', 'Colour palette', 'Lettering and fonts', 'Brand guidelines', 'Stationery and signboards', 'Packaging and labels'],
         process: [
-            { step: "Brand Discovery", desc: "Understand your market, audience psychology, positioning, and business personality before concept creation." },
-            { step: "Creative Direction", desc: "Define design territory including visual tone, style references, typography direction, and symbolic language." },
-            { step: "Concept Exploration", desc: "Create multiple professional logo directions with rationale connected to brand strategy and market differentiation." },
-            { step: "Refinement and Validation", desc: "Iterate on selected concepts with alignment reviews to finalize proportion, spacing, and visual clarity." },
-            { step: "Identity System Build", desc: "Develop logo variants, color system, typography hierarchy, and usage framework for consistent deployment." },
-            { step: "Asset Delivery", desc: "Deliver production-ready files with clear usage guidelines for digital, print, and marketing teams." }
+            { step: 'Learn the business', desc: 'What you sell, who buys it and which businesses you must not look like.' },
+            { step: 'Set a direction', desc: 'We agree the mood, colours and style with examples.' },
+            { step: 'Explore ideas', desc: 'You see different logo directions, each with the reason behind it.' },
+            { step: 'Refine one', desc: 'Shape, spacing and small sizes are adjusted until it works.' },
+            { step: 'Build the identity', desc: 'Colours, fonts and layouts for screens and print.' },
+            { step: 'Deliver', desc: 'Files for print, web and social, with a short guide.' },
         ],
-        timeline: [
-            "Express Identity Pack – 5 to 7 Days",
-            "Professional Brand Kit – 1 to 2 Weeks",
-            "Full Identity + Guidelines – 2 to 3 Weeks"
-        ],
-        timelineNote: "(Timeline depends on revision cycles and scope depth.)",
-        whatYouGet: [
-            "Primary + secondary logo variations",
-            "Color palette and typography recommendations",
-            "Scalable vector and web-ready exports",
-            "Brand usage and spacing guidelines",
-            "Social profile and presentation-ready logo pack"
-        ],
-        clientBenefits: [
-            "Stronger first impression and trust with a premium visual identity.",
-            "Consistent branding across digital products, campaigns, and sales materials.",
-            "Clear differentiation from competitors in crowded markets.",
-            "Faster creative execution with reusable brand assets and standards."
-        ],
-        salesImpact: [
-            "Improved lead confidence during first brand interaction.",
-            "Higher campaign performance through consistent visual identity.",
-            "Better conversion support from stronger professional perception.",
-            "Greater recall value that improves repeat engagement and referrals."
-        ],
+        timeline: [['Logo pack', '5 to 7 days'], ['Brand kit', '1 to 2 weeks'], ['Full identity and guidelines', '2 to 3 weeks']],
+        timelineNote: 'The time depends on how many rounds of changes you need.',
+        whatYouGet: ['Logo in all versions', 'Print and web files', 'Colour codes', 'Font recommendations', 'Usage guide', 'Social profile pack'],
+        clientBenefits: ['Your shop, app and posts look like one business.', 'The logo stays clear on a phone icon and a signboard.', 'New designs are quicker, because the rules are set.', 'You own the final artwork.'],
         faqs: [
-            { q: "Can you design a logo that fits both digital and print usage?", a: "Yes. We deliver scalable vector formats and usage standards so your logo performs correctly across websites, social media, packaging, and print assets." },
-            { q: "Do you provide multiple concept options?", a: "Yes. We provide curated concept directions and refine the selected route into a final production-ready identity." },
-            { q: "Will I receive all source files and brand guidelines?", a: "Absolutely. Final delivery includes editable source files, export packs, and clear usage guidelines for your internal or external teams." }
-        ]
+            { q: 'Will the logo work in print and on screen?', a: 'Yes. You receive vector files that stay sharp at any size, plus ready-made versions for web and social media.' },
+            { q: 'Will we see more than one idea?', a: 'Yes. We show different directions, then refine the one you choose.' },
+            { q: 'Do we get the source files?', a: 'Yes. The editable files and the usage guide are part of the delivery.' },
+        ],
     },
-    "social-media-marketing": {
-        title: "Social Media Marketing",
-        overview: "We help businesses grow their brand presence and engagement across social platforms.",
-        techStack: ["Meta Business Suite", "Hootsuite", "Canva", "Adobe Premiere", "Analytics"],
-        typesTitle: "Platforms We Manage",
-        types: [
-            "Instagram",
-            "Facebook",
-            "LinkedIn",
-            "YouTube (Optional)"
-        ],
-        processTitle: "Our Social Media Strategy Process",
+    'digital-marketing': {
+        title: 'Digital Marketing',
+        overview: 'Google and Meta ads, search and content, measured by the enquiries and sales they bring.',
+        techStack: ['Google Ads', 'Meta Ads', 'Google Analytics', 'Tag Manager', 'Search Console', 'Mailchimp'],
+        typesTitle: 'Campaigns we run',
+        types: ['Google Search ads', 'Facebook and Instagram ads', 'Lead campaigns with forms or WhatsApp', 'Remarketing to past visitors', 'Landing pages for ads', 'Email campaigns', 'Tracking and analytics setup', 'Search engine optimisation'],
         process: [
-            { step: "Brand Analysis", desc: "Auditing current social presence and identifying key differentiating factors to highlight across online channels." },
-            { step: "Content Planning", desc: "Curating a comprehensive monthly content calendar that perfectly aligns with your promotional cycle and goals." },
-            { step: "Creative Design", desc: "Designing thumb-stopping visuals, carousels, and video snippets tailored to network-specific algorithmic preferences." },
-            { step: "Posting & Scheduling", desc: "Deploying content at statistically optimal times using advanced automation and publishing tools." },
-            { step: "Engagement Monitoring", desc: "Proactively managing community feedback, sparking conversations, and fostering loyalty." },
-            { step: "Performance Tracking", desc: "Synthesizing data into actionable monthly reports demonstrating audience growth and key demographic shifts." }
+            { step: 'Study the market', desc: 'What people search for, what competitors offer and what a customer is worth to you.' },
+            { step: 'Plan the budget', desc: 'We choose the channels and the amount to test on each.' },
+            { step: 'Set up tracking', desc: 'Calls, forms and WhatsApp clicks are counted before the first ad runs.' },
+            { step: 'Launch and test', desc: 'Different headlines, images and audiences run side by side.' },
+            { step: 'Move the money', desc: 'Weak ads stop, and good ones get more of the budget.' },
+            { step: 'Report', desc: 'You see spend, enquiries and cost for each one.' },
         ],
-        timeline: [
-            "Minimum Strategy Plan – 1 Month",
-            "Growth Campaign – 3 Months+"
-        ],
-        timelineNote: "",
-        whatYouGet: [
-            "Monthly Content Calendar",
-            "Professional Post Designs",
-            "Growth Strategy",
-            "Engagement Reports",
-            "Audience Insights"
-        ],
-        clientBenefits: [
-            "Consistent brand visibility with platform-specific content execution.",
-            "Stronger audience trust through regular communication and community handling.",
-            "Improved content planning through data-backed topic and format strategy.",
-            "Greater operational clarity with monthly reporting and decision insights."
-        ],
-        salesImpact: [
-            "Increased inbound leads through targeted social funnel campaigns.",
-            "Better conversion from social traffic with creative and offer alignment.",
-            "Higher remarketing efficiency using audience behavior signals.",
-            "Improved customer lifetime value through engagement-led retention programs."
-        ],
+        timeline: [['Paid ads', 'from 1 month'], ['SEO', '3 to 6 months'], ['Lead campaigns', 'ongoing']],
+        timelineNote: 'Ads can bring enquiries in the first weeks. Search takes longer and lasts longer.',
+        whatYouGet: ['Campaign plan and budget', 'Ad designs and copy', 'Conversion tracking', 'Weekly adjustments', 'Monthly report', 'Ad accounts in your name'],
+        clientBenefits: ['You know what each enquiry costs.', 'Spending can go up or down every month.', 'Ads and landing pages come from the same team.', 'You keep the accounts and the data.'],
         faqs: [
-            { q: "Which social media platforms do you manage?", a: "We primarily focus on high-engagement networks like Instagram, Facebook, and LinkedIn, rigorously tailoring our content strategy to match the unique audience on each platform." },
-            { q: "Do you create the posts, graphics, and videos?", a: "Yes, our in-house creative design team crafts all graphics, carousels, and video snippets required for your monthly content calendar." },
-            { q: "How do you actively measure campaign success?", a: "We track key performance indicators (KPIs) like engagement rate, follower growth, organic reach, and ultimately, outbound link conversions, delivering highly transparent monthly reports." }
-        ]
+            { q: 'How soon will we see results?', a: 'Paid ads can bring enquiries in the first weeks, once tracking and testing settle. SEO usually needs three to six months.' },
+            { q: 'How much should we spend on ads?', a: 'We start with a test budget based on what a customer is worth to you, then increase it only where the numbers work.' },
+            { q: 'Can you guarantee a number of leads?', a: 'No. Results depend on the offer, the market and the budget. We commit to clear tracking, regular changes and honest reports.' },
+        ],
     },
-    "digital-marketing": {
-        title: "Digital Marketing",
-        overview: "We provide data-driven marketing strategies focused on conversions and measurable growth.",
-        techStack: ["Google Ads", "Meta Ads", "Google Analytics", "SEMrush", "Ahrefs", "Mailchimp"],
-        typesTitle: "Digital Marketing Services",
-        types: [
-            "SEO (Search Engine Optimization)",
-            "Google Ads Campaigns",
-            "Meta Ads (Facebook & Instagram Ads)",
-            "Lead Generation Campaigns",
-            "Conversion Optimization"
-        ],
-        processTitle: "Digital Marketing Workflow",
+    'social-media-marketing': {
+        title: 'Social Media Marketing',
+        overview: 'Planned posts, reels and campaigns that keep your business visible on Instagram, Facebook and LinkedIn.',
+        techStack: ['Meta Business Suite', 'Canva', 'Photoshop', 'Premiere Pro', 'Hootsuite'],
+        typesTitle: 'What we manage',
+        types: ['Instagram posts, stories and reels', 'Facebook page and campaigns', 'LinkedIn company page', 'YouTube videos, if they suit you', 'Monthly content calendar', 'Festival and offer creatives', 'Comments and messages', 'Paid promotion of good posts'],
         process: [
-            { step: "Market & Competitor Research", desc: "Dissecting competitor ad strategies and keyword targeting grids to identify unexploited market opportunities." },
-            { step: "Strategy Planning", desc: "Allocating media budgets across primary channels with a sole mathematical focus on maximizing Return on Ad Spend (ROAS)." },
-            { step: "Campaign Setup", desc: "Building the digital infrastructure including tracking pixels, conversion funnels, and dynamic ad creatives." },
-            { step: "A/B Testing", desc: "Running multivariate tests pitting headlines, visuals, and targeting arrays against one another to identify peak performers." },
-            { step: "Optimization", desc: "Cruelly cutting underperforming ad sets and scaling budgets aggressively into highly profitable audiences." },
-            { step: "Analytics & Reporting", desc: "Delivering fully transparent dashboards showcasing real-time Cost Per Lead (CPL) and Customer Acquisition metrics." }
+            { step: 'Review your pages', desc: 'What worked, what did not, and what similar businesses do.' },
+            { step: 'Plan the month', desc: 'A calendar with topics, offers and festivals for your approval.' },
+            { step: 'Create', desc: 'Designs, captions and short videos in your brand.' },
+            { step: 'Publish', desc: 'Posts go out when your audience is active.' },
+            { step: 'Reply', desc: 'Comments and messages get answers, and leads reach your team.' },
+            { step: 'Report', desc: 'Reach, engagement and enquiries, with ideas for next month.' },
         ],
-        timeline: [
-            "SEO – 3 to 6 Months (Minimum)",
-            "Paid Ads – 1 Month+",
-            "Lead Campaigns – Ongoing Optimization"
-        ],
-        timelineNote: "",
-        whatYouGet: [
-            "ROI-Focused Campaign Strategy",
-            "Transparent Reporting",
-            "Performance Analytics",
-            "Conversion Tracking Setup",
-            "Scalable Growth Plan"
-        ],
-        clientBenefits: [
-            "Measurable growth model with clear channel accountability and budget discipline.",
-            "Faster optimization cycles through real-time campaign performance monitoring.",
-            "Reduced wasted spend with data-backed audience and keyword targeting.",
-            "Executive-level visibility via transparent reporting and growth planning."
-        ],
-        salesImpact: [
-            "Higher qualified lead volume through precision targeting and funnel optimization.",
-            "Lower cost-per-acquisition by scaling top-performing campaigns only.",
-            "Improved sales closure with high-intent traffic and better conversion journeys.",
-            "Compounding revenue growth from integrated SEO + paid media strategy."
-        ],
+        timeline: [['Starter plan', '1 month'], ['Growth campaign', '3 months or more']],
+        timelineNote: 'Accounts grow through regular posting, so three months gives a fairer picture than one.',
+        whatYouGet: ['Monthly content calendar', 'Post and story designs', 'Short videos', 'Captions and hashtags', 'Reply support', 'Monthly report'],
+        clientBenefits: ['Your pages stay active without taking your time.', 'You approve everything before it is posted.', 'Every post follows your brand.', 'Reports show enquiries, not only likes.'],
         faqs: [
-            { q: "How quickly can I securely see results from digital marketing?", a: "Paid advertising pipelines (Google/Meta Ads) can generate high-intent leads within days. Organic strategies like SEO generally take 3-6 months to show significant compounding growth." },
-            { q: "What is your core approach to paid advertising?", a: "We utilize highly targeted, hyper-specific data-driven campaigns focused exclusively on maximizing your Return on Ad Spend (ROAS) rather than just generating vanity clicks." },
-            { q: "Do you handle all campaign adjustments and daily optimizations?", a: "Yes, we continuously monitor multi-channel performance, running mathematical A/B tests on ad creatives and adjusting targeting parameters daily to ensure absolute peak efficiency." }
-        ]
+            { q: 'Which platforms do you manage?', a: 'Mainly Instagram, Facebook and LinkedIn. We suggest the ones your customers use, not all of them.' },
+            { q: 'Do you make the posts and videos?', a: 'Yes. We design the posts and edit short videos. Photos and clips from your business make them better.' },
+            { q: 'How do you measure success?', a: 'We follow reach, engagement, profile visits and enquiries, and explain what changed each month.' },
+        ],
     },
-    "erp-development": {
-        title: "ERP Development",
-        overview: "We build custom Enterprise Resource Planning (ERP) systems designed to automate your business operations and maximize efficiency.",
-        techStack: ["React.js", "Node.js", "PostgreSQL", "AWS", "Docker", "Python"],
-        typesTitle: "ERP Modules We Specialize In",
-        types: [
-            "Inventory & Supply Chain Management",
-            "Human Resource Management (HRM)",
-            "Customer Relationship Management (CRM)",
-            "Financial & Accounting Systems",
-            "Project & Task Management",
-            "Production & Manufacturing Control",
-            "Custom Business Intelligence Dashboards"
-        ],
-        processTitle: "Our ERP Development Process",
+    'erp-development': {
+        title: 'ERP Development',
+        overview: 'One system for sales, stock, staff, projects and accounts, built around the way your business already works.',
+        techStack: ['React', 'Node.js', 'Django', 'Python', 'PostgreSQL', 'Docker', 'AWS'],
+        typesTitle: 'Modules we build',
+        types: ['Inventory and purchasing', 'Sales, quotes and invoices', 'Employees, attendance and leave', 'Customers and leads (CRM)', 'Accounts and expenses', 'Projects and sites', 'Production tracking', 'Dashboards and reports'],
         process: [
-            { step: "Discovery & Business Audit", desc: "We perform a deep-dive audit of your current analog or legacy digital workflows to identify automation bottlenecks." },
-            { step: "Architecture Design", desc: "Drafting a secure, multi-tenant database schema and scalable system architecture tailored to your specific logic." },
-            { step: "Module Development", desc: "Building core modules iteratively with a focus on data integrity, high-load performance, and user permission layers." },
-            { step: "Integration & API Setup", desc: "Seamlessly connecting the ERP with your existing tools, payment gateways, and third-party logistics providers." },
-            { step: "Security hardening & QA", desc: "Rigorous penetration testing and data validation to ensure enterprise-grade security for your corporate data." },
-            { step: "Training & Deployment", desc: "We manage the rollout across your organization and provide hands-on training for your staff and admins." }
+            { step: 'Follow the work', desc: 'We sit with each team and note how an order, a payment or a leave request really moves.' },
+            { step: 'Choose the first module', desc: 'We start where the most time or money is lost.' },
+            { step: 'Design the system', desc: 'Data, roles and approvals are agreed before the build.' },
+            { step: 'Build module by module', desc: 'Your staff use each part while we build the next.' },
+            { step: 'Connect and move data', desc: 'Old sheets come in cleaned, and other software is linked.' },
+            { step: 'Train and go live', desc: 'Hands-on sessions for each role, with support close by in the first weeks.' },
         ],
-        timeline: [
-            "MVP ERP Core – 6 to 8 Weeks",
-            "Standard Enterprise Suite – 10 to 14 Weeks",
-            "Advanced Multi-Vertical System – 16+ Weeks"
-        ],
-        timelineNote: "(ERP timelines depend heavily on the number of custom modules required.)",
-        whatYouGet: [
-            "Custom Modular Architecture",
-            "Role-Based Access Control (RBAC)",
-            "Real-Time Data Analytics",
-            "Automated reporting Engines",
-            "Full System Documentation",
-            "Admin & Staff Training"
-        ],
-        clientBenefits: [
-            "Unified operations across departments with cleaner process governance.",
-            "Higher team productivity through workflow automation and reduced manual effort.",
-            "Improved decision quality from centralized real-time data visibility.",
-            "Long-term system reliability with secure architecture and governance controls."
-        ],
-        salesImpact: [
-            "Better pipeline management through integrated CRM and lead lifecycle tracking.",
-            "Faster quote-to-order turnaround with streamlined internal workflows.",
-            "Improved revenue forecasting from consolidated operational and sales data.",
-            "Higher retention through more reliable service delivery and customer response cycles."
-        ],
+        timeline: [['Core ERP', '6 to 8 weeks'], ['Standard suite', '10 to 14 weeks'], ['Large system', '16 weeks or more']],
+        timelineNote: 'The number of custom modules decides the schedule.',
+        whatYouGet: ['Modules you choose', 'Roles and approvals', 'Live dashboards', 'Scheduled reports', 'Data import', 'Staff training and guides'],
+        clientBenefits: ['Everyone works from the same numbers.', 'Less typing the same thing twice.', 'Managers see delays while they can still act.', 'New modules can be added later.'],
+        demo: ['Open the ERP demo', '/enitexa.ai/erp/dashboard'],
         faqs: [
-            { q: "Can the ERP be integrated with our existing software?", a: "Yes, we build our ERPs with a robust API-first approach, allowing seamless integration with your existing CRMs, accounting software, and external services." },
-            { q: "Is the data secure within the custom ERP?", a: "Security is our highest priority for enterprise systems. We implement multi-layered encryption, secure authentication, and regular security audits to protect your business data." },
-            { q: "Do you offer post-deployment maintenance?", a: "Absolutely. We provide dedicated support packages for system scaling, security updates, and new module additions as your business grows." }
-        ]
-    }
+            { q: 'Can it connect to the software we already use?', a: 'Usually, yes. If your accounting, payment or biometric system has an API or an export, we can link it.' },
+            { q: 'How is our data protected?', a: 'Each person signs in with their own role, connections are encrypted, backups run on a schedule, and important changes are logged.' },
+            { q: 'Do we have to switch everything at once?', a: 'No. Most businesses start with one or two modules and add the rest after staff are comfortable.' },
+            { q: 'Do you support it after launch?', a: 'Yes. Support covers fixes, updates, new modules and help for your staff.' },
+        ],
+    },
 };
