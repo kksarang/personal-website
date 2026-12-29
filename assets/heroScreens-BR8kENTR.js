@@ -1,0 +1,1 @@
+const o=e=>`/assets/work/products/cleanso-${e}.webp`,s={color:"#ffd24a",web:[o("dashboard"),"Cleanso store console: orders, sales and what needs attention"],phone:[o("customer"),"Cleanso customer app with order updates"]};export{s as c};

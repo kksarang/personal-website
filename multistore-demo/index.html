@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/multistore-demo/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="robots" content="noindex">
+  <title>Team app and Manager app demo</title>
+  <style>html,body{margin:0;height:100%;background:#0c1430;color:#fff;font:600 17px system-ui}#wait{position:absolute;inset:0;display:grid;place-items:center}</style>
+</head>
+<body>
+  <div id="wait">Opening the two apps…</div>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>addEventListener('flutter-first-frame',()=>{document.getElementById('wait')?.remove();parent!==window&&parent.postMessage('multistore-demo-ready',location.origin)})</script>
+</body>
+</html>
