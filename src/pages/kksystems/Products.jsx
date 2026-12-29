@@ -1,67 +1,86 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
-import ProductRow from '../../components/KkSystems/ProductRow';
+import SectionTabs from '../../components/KkSystems/SectionTabs';
+import BuildToOrder from '../../components/KkSystems/products/BuildToOrder';
+import ProductShowcase from '../../components/KkSystems/products/ProductShowcase';
 import { Btn, SectionHead } from '../../components/KkSystems/kit';
-import { buildToOrder, products } from '../../data/enitexaShowcase';
+import { productDetails, productFaqs, setupSteps } from '../../data/enitexaProducts';
+import { products } from '../../data/enitexaShowcase';
 
-const SECTORS = ['All', ...new Set(buildToOrder.map((p) => p.sector))];
+const tabs = [...products.map(({ id }) => ({ id, label: productDetails[id].short })), { id: 'compare', label: 'Compare' }, { id: 'more', label: 'Build to order' }];
+const WIDE = ['cleanso', 'infopark', 'saas'];
+
+const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: productFaqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
 
 export default function Products() {
     const navigate = useNavigate();
-    const [sector, setSector] = useState('All');
-    const visible = sector === 'All' ? buildToOrder : buildToOrder.filter((p) => p.sector === sector);
 
     return (
         <EnitexaPageShell
             title="Our products, ready to shape around your business"
-            subtitle="SaaS platforms, mobile apps and management systems made by Enitexa.Ai. Open the demos in your browser, then tell us what to change."
+            subtitle="SaaS platforms, mobile apps and management systems made by Enitexa.Ai. Look through the screens, open the demos, then tell us what to change."
             backLabel="Home"
             onBack={() => navigate('/enitexa.ai')}
+            actions={<Btn to="/enitexa.ai/contact" size="sm" arrow>Get a quote</Btn>}
         >
-            <div className="space-y-20 border-t border-ex-line pt-16 sm:space-y-28 sm:pt-20">
-                {products.map((product, i) => (
-                    <ProductRow key={product.id} product={product} flip={i % 2 === 1} detailed />
-                ))}
-            </div>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+            <SectionTabs items={tabs} base="/enitexa.ai/products" label="Products" className="" />
 
-            <section id="more" className="scroll-mt-28 pt-24 sm:pt-32">
-                <SectionHead
-                    title={`+ ${buildToOrder.length} more systems we build to order`}
-                    text="These are not boxed products. Each is a scope we know how to build, and yours is made around your branches, prices and staff."
-                />
-                <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by sector">
-                    {SECTORS.map((item) => (
-                        <button
-                            key={item}
-                            type="button"
-                            aria-pressed={sector === item}
-                            onClick={() => setSector(item)}
-                            className={`ex-btn ex-btn--sm ${sector === item ? 'bg-ex-ink text-ex-bg' : 'ex-btn--ghost'}`}
-                        >
-                            {item}
-                        </button>
-                    ))}
-                </div>
-                <ul className="mt-8 grid gap-x-10 border-t border-ex-line md:grid-cols-2">
-                    {visible.map((p) => (
-                        <li key={p.name} className="border-b border-ex-line py-6">
-                            <h3 className="text-xl font-bold">{p.name}</h3>
-                            <p className="mt-1.5 text-ex-muted">{p.text}</p>
-                            <p className="mt-2 text-ex-faint">{p.modules}</p>
+            {products.map((product) => (
+                <ProductShowcase key={product.id} product={product} wide={WIDE.includes(product.id)} flip={product.id === 'erp'} />
+            ))}
+
+            <section id="compare" className="scroll-mt-32 pt-24 sm:pt-32">
+                <SectionHead title="Which one is closest to you?" text="Start from the nearest match. It is quicker than starting from nothing." />
+                <table className="mt-10 block w-full border-t-2 border-ex-ink text-left md:table">
+                    <thead className="hidden md:table-header-group">
+                        <tr className="border-b border-ex-line text-ex-muted">
+                            {['Product', 'Made for', 'Runs on', 'Today', 'Next step'].map((h) => <th key={h} scope="col" className="py-3 pr-6 font-medium">{h}</th>)}
+                        </tr>
+                    </thead>
+                    <tbody className="block md:table-row-group">
+                        {products.map((p) => (
+                            <tr key={p.id} className="block border-b border-ex-line py-5 md:table-row md:py-0">
+                                <th scope="row" className="block text-xl font-bold md:table-cell md:py-5 md:pr-6">{p.name}</th>
+                                <td className="mt-1 block md:table-cell md:py-5 md:pr-6">{productDetails[p.id].madeFor}</td>
+                                <td className="block text-ex-muted md:table-cell md:py-5 md:pr-6">{productDetails[p.id].runsOn}</td>
+                                <td className="block font-semibold text-ex-accent-text md:table-cell md:py-5 md:pr-6">{p.status}</td>
+                                <td className="block md:table-cell md:py-5"><Link to={p.primary.to} className="ex-link inline-flex min-h-11 items-center md:min-h-0">{p.primary.label}</Link></td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </section>
+
+            <BuildToOrder />
+
+            <section className="pt-24 sm:pt-32">
+                <SectionHead title="From demo to your own system" />
+                <ol className="mt-10 grid border-t-2 border-ex-ink sm:grid-cols-2 lg:grid-cols-4">
+                    {setupSteps.map(([name, text], i) => (
+                        <li key={name} className="border-b border-ex-line py-6 pr-6 lg:border-b-0">
+                            <h3 className="text-2xl font-bold">{i + 1}. {name}</h3>
+                            <p className="mt-2 text-lg text-ex-muted">{text}</p>
                         </li>
                     ))}
-                </ul>
-                <div className="mt-10 flex flex-col items-start gap-6 rounded-2xl bg-ex-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-                    <div className="flex items-start gap-4">
-                        <Plus className="mt-1 h-7 w-7 shrink-0 text-ex-accent-text" aria-hidden="true" />
-                        <div>
-                            <h3 className="text-2xl font-bold">Your trade is not on the list?</h3>
-                            <p className="mt-1 text-lg text-ex-muted">Describe a normal working day. We will reply with what the software should do.</p>
-                        </div>
-                    </div>
-                    <Btn to="/enitexa.ai/contact" arrow>Tell us about it</Btn>
+                </ol>
+            </section>
+
+            <section className="grid gap-10 pt-24 sm:pt-32 lg:grid-cols-12 lg:gap-16">
+                <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05] lg:col-span-4">Before you ask</h2>
+                <div className="border-t-2 border-ex-ink lg:col-span-8">
+                    {productFaqs.map(({ q, a }) => (
+                        <details key={q} className="group border-b border-ex-line">
+                            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 text-xl font-bold [&::-webkit-details-marker]:hidden">{q}<ChevronDown className="h-5 w-5 shrink-0 text-ex-muted transition-transform group-open:rotate-180" aria-hidden="true" /></summary>
+                            <p className="max-w-2xl pb-6 text-lg leading-relaxed text-ex-muted">{a}</p>
+                        </details>
+                    ))}
                 </div>
             </section>
         </EnitexaPageShell>

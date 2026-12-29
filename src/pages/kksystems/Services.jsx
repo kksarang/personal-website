@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 import { Btn, CheckList, SectionHead } from '../../components/KkSystems/kit';
+import SectionTabs from '../../components/KkSystems/SectionTabs';
 import TechStack from '../../components/KkSystems/TechStack';
 import ServiceFinder from '../../components/KkSystems/services/ServiceFinder';
 import ServiceVisual from '../../components/KkSystems/services/ServiceVisual';
@@ -25,28 +26,12 @@ const findServices = (query) => {
     return words.length ? everyService.filter((s) => words.every((w) => `${s.name} ${s.detail} ${s.area}`.toLowerCase().includes(w))) : null;
 };
 
-/** Id of the service area currently under the sticky bar. */
-const useCurrentArea = () => {
-    const [current, setCurrent] = useState(null);
-    useEffect(() => {
-        const seen = new IntersectionObserver((entries) => entries.forEach((e) => setCurrent((now) => (e.isIntersecting ? e.target.id : now === e.target.id ? null : now))), { rootMargin: '-30% 0px -65% 0px' });
-        serviceCatalog.forEach((g) => { const el = document.getElementById(g.id); if (el) seen.observe(el); });
-        return () => seen.disconnect();
-    }, []);
-    return current;
-};
+const areaTabs = serviceCatalog.map(({ id, short }) => ({ id, label: short }));
 
 const ServicesPage = () => {
     const navigate = useNavigate();
     const [query, setQuery] = useState('');
     const results = findServices(query);
-    const current = useCurrentArea();
-
-    useEffect(() => {
-        const bar = document.getElementById('service-areas');
-        const link = bar?.querySelector('[aria-current]');
-        bar?.scrollTo({ left: link ? link.offsetLeft - 24 : 0, behavior: 'smooth' });
-    }, [current]);
 
     return (
         <EnitexaPageShell
@@ -72,11 +57,7 @@ const ServicesPage = () => {
             ) : null}
             {results && !results.length ? <p className="mt-2 text-lg text-ex-muted">Nothing matches that word. <Link className="ex-link" to={`/enitexa.ai/contact?brief=${encodeURIComponent(`Do you offer: ${query}?`)}`}>Ask us about it</Link>, we may still do it.</p> : null}
 
-            <nav id="service-areas" aria-label="Service areas" className="sticky top-[4.5rem] z-30 -mx-5 mt-12 flex gap-x-7 overflow-x-auto border-b border-ex-line bg-ex-bg px-5 [scrollbar-width:none] sm:-mx-8 sm:px-8">
-                {serviceCatalog.map((group) => (
-                    <Link key={group.id} to={`/enitexa.ai/services#${group.id}`} aria-current={current === group.id ? 'true' : undefined} className="flex min-h-14 shrink-0 items-center border-b-2 border-transparent font-semibold text-ex-muted hover:text-ex-ink aria-[current]:border-ex-accent aria-[current]:text-ex-ink">{group.short}</Link>
-                ))}
-            </nav>
+            <SectionTabs items={areaTabs} base="/enitexa.ai/services" label="Service areas" />
 
             {serviceCatalog.map((group, index) => (
                 <section key={group.id} id={group.id} className="grid scroll-mt-32 items-center gap-8 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-14">
