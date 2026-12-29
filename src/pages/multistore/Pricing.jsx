@@ -1,0 +1,39 @@
+import React from 'react';
+import PriceTable from '../../components/MultiStore/PriceTable';
+import { Faqs, PageTop, Section } from '../../components/MultiStore/parts';
+import { Btn, CheckList, SectionHead } from '../../components/KkSystems/kit';
+import { faqGroups, M } from '../../data/multistore';
+import { billings, inEveryPlan, waysToPay } from '../../data/multistorePricing';
+
+const STEPS = [['Send the order form', 'Tell us the plan, your business and how to reach you. Nothing is paid yet.'], ['Get the plan in writing', 'We confirm features, price and dates, and answer your questions.'], ['Pay the invoice', 'The invoice has the payment details. Setup starts when it is paid.']];
+
+export default function Pricing() {
+    return (
+        <>
+            <PageTop title="Pay monthly, yearly or once" text="The same two apps in every plan. The price depends on the number of shops, not on how many orders you take." />
+            <Section tint><PriceTable calculator /></Section>
+            <Section>
+                <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-8">
+                        <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">Which way to pay suits you?</h2>
+                        <div className="mt-10 overflow-x-auto">
+                            <table className="w-full min-w-[44rem] border-t-2 border-ex-ink text-left">
+                                <thead><tr className="border-b border-ex-line"><th scope="col" className="py-4 pr-5"><span className="sr-only">Point</span></th>{billings.map((b) => <th key={b.id} scope="col" className="ex-display w-[27%] py-4 pr-5 text-xl font-bold">{b.label}</th>)}</tr></thead>
+                                <tbody>{waysToPay.map(([point, ...cells]) => <tr key={point} className="border-b border-ex-line align-top"><th scope="row" className="py-4 pr-5 font-semibold">{point}</th>{cells.map((c, i) => <td key={billings[i].id} className="py-4 pr-5 text-ex-muted">{c}</td>)}</tr>)}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div className="self-start rounded-2xl bg-ex-surface p-6 sm:p-8 lg:col-span-4"><h2 className="text-3xl leading-tight">In every plan</h2><CheckList items={inEveryPlan} className="mt-6 text-lg" /></div>
+                </div>
+            </Section>
+            <Section tint>
+                <SectionHead title="How payment works" />
+                <ol className="mt-12 grid gap-8 md:grid-cols-3">{STEPS.map(([name, text], i) => <li key={name} className="border-t-2 border-ex-ink pt-5"><h3 className="text-2xl font-bold">{i + 1}. {name}</h3><p className="mt-2 text-lg text-ex-muted">{text}</p></li>)}</ol>
+                <Btn to={`${M}/order`} arrow className="mt-10">Open the order form</Btn>
+            </Section>
+            <Section>
+                <div className="grid gap-10 lg:grid-cols-12 lg:gap-16"><h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05] lg:col-span-4">About payment</h2><div className="lg:col-span-8"><Faqs items={faqGroups[2].items} /></div></div>
+            </Section>
+        </>
+    );
+}

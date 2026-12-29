@@ -234,3 +234,31 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
   background-color: var(--ex-accent) !important;
   color: var(--ex-on-accent) !important;
 }
+
+/* ---------- MultiStore website ----------
+   Same components, its own colours: white and deep navy with the product's orange. */
+.enitexa-root.ms-site {
+  --ex-bg: #ffffff;
+  --ex-surface: #f1f4f7;
+  --ex-surface-2: #e4e9ee;
+  --ex-ink: #14202b;
+  --ex-muted: #4b5966;
+  --ex-faint: #63707c;
+  --ex-line: #d5dce3;
+}
+.dark .enitexa-root.ms-site,
+.enitexa-root .ms-dark {
+  --ex-bg: #101a24;
+  --ex-surface: #1a2733;
+  --ex-surface-2: #243340;
+  --ex-ink: #f4f7f9;
+  --ex-muted: #b3c0cb;
+  --ex-faint: #8e9ca8;
+  --ex-line: #30404e;
+  --ex-accent: #ff6a2b;
+  --ex-accent-hover: #ff8650;
+  --ex-on-accent: #1a0800;
+  --ex-accent-text: #ff9466;
+  --ex-accent-dim: #3a2318;
+}
+.enitexa-root .ms-dark { background: var(--ex-bg); color: var(--ex-ink); }
