@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Tablet, Web } from '../../components/MultiStore/Devices';
 import BusinessBoard from '../../components/MultiStore/BusinessBoard';
+import BillingDemo from '../../components/MultiStore/billing/BillingDemo';
 import AppTabs from '../../components/MultiStore/AppTabs';
 import Loop from '../../components/MultiStore/Loop';
 import Planner from '../../components/MultiStore/Planner';
@@ -45,6 +46,11 @@ export default function Home() {
             <Section>
                 <SectionHead title="An app for each person" text="Tap the screens. They are live samples and share the same orders." action={<Link to={`${M}/demo`} className="ex-link">See them side by side</Link>} />
                 <div className="mt-10"><AppTabs /></div>
+            </Section>
+
+            <Section>
+                <SectionHead title="Bills, invoices and reports" text="Make a bill, receive a due, add an expense. The report changes as you do." action={<Link to={`${M}/billing`} className="ex-link">More about billing</Link>} />
+                <div className="mt-10"><BillingDemo /></div>
             </Section>
 
             <Section>

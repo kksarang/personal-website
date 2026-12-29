@@ -137,7 +137,10 @@ export const features = [
         ['Reports as PDF or CSV', 'Choose the dates and open the file in Excel', 'Manager', 'core'],
         ['Invoice and order PDF', 'Download, print or share on WhatsApp', 'Both', 'core'],
         ['Payment records', 'Cash, UPI and part payments against an order', 'Manager', 'module'],
-        ['GST calculation', 'Tax rates on invoices', 'Manager', 'later'],
+        ['GST on bills', 'Rate for each item, CGST and SGST, and a report for your accountant', 'Both', 'order'],
+        ['Expenses', 'Record what you spend and see what is left after it', 'Manager', 'order'],
+        ['Customer dues', 'Who still has to pay, how much and since when', 'Manager', 'order'],
+        ['Returns on a bill', 'Return the money and correct the sales', 'Both', 'order'],
         ['Receipt printer', 'Bluetooth or network printing', 'Both', 'later'],
     ] },
     { group: 'POS billing', items: [
@@ -183,7 +186,7 @@ export const faqGroups = [
         ['Do shops see my prices and sales?', 'No. The Team app shows products and quantities. Sales are in the Manager app, and costs and profit are visible only to the owner.'],
         ['What happens when the internet drops?', 'On a phone or tablet, the Team app keeps the order and sends it when the connection returns. If a product was removed in the meantime, you are asked to decide.'],
         ['Can customers order from it?', 'Not in the standard product. It is for orders between your shops and your main store. We can build a customer website or app that connects to it.'],
-        ['Does it handle GST and receipt printers?', 'Invoices and orders can be shared as PDFs. GST calculation and receipt printing are not included yet. If you need them, tell us before you order and we will put them in your plan.'],
+        ['Does it handle GST and receipt printers?', 'Invoices and orders can be shared as PDFs. GST on bills and receipt printing are built to order. Tell us before you order, and we put them in your plan with a date.'],
     ] },
     { title: 'Phones and setup', items: [
         ['Does it work on tablets and on the web?', 'Yes. Both apps have a phone layout and a wide layout for tablets and computers. We install them on Android phones and tablets, and set up the web version during setup. An iPhone app can be built to order.'],

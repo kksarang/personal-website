@@ -7,6 +7,9 @@ export const Big = ({ children, className = '', ...rest }) => <button type="butt
 export const Quiet = ({ children, className = '', ...rest }) => <button type="button" className={`min-h-11 rounded-lg bg-ex-surface-2 px-4 font-semibold ${className}`} {...rest}>{children}</button>;
 export const Pick = ({ on, children, ...rest }) => <button type="button" aria-pressed={on} className={`min-h-11 flex-1 rounded-lg px-3 font-semibold ${on ? 'bg-ex-ink text-ex-bg' : 'bg-ex-surface-2'}`} {...rest}>{children}</button>;
 
+/** The blue bar at the top of every app. */
+export const Bar = ({ title, children }) => <div className="ms-dark flex min-h-[3.75rem] shrink-0 items-center justify-between gap-3 px-4"><h4 className="text-xl font-bold">{title}</h4>{children}</div>;
+
 export const Items = ({ items, cart, change, soldOut, columns = '' }) => (
     <ul className={`grid gap-x-5 ${columns}`}>
         {items.map((i) => {

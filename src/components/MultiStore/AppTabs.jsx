@@ -32,7 +32,7 @@ const AppTabs = () => {
                     <Link to={`${M}/${a.link[0]}`} className="ex-link mt-5 inline-block">{a.link[1]}</Link>
                 </div>
                 {a.App ? (
-                    <div className={`ms-light h-[38rem] w-full overflow-hidden border-[7px] ${a.phone ? 'mx-auto max-w-[21rem] rounded-[2rem]' : 'rounded-2xl'}`} style={{ borderColor: '#05080f', background: '#fff' }}><a.App /></div>
+                    <div className={`ms-light h-[42rem] w-full overflow-hidden border-[7px] ${a.phone ? 'mx-auto max-w-[21rem] rounded-[2rem]' : 'rounded-2xl'}`} style={{ borderColor: '#05080f', background: '#fff' }}><a.App /></div>
                 ) : a.phone ? <div className="mx-auto w-full max-w-[18rem]"><Phone src={`/assets/multistore/${a.shot}.webp`} alt={`${a.tab} with sample data`} /></div> : <Web src={`/assets/multistore/${a.shot}.webp`} alt={`${a.tab} with sample data`} />}
             </div>
         </div>

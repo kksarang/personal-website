@@ -65,7 +65,7 @@ const LiveDemo = () => {
                     return (
                         <section key={a.id} aria-label={a.name} className={`min-w-0 ${!only && a.id !== tab ? 'max-lg:hidden' : ''} ${only && phone ? 'mx-auto w-full max-w-sm' : ''}`}>
                             <div className="flex min-h-11 items-center justify-between gap-3"><h3 className="text-lg font-bold">{a.name}<span className="ml-2 font-normal text-ex-muted">{a.on}</span></h3>{only ? null : <a href={`${M}/demo?app=${a.id}`} target="_blank" rel="noreferrer" aria-label={`Open ${a.name} in a new window`} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-white/50"><ExternalLink className="h-5 w-5" aria-hidden="true" /></a>}</div>
-                            <div className={`h-[38rem] overflow-hidden border-[7px] bg-ex-bg shadow-[0_24px_50px_-22px_rgba(20,32,43,0.55)] ${phone ? 'rounded-[1.75rem]' : 'rounded-2xl'}`} style={{ borderColor: '#0b1015' }}><a.App key={live.shop} /></div>
+                            <div className={`h-[42rem] overflow-hidden border-[7px] bg-ex-bg shadow-[0_24px_50px_-22px_rgba(20,32,43,0.55)] ${phone ? 'rounded-[1.75rem]' : 'rounded-2xl'}`} style={{ borderColor: '#0b1015' }}><a.App key={live.shop} /></div>
                         </section>
                     );
                 })}

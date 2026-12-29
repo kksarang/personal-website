@@ -66,6 +66,11 @@ export const enitexaSeo = {
     description:
       'POS billing for shops, restaurants, salons, garages, laundries and hotels, on a tablet or Windows. Make a test bill in your browser. Built for you.',
   },
+  '/enitexa.ai/multistore/billing': {
+    title: 'Billing, Invoice and Report Software | Enitexa MultiStore',
+    description:
+      'Make bills, print or share invoices, follow dues, record expenses and download sales reports for Excel. Try the working sample in your browser.',
+  },
   '/enitexa.ai/multistore/growth': {
     title: 'Grow From One Shop to Many, Simply | Enitexa MultiStore',
     description:

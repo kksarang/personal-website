@@ -1,8 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { Minus, Monitor, Plus, Search, Tablet as TabletIcon, X } from 'lucide-react';
+import { Minus, Monitor, Plus, Printer, Search, Tablet as TabletIcon, X } from 'lucide-react';
 import { counters } from '../../data/multistorePos';
 import { inr } from '../../data/multistorePricing';
+import { printBill } from './billing/books';
 
+const stamp = () => Date.now();
 const METHODS = ['Cash', 'UPI', 'Card'];
 const EMPTY = { bills: {}, done: [] };
 const pick = (on) => (on ? 'bg-ex-ink text-ex-bg' : 'bg-ex-surface-2 text-ex-ink');
@@ -41,7 +43,7 @@ const PosDemo = ({ start = 'salon' }) => {
         setQuery('');
     };
     const pay = (method) => {
-        const bill = { no: done.length + 1, place, lines, discount, total, method };
+        const bill = { no: done.length + 1, place, lines, discount, total, method, at: stamp() };
         setDay((d) => ({ bills: { ...d.bills, [place]: {} }, done: [...d.done, bill] }));
         setReceipt(bill);
         setOff(0);
@@ -54,7 +56,7 @@ const PosDemo = ({ start = 'salon' }) => {
             </div>
 
             <div className={`mt-5 ms-light overflow-hidden shadow-[0_24px_50px_-22px_rgba(20,32,43,0.55)] ${windows ? 'rounded-lg border border-ex-line' : 'rounded-2xl border-[6px] sm:rounded-[1.6rem] sm:border-[10px]'}`} style={{ background: '#fff', ...(windows ? {} : { borderColor: '#0b1015' }) }}>
-                <div className="flex items-center gap-3 border-b border-ex-line bg-ex-surface px-3 py-2 sm:px-5">
+                <div className="ms-dark flex items-center gap-3 px-3 py-2 sm:px-5">
                     <p className="font-bold">{shop.name}<span className="font-normal text-ex-muted max-sm:hidden">, counter 1</span></p>
                     <div role="group" aria-label="Screen" className="ml-auto flex gap-1">
                         {[['Tablet', TabletIcon, false], ['Windows', Monitor, true]].map(([name, icon, value]) => <button key={name} type="button" aria-pressed={windows === value} onClick={() => setWindows(value)} className={`flex min-h-11 items-center gap-2 rounded-lg px-3 font-semibold ${pick(windows === value)}`}>{React.createElement(icon, { className: 'h-4 w-4 shrink-0', 'aria-hidden': true })}{name}</button>)}
@@ -98,6 +100,7 @@ const PosDemo = ({ start = 'salon' }) => {
                                     <ul className="mt-3 border-t border-dashed pt-2" style={{ borderColor: '#9aa6b1' }}>{receipt.lines.map((l) => <li key={l.code} className="flex justify-between gap-3 py-0.5"><span>{l.qty} × {l.name}</span><span className="tabular-nums">{inr(l.amount)}</span></li>)}{receipt.discount ? <li className="flex justify-between py-0.5"><span>Discount</span><span className="tabular-nums">−{inr(receipt.discount)}</span></li> : null}</ul>
                                     <p className="mt-2 flex justify-between border-t border-dashed pt-2 text-xl font-bold" style={{ borderColor: '#9aa6b1' }}>Total <span className="tabular-nums">{inr(receipt.total)}</span></p>
                                 </div>
+                                <button type="button" onClick={() => printBill({ no: `Bill ${receipt.no}`, at: receipt.at, customer: { name: receipt.place }, lines: receipt.lines, off: receipt.discount, rate: 0, method: receipt.method, paid: receipt.total }, shop.name)} className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-ex-surface-2 font-semibold"><Printer className="h-5 w-5" aria-hidden="true" />Print or PDF</button>
                                 <button type="button" onClick={() => { setReceipt(null); if (windows) search.current?.focus(); }} className="ex-btn ex-btn--primary mt-4 w-full">Next bill</button>
                             </div>
                         ) : (

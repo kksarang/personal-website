@@ -289,17 +289,17 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
 /* Product panels that stay light on any page and theme. */
 .enitexa-root .ms-light {
   --ex-bg: #ffffff;
-  --ex-surface: #f1f4f7;
-  --ex-surface-2: #e4e9ee;
-  --ex-ink: #14202b;
-  --ex-muted: #4b5966;
-  --ex-faint: #63707c;
-  --ex-line: #d5dce3;
+  --ex-surface: #f1f4fb;
+  --ex-surface-2: #e3e8f4;
+  --ex-ink: #0c1430;
+  --ex-muted: #4b5675;
+  --ex-faint: #5a6583;
+  --ex-line: #d9dfee;
   --ex-accent: #d63a02;
   --ex-accent-hover: #b53000;
   --ex-on-accent: #ffffff;
   --ex-accent-text: #bd3300;
-  --ex-accent-dim: #fdebe4;
+  --ex-accent-dim: #fde8df;
   background: #ffd8c2;
   color: var(--ex-ink);
 }

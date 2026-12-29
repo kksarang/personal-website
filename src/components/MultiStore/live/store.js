@@ -34,11 +34,11 @@ const move = (id, from, changes, who, text) => {
 
 export const actions = {
     /** kind: app (customer), delivery (made at the counter for delivery) or counter (paid and taken away) */
-    order: (kind, lines, pay) => {
+    order: (kind, lines, pay, off = 0) => {
         const id = state.next;
-        const total = lines.reduce((n, l) => n + l.price * l.qty, 0);
+        const total = lines.reduce((n, l) => n + l.price * l.qty, 0) - off;
         const status = { app: 'new', delivery: 'preparing', counter: 'done' }[kind];
-        const order = { id, kind, lines, total, pay, status, code: String(1000 + ((id * 7919) % 9000)), times: { new: Date.now(), [status]: Date.now() } };
+        const order = { id, kind, lines, off, total, pay, status, code: String(1000 + ((id * 7919) % 9000)), times: { new: Date.now(), [status]: Date.now() } };
         const text = { app: `sent order ${id}`, delivery: `made order ${id} for delivery`, counter: `closed bill ${id}` }[kind];
         write(note({ ...state, next: id + 1, orders: [...state.orders, order] }, kind === 'app' ? 'Customer' : 'Counter', text));
         return id;
@@ -48,6 +48,16 @@ export const actions = {
     ready: (id) => move(id, 'preparing', { status: 'ready' }, 'Counter', `finished order ${id}`),
     pick: (id) => move(id, 'ready', { status: 'onway' }, 'Partner', `picked up order ${id}`),
     deliver: (id) => move(id, 'onway', { status: 'done' }, 'Partner', `delivered order ${id}`),
+    rate: (id, stars) => {
+        const order = state.orders.find((o) => o.id === id);
+        if (order?.status !== 'done' || order.stars) return;
+        write(note({ ...state, orders: state.orders.map((o) => (o.id === id ? { ...o, stars } : o)) }, 'Customer', `gave order ${id} ${stars} of 5`));
+    },
+    giveBack: (id) => {
+        const order = state.orders.find((o) => o.id === id);
+        if (order?.status !== 'done' || order.returned) return;
+        write(note({ ...state, orders: state.orders.map((o) => (o.id === id ? { ...o, returned: true } : o)) }, 'Manager', `returned the money for ${id}`));
+    },
     toggleOpen: () => write(note({ ...state, open: !state.open }, 'Manager', state.open ? 'stopped app orders' : 'started app orders')),
     toggleItem: (name) => {
         const out = state.soldOut.includes(name);
@@ -69,4 +79,6 @@ export const ago = (now, at) => {
     const s = Math.max(0, Math.round((now - at) / 1000));
     return s < 3 ? 'now' : s < 60 ? `${s} s ago` : `${Math.floor(s / 60)} min ago`;
 };
+/** A finished order as a bill, in the shape the billing screens use. */
+export const asBill = (o) => ({ no: `INV-${o.id}`, at: o.times.done, customer: { name: o.kind === 'app' ? 'App customer' : o.kind === 'delivery' ? 'Phone customer' : 'Walk-in customer' }, lines: o.lines, off: o.off || 0, rate: 5, method: o.pay, paid: o.total, returned: Boolean(o.returned) });
 export const listText = (lines) => lines.map((l) => `${l.qty} × ${l.name}`).join(', ');
