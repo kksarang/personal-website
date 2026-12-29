@@ -57,7 +57,7 @@ export const enitexaSeo = {
       'Free tutorials in HTML, JavaScript, React, Python, Java, SQL and more, with in-depth guides, interview questions and career roadmaps.',
   },
   '/enitexa.ai/multistore': {
-    title: 'Business Management Platform, Two Apps | Enitexa MultiStore',
+    title: 'SaaS Business Management Software | Enitexa MultiStore',
     description:
       'A SaaS platform to manage any business: a Team app and a Manager app for orders, stock, staff, approvals and sales, on phone, tablet and web.',
   },
@@ -70,6 +70,11 @@ export const enitexaSeo = {
     title: 'Billing, Invoice and Report Software | Enitexa MultiStore',
     description:
       'Make bills, print or share invoices, follow dues, record expenses and download sales reports for Excel. Try the working sample in your browser.',
+  },
+  '/enitexa.ai/multistore/saas': {
+    title: 'Affordable SaaS Business Software | Enitexa MultiStore',
+    description:
+      'Low-cost cloud software for shops, restaurants, hotels and services. Hosting, updates and support included, from ₹999 a month. Try it in your browser.',
   },
   '/enitexa.ai/multistore/growth': {
     title: 'Grow From One Shop to Many, Simply | Enitexa MultiStore',

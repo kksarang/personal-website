@@ -3,7 +3,8 @@ import { useLocation } from 'react-router-dom';
 
 /** Scrolls to the #section in the address, or to the top on a new page. */
 const ScrollToSection = () => {
-    const { pathname, hash } = useLocation();
+    const { pathname, hash, key } = useLocation();
+    const again = hash ? key : ''; // the same #link clicked twice scrolls again
 
     useEffect(() => {
         if (hash) {
@@ -27,7 +28,7 @@ const ScrollToSection = () => {
         } else {
             window.scrollTo({ top: 0, behavior: 'auto' });
         }
-    }, [pathname, hash]);
+    }, [pathname, hash, again]);
 
     return null;
 };

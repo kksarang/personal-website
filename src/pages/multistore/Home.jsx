@@ -7,11 +7,13 @@ import AppTabs from '../../components/MultiStore/AppTabs';
 import Loop from '../../components/MultiStore/Loop';
 import Planner from '../../components/MultiStore/Planner';
 import PriceTable from '../../components/MultiStore/PriceTable';
+import SaasProof from '../../components/MultiStore/SaasProof';
 import TradeStrip from '../../components/MultiStore/TradeStrip';
 import TimeSaved from '../../components/MultiStore/TimeSaved';
 import { Faqs, Section } from '../../components/MultiStore/parts';
 import { Btn, Container, SectionHead } from '../../components/KkSystems/kit';
 import { changes, cmsFeatures, faqGroups, M, timeline } from '../../data/multistore';
+import { FROM_DAY } from '../../data/multistoreSaas';
 import { sectors } from '../../data/multistoreActivities';
 
 const DEVICES = [
@@ -29,7 +31,7 @@ export default function Home() {
                     <div className="grid gap-x-14 gap-y-7 lg:grid-cols-[1.25fr_1fr] lg:items-end">
                         <h1 className="text-[clamp(2.75rem,6.4vw,5.5rem)] leading-[0.96]">Every order, every branch, <span className="block text-ex-accent-text">under control</span></h1>
                         <div>
-                            <p className="text-xl leading-relaxed text-ex-muted">MultiStore is one system to sell, order and manage any business. Bill at the counter, take app orders, deliver, and see it all on your phone. Choose only the parts your business needs.</p>
+                            <p className="text-xl leading-relaxed text-ex-muted">MultiStore is SaaS software to sell, order and manage any business, from {FROM_DAY} a day. Bill at the counter, take app orders, deliver, and see it all on your phone. Choose only the parts your business needs.</p>
                             <div className="mt-8 flex flex-wrap gap-3"><Btn to={`${M}/demo`} arrow>Use the live demo</Btn><Btn to={`${M}/activities`} variant="ghost">Plan yours</Btn></div>
                         </div>
                     </div>
@@ -37,6 +39,11 @@ export default function Home() {
                 </Container>
                 <TradeStrip />
             </section>
+
+            <Section id="saas">
+                <SectionHead title="Low cost and fast. Check both." text="It is a subscription. Hosting, updates and support are in the price, and there is no server to buy." action={<Link to={`${M}/saas`} className="ex-link">Why SaaS</Link>} />
+                <div className="mt-10"><SaasProof /></div>
+            </Section>
 
             <Section>
                 <h2 className="mx-auto max-w-4xl text-center text-[clamp(2.25rem,5vw,4rem)] leading-[1.02]">One connected loop between your customers and your business</h2>

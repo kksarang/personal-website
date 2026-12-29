@@ -9,6 +9,7 @@ import { lazyRoute } from './utils/lazyRoute';
 
 const MultiStoreLayout = lazyRoute(() => import('./layouts/MultiStoreLayout'));
 const MsHome = lazyRoute(() => import('./pages/multistore/Home'));
+const MsSaas = lazyRoute(() => import('./pages/multistore/Saas'));
 const MsGrowth = lazyRoute(() => import('./pages/multistore/Growth'));
 const MsBilling = lazyRoute(() => import('./pages/multistore/Billing'));
 const MsPos = lazyRoute(() => import('./pages/multistore/Pos'));
@@ -117,6 +118,7 @@ function App() {
             <Route path="/enitexa.ai/multistore" element={<MultiStoreLayout />}>
               <Route index element={<MsHome />} />
               <Route path="growth" element={<MsGrowth />} />
+              <Route path="saas" element={<MsSaas />} />
               <Route path="pos" element={<MsPos />} />
               <Route path="billing" element={<MsBilling />} />
               <Route path="activities" element={<MsActivities />} />

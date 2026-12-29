@@ -8,9 +8,9 @@ import { M } from '../data/multistore';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 const APPS = [['POS', 'pos', 'Bill on a tablet, web or Windows'], ['Billing and reports', 'billing', 'Invoices, dues, expenses'], ['Team app', 'team-app', 'Branches send orders'], ['Manager app', 'manager-app', 'The owner sees everything'], ['Customer app', 'demo?app=customer', 'Try a working sample'], ['Delivery partner app', 'demo?app=partner', 'Try a working sample']];
-const NAV = [['Activities', 'activities'], ['Businesses', 'businesses'], ['Growth', 'growth'], ['Pricing', 'pricing'], ['Getting started', 'start']];
+const NAV = [['Why SaaS', 'saas'], ['Activities', 'activities'], ['Businesses', 'businesses'], ['Growth', 'growth'], ['Pricing', 'pricing'], ['Getting started', 'start']];
 const FOOT = [
-    ['Product', [['POS billing', 'pos'], ['Billing and reports', 'billing'], ['Activities', 'activities'], ['Team app', 'team-app'], ['Manager app', 'manager-app'], ['Growth', 'growth'], ['All features', 'features'], ['Live demo', 'demo']]],
+    ['Product', [['Why SaaS', 'saas'], ['POS billing', 'pos'], ['Billing and reports', 'billing'], ['Activities', 'activities'], ['Team app', 'team-app'], ['Manager app', 'manager-app'], ['Growth', 'growth'], ['All features', 'features'], ['Live demo', 'demo']]],
     ['Buying', [['Pricing', 'pricing'], ['Getting started', 'start'], ['Questions', 'questions'], ['Order MultiStore', 'order']]],
 ];
 
@@ -53,7 +53,7 @@ const Header = () => {
                 <Link to={M} onClick={() => setOpen(false)} aria-label="Enitexa MultiStore home"><Brand /></Link>
                 <div className="ml-auto hidden items-center lg:flex">
                     <AppsMenu />
-                    {NAV.map(([label, path]) => <Link key={path} to={`${M}/${path}`} aria-current={here(path)} className="flex min-h-11 items-center rounded-full px-3.5 font-medium hover:bg-ex-surface aria-[current]:bg-ex-surface-2">{label}</Link>)}
+                    {NAV.map(([label, path]) => <Link key={path} to={`${M}/${path}`} aria-current={here(path)} className={`flex min-h-11 items-center whitespace-nowrap rounded-full px-2.5 font-medium hover:bg-ex-surface aria-[current]:bg-ex-surface-2 xl:px-3.5 ${path === 'growth' ? 'max-xl:hidden' : ''}`}>{label}</Link>)}
                 </div>
                 <div className="ml-auto flex items-center gap-1 lg:ml-3">
                     <Btn to={`${M}/demo`} size="sm">Live demo</Btn>

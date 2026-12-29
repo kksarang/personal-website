@@ -26,7 +26,7 @@ export const waysToPay = [
     ['Your data', 'Yours. We send a copy', 'Yours. We send a copy', 'Already in your account'],
 ];
 
-export const inEveryPlan = ['Team app and Manager app', 'Your name, logo and colours', 'Unlimited products and orders', 'Stock, transfers and deliveries', 'Staff logins, roles and approvals', 'Payments, dues and coupons', 'Sales, profit and reports', 'One POS counter, tablet or Windows', 'Order and invoice PDFs', 'Your own separate database', 'Training for your team', 'Help on WhatsApp and phone'];
+export const inEveryPlan = ['Team app and Manager app', 'Your name, logo and colours', 'Unlimited products and orders', 'Stock, transfers and deliveries', 'Staff logins, roles and approvals', 'Payments, dues and coupons', 'Sales, profit and reports', 'One POS counter, tablet, web or Windows', 'Order and invoice PDFs', 'Your own separate database', 'Training for your team', 'Help on WhatsApp and phone'];
 
 export const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 export const planFor = (shops) => plans.find((p) => shops <= p.shops) || null;

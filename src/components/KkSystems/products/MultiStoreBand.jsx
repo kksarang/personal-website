@@ -4,8 +4,10 @@ import { ArrowRight, Store } from 'lucide-react';
 import { M } from '../../../data/multistore';
 import { activities, businessTypes } from '../../../data/multistoreActivities';
 import { inr, plans } from '../../../data/multistorePricing';
+import { FROM_DAY } from '../../../data/multistoreSaas';
 import AppTabs from '../../MultiStore/AppTabs';
 import PosTrades from '../../MultiStore/PosTrades';
+import SaasProof from '../../MultiStore/SaasProof';
 import { Phone, Tablet, Web } from '../../MultiStore/Devices';
 import TradeStrip from '../../MultiStore/TradeStrip';
 import { Btn, Container } from '../kit';
@@ -38,7 +40,7 @@ const MultiStoreBand = () => (
                         <h2 className="mt-7 text-[clamp(2.6rem,6.2vw,5.25rem)] leading-[0.97]">Sell, order and manage <span className="block text-ex-accent-text">any business</span></h2>
                     </div>
                     <div>
-                        <p className="text-xl leading-relaxed text-ex-muted">Our main product. Your customers order, your team works and you decide, all on the same orders. The Team app and Manager app are ready today. We build the POS, customer and delivery apps around your business.</p>
+                        <p className="text-xl leading-relaxed text-ex-muted">Our main product: SaaS software for the whole business, from {FROM_DAY} a day, with hosting, updates and support included. Your customers order, your team works and you decide, all on the same orders. The Team app and Manager app are ready today. We build the POS, customer and delivery apps around your business.</p>
                         <div className="mt-7 flex flex-wrap gap-3"><Btn to={M} arrow>Visit the MultiStore site</Btn><Btn to={`${M}/demo`} variant="ghost">Use the live demo</Btn></div>
                     </div>
                 </div>
@@ -50,6 +52,11 @@ const MultiStoreBand = () => (
                 </div>
 
                 <dl className="mt-10 grid grid-cols-2 border-t border-ex-faint lg:grid-cols-4">{FACTS.map(([k, v]) => <div key={k} className="border-b border-ex-line py-5 pr-5 lg:border-b-0"><dt className="ex-display text-[1.35rem] font-bold leading-tight sm:text-[1.7rem]">{k}</dt><dd className="mt-1 text-ex-muted">{v}</dd></div>)}</dl>
+            </Container>
+
+            <Container className="pt-20 sm:pt-28">
+                <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4"><h3 className="max-w-3xl text-[clamp(2rem,4.2vw,3.25rem)] font-bold leading-[1.05]">Low cost and fast. Check both.</h3><Link to={`${M}/saas`} className="ex-link">Why SaaS</Link></div>
+                <div className="mt-9"><SaasProof /></div>
             </Container>
 
             <Container className="pt-20 sm:pt-28">
