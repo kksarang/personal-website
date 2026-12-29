@@ -5,7 +5,7 @@ import { Pause, Play } from 'lucide-react';
 const PATH = 'M500 210C590 90 690 50 770 50A160 160 0 0 1 770 370C690 370 590 330 500 210C410 90 310 50 230 50A160 160 0 0 0 230 370C310 370 410 330 500 210Z';
 const STOPS = [
     { x: 230, y: 370, name: 'Order', text: 'A customer orders from the app, or at the counter.' },
-    { x: 770, y: 50, name: 'Accept', text: 'It rings on the tablet or Windows POS. One tap accepts it.' },
+    { x: 770, y: 50, name: 'Accept', text: 'It rings on the POS on a tablet, the web or Windows. One tap accepts it.' },
     { x: 930, y: 210, name: 'Prepare', text: 'The team sees what to make or pack, in the right order.' },
     { x: 770, y: 370, name: 'Pick up', text: 'The delivery partner gets the address and the amount to collect.' },
     { x: 230, y: 50, name: 'Deliver', text: 'The customer follows the ride and gives a code at the door.' },

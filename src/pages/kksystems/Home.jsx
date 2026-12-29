@@ -113,7 +113,7 @@ const KksystemsHome = () => (
                     text="Software we designed and developed ourselves. Look around, or open a demo in your browser."
                     action={<Link to="/enitexa.ai/products" className="ex-link">All products</Link>}
                 />
-                <ProductShowcase product={MAIN_PRODUCT} wide />
+                <ProductShowcase product={MAIN_PRODUCT} />
                 <div className="mt-24 flex flex-col gap-4 sm:mt-32 md:flex-row md:items-end md:justify-between md:gap-12">
                     <div className="max-w-2xl">
                         <h3 className="text-[clamp(1.6rem,2.8vw,2.25rem)] font-bold leading-tight">Cleanso: a laundry run like a food delivery app</h3>

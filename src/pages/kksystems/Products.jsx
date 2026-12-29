@@ -4,13 +4,16 @@ import { ChevronDown } from 'lucide-react';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 import SectionTabs from '../../components/KkSystems/SectionTabs';
 import BuildToOrder from '../../components/KkSystems/products/BuildToOrder';
+import MultiStoreBand from '../../components/KkSystems/products/MultiStoreBand';
+import ProductCard from '../../components/KkSystems/products/ProductCard';
 import ProductShowcase from '../../components/KkSystems/products/ProductShowcase';
-import { Btn, SectionHead } from '../../components/KkSystems/kit';
+import { SectionHead } from '../../components/KkSystems/kit';
 import { productDetails, productFaqs, setupSteps } from '../../data/enitexaProducts';
 import { products } from '../../data/enitexaShowcase';
 
 const tabs = [...products.map(({ id }) => ({ id, label: productDetails[id].short })), { id: 'compare', label: 'Compare' }, { id: 'more', label: 'Build to order' }];
-const WIDE = ['multistore', 'cleanso', 'infopark', 'saas'];
+const cleanso = products.find((p) => p.id === 'cleanso');
+const others = products.filter((p) => !['multistore', 'cleanso'].includes(p.id));
 
 const faqSchema = {
     '@context': 'https://schema.org',
@@ -23,18 +26,24 @@ export default function Products() {
 
     return (
         <EnitexaPageShell
-            title="Our products, ready to shape around your business"
-            subtitle="SaaS platforms, mobile apps and management systems made by Enitexa.Ai. Look through the screens, open the demos, then tell us what to change."
+            shellHeader="toolbar"
             backLabel="Home"
             onBack={() => navigate('/enitexa.ai')}
-            actions={<Btn to="/enitexa.ai/contact" size="sm" arrow>Get a quote</Btn>}
         >
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+            <header className="grid gap-x-14 gap-y-6 pb-12 pt-6 sm:pb-16 sm:pt-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+                <h1 className="text-[clamp(2.6rem,6.2vw,5.25rem)] leading-[0.98]">Software we made, ready to become yours</h1>
+                <p className="text-lg leading-relaxed text-ex-muted sm:text-xl">SaaS platforms, mobile apps and management systems made by Enitexa.Ai. Look through the screens, open the demos, then tell us what to change.</p>
+            </header>
             <SectionTabs items={tabs} base="/enitexa.ai/products" label="Products" className="" />
 
-            {products.map((product) => (
-                <ProductShowcase key={product.id} product={product} wide={WIDE.includes(product.id)} flip={product.id === 'erp'} />
-            ))}
+            <MultiStoreBand />
+            <ProductShowcase product={cleanso} />
+
+            <section className="pt-24 sm:pt-32">
+                <SectionHead title="More to open and try" text="Real screens. Switch between them, then open the product." />
+                <div className="mt-10 grid gap-5 lg:grid-cols-2">{others.map((p, i) => <ProductCard key={p.id} product={p} row={i === others.length - 1 && others.length % 2 === 1} />)}</div>
+            </section>
 
             <section id="compare" className="scroll-mt-32 pt-24 sm:pt-32">
                 <SectionHead title="Which one is closest to you?" text="Start from the nearest match. It is quicker than starting from nothing." />

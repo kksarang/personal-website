@@ -8,7 +8,7 @@ import CustomerApp from './live/CustomerApp';
 import PartnerApp from './live/PartnerApp';
 
 const APPS = [
-    { id: 'pos', tab: 'POS', title: 'Bill at the counter, on a tablet or Windows', points: ['Take away, delivery and app orders on one screen', 'Cash, UPI or card', 'Create an order for a customer who calls'], ready: false, link: ['pos', 'More about the POS'], App: CounterApp },
+    { id: 'pos', tab: 'POS', title: 'One counter for a tablet, the web and Windows', points: ['Take away, delivery and app orders on one screen', 'Cash, UPI or card', 'For tables, rooms, chairs, bays or a queue'], ready: false, link: ['pos', 'Try it for your business'], App: CounterApp },
     { id: 'customer', tab: 'Customer app', title: 'Customers order from their own phone', points: ['Your name, your items, your prices', 'Follow the order until it is at the door', 'Sold-out items disappear at once'], ready: false, link: ['demo?app=customer', 'Open the customer app'], App: CustomerApp, phone: true },
     { id: 'partner', tab: 'Delivery partner', title: 'The delivery partner knows where to go', points: ['Pickups appear when the counter is ready', 'Shows how much cash to collect', 'A code confirms the right customer'], ready: false, link: ['demo?app=partner', 'Open the partner app'], App: PartnerApp, phone: true },
     { id: 'team', tab: 'Team app', title: 'Branches order from the main store', points: ['Pick products and send in a minute', 'No prices or sales shown to staff', 'Works offline and sends later'], ready: true, link: ['team-app', 'See the Team app'], shot: 'flow-team-1', phone: true },

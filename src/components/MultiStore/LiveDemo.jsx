@@ -10,7 +10,7 @@ import { actions, SHOPS, useLive } from './live/store';
 
 const APPS = [
     { id: 'customer', name: 'Customer app', on: 'Phone', App: CustomerApp, waits: [] },
-    { id: 'counter', name: 'POS counter', on: 'Tablet or Windows', App: CounterApp, waits: ['new', 'preparing'] },
+    { id: 'counter', name: 'POS counter', on: 'Tablet, web or Windows', App: CounterApp, waits: ['new', 'preparing'] },
     { id: 'partner', name: 'Delivery partner app', on: 'Phone', App: PartnerApp, waits: ['ready', 'onway'] },
     { id: 'manager', name: 'Manager', on: 'Phone or web', App: ManagerView, waits: [] },
 ];

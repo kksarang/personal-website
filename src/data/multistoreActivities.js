@@ -2,7 +2,7 @@
  *  core (ready, in every plan), module (ready, switched on at setup), order (we build it for you). */
 export const activityGroups = [
     { name: 'Selling', items: [
-        { id: 'pos', name: 'POS billing', team: 'Bills a customer on a tablet or Windows', manager: 'Sees each counter’s sales', status: 'order' },
+        { id: 'pos', name: 'POS billing', team: 'Bills a customer on a tablet, the web or Windows', manager: 'Sees each counter’s sales', status: 'order' },
         { id: 'tables', name: 'Tables, tokens and rooms', team: 'Keeps a bill open for a table or room', manager: 'Sees what is open now', status: 'order' },
         { id: 'offers', name: 'Coupons and discounts', team: 'Uses a coupon that is allowed', manager: 'Creates offers and sets limits', status: 'module' },
         { id: 'returns', name: 'Returns and exchanges', team: 'Finds the bill and takes the item back', manager: 'Approves large returns', status: 'order' },

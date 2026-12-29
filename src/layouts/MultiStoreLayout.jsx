@@ -7,7 +7,7 @@ import { Btn, Container } from '../components/KkSystems/kit';
 import { M } from '../data/multistore';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
-const APPS = [['POS', 'pos', 'Bill on a tablet or Windows'], ['Billing and reports', 'billing', 'Invoices, dues, expenses'], ['Team app', 'team-app', 'Branches send orders'], ['Manager app', 'manager-app', 'The owner sees everything'], ['Customer app', 'demo?app=customer', 'Try a working sample'], ['Delivery partner app', 'demo?app=partner', 'Try a working sample']];
+const APPS = [['POS', 'pos', 'Bill on a tablet, web or Windows'], ['Billing and reports', 'billing', 'Invoices, dues, expenses'], ['Team app', 'team-app', 'Branches send orders'], ['Manager app', 'manager-app', 'The owner sees everything'], ['Customer app', 'demo?app=customer', 'Try a working sample'], ['Delivery partner app', 'demo?app=partner', 'Try a working sample']];
 const NAV = [['Activities', 'activities'], ['Businesses', 'businesses'], ['Growth', 'growth'], ['Pricing', 'pricing'], ['Getting started', 'start']];
 const FOOT = [
     ['Product', [['POS billing', 'pos'], ['Billing and reports', 'billing'], ['Activities', 'activities'], ['Team app', 'team-app'], ['Manager app', 'manager-app'], ['Growth', 'growth'], ['All features', 'features'], ['Live demo', 'demo']]],

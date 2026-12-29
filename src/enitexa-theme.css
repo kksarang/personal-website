@@ -248,9 +248,9 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
   --ex-accent-text: #ffb08a;
   --ex-accent-dim: #4b2a30;
 }
-.enitexa-root.ms-site .ex-btn { border-radius: 99px; }
-.enitexa-root.ms-site .ex-btn--ghost { background: transparent; border-color: var(--ex-faint); }
-.enitexa-root.ms-site .ex-btn--ghost:hover { border-color: var(--ex-ink); }
+:is(.enitexa-root.ms-site, .enitexa-root .ms-band) .ex-btn { border-radius: 99px; }
+:is(.enitexa-root.ms-site, .enitexa-root .ms-band) .ex-btn--ghost { background: transparent; border-color: var(--ex-faint); }
+:is(.enitexa-root.ms-site, .enitexa-root .ms-band) .ex-btn--ghost:hover { border-color: var(--ex-ink); }
 
 /* Rings on the ground of the whole site, like signals leaving a shop. One tile repeats, so sections have no seams. */
 .enitexa-root .ms-ground {

@@ -145,6 +145,7 @@ export const features = [
     ] },
     { group: 'POS billing', items: [
         ['POS on a tablet', 'Large buttons for a counter, a table or a queue', 'Team', 'order'],
+        ['POS on the web', 'The same counter in a browser, nothing to install', 'Team', 'order'],
         ['POS as a Windows application', 'Item codes, barcode scanner and keyboard', 'Team', 'order'],
         ['Hold and reopen a bill', 'For a table, a room or a waiting customer', 'Team', 'order'],
         ['Cash, UPI and card', 'Totals for each counter at the end of the day', 'Both', 'order'],
@@ -181,7 +182,7 @@ export const faqGroups = [
     { title: 'The product', items: [
         ['What is multi-store management software?', 'Software that lets one business run several shops or branches from one place. In MultiStore, the shops send orders from a Team app, and the owner manages orders, products, prices and sales from a Manager app.'],
         ['Is it only for shops?', 'No. Any business where a team works in one place and is managed from another can use it. Orders, approvals, branches and reports are ready. Bookings, job visits, attendance and other activities are built for you, with a price agreed first.'],
-        ['Do you have a POS for tablet and Windows?', 'Yes, built to order. You can make a test bill on the POS page now. The installed version is made with your items, bill format, tax and printer, and works on the same account as your branches.'],
+        ['Do you have a POS for tablet, web and Windows?', 'Yes, built to order. You can make a test bill on the POS page now. The installed version is made with your items, bill format, tax and printer, and works on the same account as your branches.'],
         ['Is it only for big chains?', 'No. One main store and one shop is enough to start. You can add shops from the Manager app as you grow.'],
         ['Do shops see my prices and sales?', 'No. The Team app shows products and quantities. Sales are in the Manager app, and costs and profit are visible only to the owner.'],
         ['What happens when the internet drops?', 'On a phone or tablet, the Team app keeps the order and sends it when the connection returns. If a product was removed in the meantime, you are asked to decide.'],

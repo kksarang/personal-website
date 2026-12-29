@@ -26,6 +26,24 @@ export const Items = ({ items, cart, change, soldOut, columns = '' }) => (
     </ul>
 );
 
+/** The same items as large tiles, as on the POS page. The whole tile adds one. */
+export const Tiles = ({ items, cart, change, soldOut }) => (
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.25rem,1fr))] gap-2 pb-4">
+        {items.map((i) => {
+            const out = soldOut.includes(i.name);
+            const qty = out ? 0 : cart[i.name] || 0;
+            return (
+                <li key={i.name} className={`relative flex h-24 flex-col justify-between rounded-xl border-2 p-3 ${qty ? 'border-ex-accent' : 'border-transparent bg-ex-surface'} ${out ? 'text-ex-muted' : 'hover:border-ex-accent'}`}>
+                    <span className="flex justify-between gap-2 font-semibold leading-tight">{i.name}{qty ? <b className="text-ex-accent-text">×{qty}</b> : null}</span>
+                    <span className="tabular-nums text-ex-muted">{out ? 'Sold out' : inr(i.price)}</span>
+                    <button type="button" disabled={out} onClick={() => change(i.name, 1)} aria-label={`Add ${i.name}`} className="absolute inset-0 rounded-xl disabled:cursor-not-allowed" />
+                    {qty ? <button type="button" onClick={() => change(i.name, -1)} aria-label={`One less ${i.name}`} className="absolute bottom-1 right-1 grid h-11 w-11 place-items-center rounded-lg bg-ex-surface-2"><Minus className="h-4 w-4" /></button> : null}
+                </li>
+            );
+        })}
+    </ul>
+);
+
 /** A drawn street map with the rider moving from the shop to the customer. */
 export const Ride = ({ order }) => {
     const now = useNow(200);

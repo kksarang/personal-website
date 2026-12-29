@@ -62,9 +62,9 @@ export const enitexaSeo = {
       'A SaaS platform to manage any business: a Team app and a Manager app for orders, stock, staff, approvals and sales, on phone, tablet and web.',
   },
   '/enitexa.ai/multistore/pos': {
-    title: 'POS Software for Tablet and Windows, Any Business | MultiStore',
+    title: 'POS Software for Hotels, Shops and Any Business | MultiStore',
     description:
-      'POS billing for shops, restaurants, salons, garages, laundries and hotels, on a tablet or Windows. Make a test bill in your browser. Built for you.',
+      'POS billing for hotels, restaurants, shops, salons, clinics and 25 more, on a tablet, the web or Windows. Make a test bill in your browser now.',
   },
   '/enitexa.ai/multistore/billing': {
     title: 'Billing, Invoice and Report Software | Enitexa MultiStore',
