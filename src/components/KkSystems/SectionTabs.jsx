@@ -18,11 +18,13 @@ const SectionTabs = ({ items, base, label, className = 'mt-12' }) => {
     }, [current]);
 
     return (
-        <nav ref={bar} aria-label={label} className={`sticky top-[4.5rem] z-30 -mx-5 flex gap-x-7 overflow-x-auto border-b border-ex-line bg-ex-bg px-5 [scrollbar-width:none] sm:-mx-8 sm:px-8 ${className}`}>
+        <div className={`sticky top-[4.5rem] z-30 mx-[calc(50%-50vw)] border-b border-ex-line bg-ex-bg ${className}`}>
+        <nav ref={bar} aria-label={label} className="relative mx-auto flex max-w-[82rem] gap-x-7 overflow-x-auto px-5 [scrollbar-width:none] sm:px-8">
             {items.map((item) => (
                 <Link key={item.id} to={`${base}#${item.id}`} aria-current={current === item.id ? 'true' : undefined} className="flex min-h-14 shrink-0 items-center border-b-2 border-transparent font-semibold text-ex-muted hover:text-ex-ink aria-[current]:border-ex-accent aria-[current]:text-ex-ink">{item.label}</Link>
             ))}
         </nav>
+        </div>
     );
 };
 

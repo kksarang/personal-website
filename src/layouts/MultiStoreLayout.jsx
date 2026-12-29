@@ -72,9 +72,9 @@ const Header = () => {
 const NEXT = [['demo', 'Use the live demo', 'Four apps, one order. No sign-up.'], ['order', 'Order MultiStore', 'Choose a plan and send it to us.']];
 
 const NextStep = () => (
-    <div className="pb-20 pt-6 sm:pb-28">
+    <div className="ms-orange py-14 sm:py-20">
         <Container>
-            <div className="ms-card grid gap-10 p-6 sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
                 <h2 className="text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02]">Start with one branch. Add the rest when you are ready.</h2>
                 <ul>{NEXT.map(([path, title, text]) => <li key={path} className="border-b border-ex-line last:border-0"><Link to={`${M}/${path}`} className="group flex items-center gap-5 py-6"><span className="flex-1"><b className="ex-display block text-2xl group-hover:text-ex-accent-text sm:text-3xl">{title}</b><span className="text-lg text-ex-muted">{text}</span></span><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ex-faint group-hover:border-ex-accent group-hover:bg-ex-accent group-hover:text-ex-on-accent"><ArrowRight className="h-5 w-5" aria-hidden="true" /></span></Link></li>)}</ul>
             </div>
@@ -83,9 +83,8 @@ const NextStep = () => (
 );
 
 const Footer = () => (
-    <footer>
-        <div className="overflow-hidden" style={{ background: '#070c1d' }}>
-            <Container className="pt-16">
+    <footer className="ms-dark">
+            <Container className="pb-10 pt-16">
                 <div className="grid grid-cols-2 gap-10 pb-12 md:grid-cols-4">
                     <div className="col-span-2">
                         <p className="text-ex-muted">Business management platform by</p>
@@ -105,8 +104,6 @@ const Footer = () => (
                 </div>
                 <p className="border-t border-ex-line pt-6 text-sm text-ex-faint">© {new Date().getFullYear()} Enitexa.Ai. All screens show sample data.</p>
             </Container>
-            <p aria-hidden="true" className="ex-display mt-8 select-none whitespace-nowrap text-center font-bold" style={{ fontSize: '21vw', lineHeight: 0.74, letterSpacing: '-0.05em', color: '#ff6a2b' }}>MultiStore</p>
-        </div>
     </footer>
 );
 
@@ -114,10 +111,10 @@ const MultiStoreLayout = () => {
     const path = useLocation().pathname.replace(/\/$/, '');
     useEffect(() => {
         document.documentElement.classList.add('enitexa-site-scroll');
-        // This site has one dark look. The visitor's own choice comes back when they leave it.
+        // This site has one light look. The visitor's own choice comes back when they leave it.
         const root = document.documentElement;
         const before = root.classList.contains('dark');
-        root.classList.add('dark');
+        root.classList.remove('dark');
         return () => {
             root.classList.remove('enitexa-site-scroll');
             root.classList.toggle('dark', before);

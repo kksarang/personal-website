@@ -4,8 +4,8 @@ import { Container } from '../KkSystems/kit';
 
 /** Opening of an inner page. */
 export const PageTop = ({ title, text, picture, children }) => (
-    <header>
-        <Container className={`pb-14 pt-14 sm:pb-20 sm:pt-20 ${picture ? 'grid items-center gap-12 lg:grid-cols-[1fr_1.25fr]' : ''}`}>
+    <header className="ms-dark">
+        <Container className={`pb-12 pt-12 sm:pb-20 sm:pt-20 ${picture ? 'grid items-center gap-12 lg:grid-cols-[1fr_1.25fr]' : ''}`}>
             <div>
             <h1 className="max-w-4xl text-[clamp(2.25rem,5.6vw,4.25rem)] leading-[1.02]">{title}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ex-muted sm:text-xl">{text}</p>
@@ -16,8 +16,9 @@ export const PageTop = ({ title, text, picture, children }) => (
     </header>
 );
 
-export const Section = ({ id, children }) => (
-    <section id={id} className="scroll-mt-20 py-16 sm:py-24"><Container>{children}</Container></section>
+/** Sections alternate white and pale blue by themselves; `dark` makes one navy. */
+export const Section = ({ id, dark = false, children }) => (
+    <section id={id} className={`ms-sec scroll-mt-[4.5rem] py-14 sm:py-20 ${dark ? 'ms-dark' : ''}`}><Container>{children}</Container></section>
 );
 
 export const Faqs = ({ items }) => (

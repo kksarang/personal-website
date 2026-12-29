@@ -21,10 +21,10 @@ const AppTabs = () => {
     const a = APPS.find((x) => x.id === id);
     return (
         <div>
-            <div role="group" aria-label="Apps" className="flex gap-1 overflow-x-auto rounded-full p-1.5" style={{ background: '#070c1d' }}>
+            <div role="group" aria-label="Apps" className="flex gap-1 overflow-x-auto rounded-full bg-ex-surface-2 p-1.5">
                 {APPS.map((x) => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => setId(x.id)} className={`min-h-12 flex-1 whitespace-nowrap rounded-full px-5 font-semibold ${x.id === id ? 'bg-ex-ink text-ex-bg' : 'hover:text-ex-accent-text'}`}>{x.tab}</button>)}
             </div>
-            <div className="mt-12 grid items-center gap-12 lg:min-h-[40rem] lg:grid-cols-[1fr_1.45fr] lg:gap-16">
+            <div className="mt-10 grid items-center gap-10 lg:min-h-[40rem] lg:grid-cols-[1fr_1.45fr] lg:gap-16">
                 <div>
                     <h3 className="text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[1.03]">{a.title}</h3>
                     <CheckList items={a.points} className="mt-7 text-lg" />

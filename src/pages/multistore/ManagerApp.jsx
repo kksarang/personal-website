@@ -20,7 +20,7 @@ export default function ManagerApp() {
             <PageTop title="The Manager app, for running it all" text="Every branch, request, price and sale in one place. On your phone when you are out, on the web when you are at a desk." picture={<Web src="/assets/multistore/web-dashboard.webp" alt="Manager app on the web: today’s sales, orders, trend and best sellers" />}>
                 <Btn to={`${M}/demo`} arrow>Open it in the demo</Btn><Btn to={`${M}/pricing`} variant="ghost">See prices</Btn>
             </PageTop>
-            <div className="sticky top-[4.5rem] z-30 border-b border-ex-line bg-ex-bg"><Container><SectionTabs items={tabs} base={`${M}/manager-app`} label="Parts of the Manager app" className="border-b-0" /></Container></div>
+            <SectionTabs items={tabs} base={`${M}/manager-app`} label="Parts of the Manager app" className="" />
             {adminGroups.map((g) => (
                 <Section key={g.id} id={g.id}>
                     <SectionHead title={g.name} text={g.text} />

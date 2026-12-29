@@ -2,11 +2,10 @@ import React from 'react';
 import { productDetails, statusNotes } from '../../../data/enitexaProducts';
 import BusinessBoard from '../../MultiStore/BusinessBoard';
 import { Btn, CheckList } from '../kit';
-import ProductStage from './ProductStage';
 
-/** One product across the full width, with its real screens or its live board. */
+/** MultiStore across the full width of the Enitexa home page, with its live board. */
 const ProductShowcase = ({ product }) => {
-    const { madeFor, runsOn, flow } = productDetails[product.id];
+    const { madeFor, runsOn } = productDetails[product.id];
     return (
         <section id={product.id} className="scroll-mt-32 pt-16 sm:pt-28">
             <div className="grid gap-x-14 gap-y-7 lg:grid-cols-12 lg:items-end">
@@ -21,7 +20,7 @@ const ProductShowcase = ({ product }) => {
                     ))}
                 </dl>
             </div>
-            <div className="mt-8 sm:mt-10">{flow ? <BusinessBoard /> : <ProductStage product={product} wide />}</div>
+            <div className="mt-8 sm:mt-10"><BusinessBoard /></div>
             <div className="mt-6 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
                 <CheckList items={product.points} className="lg:flex lg:flex-wrap lg:gap-x-8 lg:gap-y-2 lg:space-y-0" />
                 <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">

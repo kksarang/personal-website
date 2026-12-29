@@ -16,7 +16,7 @@ const DayPrice = () => {
     const plan = planFor(shops);
     const day = perDay(plan);
     return (
-        <div className="ms-card flex flex-col p-6 sm:p-9">
+        <div className="ms-dark flex flex-col rounded-[1.25rem] p-6 sm:p-9">
             <h3 className="text-2xl font-bold">What it costs a day</h3>
             <p className="mt-6 flex flex-wrap items-baseline gap-x-3" aria-live="polite"><b className="ex-display text-7xl leading-none tabular-nums text-ex-accent-text sm:text-8xl">{inr(day)}</b><span className="text-xl">a day for {shops === 1 ? 'one branch' : `all ${shops} branches`}</span></p>
             <label htmlFor="day-shops" className="mt-9 flex justify-between text-lg">Branches<b className="tabular-nums">{shops}</b></label>
@@ -48,7 +48,7 @@ const SpeedTest = () => {
     const all = picked.length === ORDER.length;
     const time = run.from ? Math.max(0, (run.to || now) - run.from) : 0;
     return (
-        <div className="ms-light flex flex-col rounded-[1.25rem] p-6 sm:p-9" style={{ background: '#fff' }}>
+        <div className="ms-light flex flex-col rounded-[1.25rem] border border-ex-line p-6 sm:p-9" style={{ background: '#fff' }}>
             <h3 className="text-2xl font-bold">How fast can you make a bill?</h3>
             <p className="mt-2 text-lg text-ex-muted">Tap the four items, then take the payment. The clock starts on your first tap.</p>
             <p className="ex-display mt-6 text-7xl font-bold leading-none tabular-nums sm:text-8xl" role="timer">{seconds(time)}<span className="ml-2 text-2xl">seconds</span></p>

@@ -232,8 +232,6 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
 
 /* ---------- MultiStore website ----------
    Same components, its own colours: white and deep navy with the product's orange. */
-.enitexa-root.ms-site,
-.dark .enitexa-root.ms-site,
 .enitexa-root .ms-dark {
   --ex-bg: #0c1430;
   --ex-surface: #162048;
@@ -252,27 +250,29 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
 :is(.enitexa-root.ms-site, .enitexa-root .ms-band) .ex-btn--ghost { background: transparent; border-color: var(--ex-faint); }
 :is(.enitexa-root.ms-site, .enitexa-root .ms-band) .ex-btn--ghost:hover { border-color: var(--ex-ink); }
 
-/* Rings on the ground of the whole site, like signals leaving a shop. One tile repeats, so sections have no seams. */
-.enitexa-root .ms-ground {
-  background-image:
-    radial-gradient(circle at calc(100% - 9rem) 30rem, rgb(255 106 43 / 0.34) 0 5rem, rgb(255 106 43 / 0.25) 5rem 11rem, rgb(255 106 43 / 0.17) 11rem 18rem, rgb(255 106 43 / 0.09) 18rem 26rem, transparent 26rem),
-    radial-gradient(circle at 7rem 92rem, rgb(74 112 255 / 0.42) 0 5rem, rgb(74 112 255 / 0.31) 5rem 12rem, rgb(74 112 255 / 0.2) 12rem 20rem, rgb(74 112 255 / 0.1) 20rem 29rem, transparent 29rem);
-  background-size: 100% 125rem;
-  background-repeat: repeat-y;
-}
-@media (max-width: 767px) {
-  .enitexa-root .ms-ground {
-    background-image:
-      radial-gradient(circle at 100% 14rem, rgb(255 106 43 / 0.3) 0 3rem, rgb(255 106 43 / 0.21) 3rem 6rem, rgb(255 106 43 / 0.13) 6rem 9.5rem, rgb(255 106 43 / 0.06) 9.5rem 13rem, transparent 13rem),
-      radial-gradient(circle at 0 78rem, rgb(74 112 255 / 0.38) 0 3rem, rgb(74 112 255 / 0.27) 3rem 6.5rem, rgb(74 112 255 / 0.17) 6.5rem 10.5rem, rgb(74 112 255 / 0.08) 10.5rem 14rem, transparent 14rem);
-  }
-}
-/* Large panels on the ground read as cards. Panels inside a light product screen keep their own look. */
-.enitexa-root .ms-ground :is(.bg-ex-bg, .bg-ex-surface, .ms-dark).rounded-2xl:not(.ms-light *) {
-  background: rgb(20 30 66 / 0.94);
+/* Sections take turns: white, then a pale blue on which panels turn white. */
+.enitexa-root .ms-ground main > .ms-sec:nth-of-type(even):not(.ms-dark) { --ex-surface: #ffffff; background: #f1f4fb; }
+.enitexa-root .ms-ground :is(.bg-ex-bg, .bg-ex-surface).rounded-2xl:not(.ms-light *, .ms-dark *) {
+  background: #ffffff;
   box-shadow: inset 0 0 0 1px var(--ex-line);
 }
-.enitexa-root .ms-card { border: 1px solid var(--ex-line); border-radius: 1.25rem; background: rgb(28 40 84 / 0.82); }
+.enitexa-root .ms-card { border: 1px solid var(--ex-line); border-radius: 1.25rem; background: var(--ex-surface); }
+.enitexa-root .ms-ground .ms-card:not(.ms-dark) { background: #ffffff; }
+
+/* The orange closing band. */
+.enitexa-root .ms-orange {
+  --ex-bg: #ff6a2b;
+  --ex-ink: #1a0800;
+  --ex-muted: #431600;
+  --ex-faint: #431600;
+  --ex-line: #b9400c;
+  --ex-accent: #0c1430;
+  --ex-accent-hover: #22305f;
+  --ex-on-accent: #ffffff;
+  --ex-accent-text: #0c1430;
+  background: var(--ex-bg);
+  color: var(--ex-ink);
+}
 
 .ms-strip { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .ms-strip__row { display: flex; width: max-content; animation: ms-strip 90s linear infinite; }
@@ -286,7 +286,9 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
 }
 .enitexa-root .ms-dark { background: var(--ex-bg); color: var(--ex-ink); }
 
-/* Product panels that stay light on any page and theme. */
+/* The MultiStore site and its product panels stay light on any page and theme. */
+.enitexa-root.ms-site,
+.dark .enitexa-root.ms-site,
 .enitexa-root .ms-light {
   --ex-bg: #ffffff;
   --ex-surface: #f1f4fb;
@@ -300,6 +302,7 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
   --ex-on-accent: #ffffff;
   --ex-accent-text: #bd3300;
   --ex-accent-dim: #fde8df;
-  background: #ffd8c2;
   color: var(--ex-ink);
 }
+.enitexa-root.ms-site { background: #ffffff; }
+.enitexa-root .ms-light { background: #ffd8c2; }

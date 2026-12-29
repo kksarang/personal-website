@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PriceTable from '../../components/MultiStore/PriceTable';
 import { Faqs, PageTop, Section } from '../../components/MultiStore/parts';
 import { Btn, CheckList, SectionHead } from '../../components/KkSystems/kit';
-import { faqGroups, M } from '../../data/multistore';
+import { cmsFeatures, faqGroups, M } from '../../data/multistore';
 import { billings, inEveryPlan, waysToPay } from '../../data/multistorePricing';
 
 const STEPS = [['Send the order form', 'Tell us the plan, your business and how to reach you. Nothing is paid yet.'], ['Get the plan in writing', 'We confirm features, price and dates, and answer your questions.'], ['Pay the invoice', 'The invoice has the payment details. Setup starts when it is paid.']];
@@ -25,6 +25,16 @@ export default function Pricing() {
                         </div>
                     </div>
                     <div className="self-start rounded-2xl bg-ex-surface p-6 sm:p-8 lg:col-span-4"><h2 className="text-3xl leading-tight">In every plan</h2><CheckList items={inEveryPlan} className="mt-6 text-lg" /></div>
+                </div>
+            </Section>
+            <Section id="website">
+                <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-5">
+                        <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">Add a website and CMS if you want one</h2>
+                        <p className="mt-4 text-lg leading-relaxed text-ex-muted">The apps run the business inside. A website shows it to customers. With the CMS you edit that website yourself. It is optional and built to order.</p>
+                        <Btn to={`${M}/order?plan=starter&pay=year&cms=1`} variant="ghost" arrow className="mt-7">Order with a website</Btn>
+                    </div>
+                    <dl className="border-t-2 border-ex-ink lg:col-span-7">{cmsFeatures.map(([name, text]) => <div key={name} className="grid gap-x-6 border-b border-ex-line py-4 sm:grid-cols-[12rem_1fr]"><dt className="text-lg font-bold">{name}</dt><dd className="text-lg text-ex-muted">{text}</dd></div>)}</dl>
                 </div>
             </Section>
             <Section>
