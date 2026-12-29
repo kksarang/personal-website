@@ -1,14 +1,14 @@
 import React, { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowRight, ExternalLink, CheckCircle2, Star, Briefcase, ShieldCheck } from 'lucide-react';
-import { projects } from '../../data/projects';
+import { portfolio } from '../../data/enitexaPortfolio';
 import ProjectVisual from '../../components/KkSystems/ProjectVisual';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 
 export default function WorkDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const project = projects.find((p) => p.slug === id && !p.hidden);
+    const project = portfolio.find((p) => p.slug === id);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -26,7 +26,7 @@ export default function WorkDetails() {
         );
     }
 
-    const isFullStudy = Boolean(project.overview || project.problem || project.solution);
+    const isFullStudy = Boolean(project.problem || project.solution);
     const primaryLink = project.playStore || (project.github && project.github !== '#' ? project.github : null);
     const quickSpecs = [
         { label: 'Category', value: project.appDetails?.category || 'Digital Product' },

@@ -1,299 +1,192 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion as Motion } from 'framer-motion';
-import {
-    ArrowRight,
-    ExternalLink,
-    Shirt,
-    Smartphone,
-    Truck,
-    LayoutDashboard,
-    Store,
-    Layers3,
-    MapPin,
-    CheckCircle2,
-    Sparkles,
-    ClipboardList,
-    Rocket,
-    MessageSquare,
-} from 'lucide-react';
+import { ArrowRight, ExternalLink, Plus } from 'lucide-react';
 import EnitexaPageShell from '../../../components/KkSystems/EnitexaPageShell';
+import OrderJourney from '../../../components/KkSystems/cleanso/OrderJourney';
+import { CustomerPhone, RiderPhone, StoreConsole } from '../../../components/KkSystems/cleanso/Screens';
+import { BrowserFrame, Btn, CheckList, SectionHead } from '../../../components/KkSystems/kit';
+import { audiences, comparison, faqs, journey, modules, ORDER_ID, rollout } from '../../../data/cleanso';
 
-const MODULES = [
-    {
-        icon: Smartphone,
-        title: 'Customer Booking App',
-        desc: 'White-label pickup & delivery booking, order status, payments, and loyalty — branded for each laundry business.',
-    },
-    {
-        icon: Truck,
-        title: 'Delivery Partner App',
-        desc: 'Route-ready pickup/drop workflows for riders with live order assignment and proof of delivery.',
-    },
-    {
-        icon: LayoutDashboard,
-        title: 'CMS + POS',
-        desc: 'Counter billing, garment tracking, packages, invoices, and multi-store operations in one control center.',
-    },
-    {
-        icon: Store,
-        title: 'Multi-store & Franchise',
-        desc: 'Branch-level inventory, staff roles, and reporting for growing laundry chains across cities.',
-    },
-];
+const SITE = 'https://kksarang.github.io/laundry/';
 
-const PLAN_PHASES = [
-    {
-        phase: '01',
-        title: 'Product discovery',
-        items: ['Operator interviews & workflow mapping', 'Competitor & POS gap analysis', 'MVP scope for India / UAE / GCC'],
-    },
-    {
-        phase: '02',
-        title: 'Architecture & UX',
-        items: ['App + POS information architecture', 'White-label branding system', 'Role model: owner, counter, rider, customer'],
-    },
-    {
-        phase: '03',
-        title: 'Build & integrate',
-        items: ['Customer & delivery apps', 'CMS / POS core', 'Payments, notifications, reporting'],
-    },
-    {
-        phase: '04',
-        title: 'Launch & customize',
-        items: ['Store onboarding playbooks', 'Per-brand theming & packages', 'Post-launch support & iteration'],
-    },
-];
+const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
 
-const AUDIENCES = [
-    'Single-outlet laundry & dry cleaners',
-    'Multi-branch and franchise operators',
-    'Pickup & delivery laundry startups',
-    'Hotel / corporate garment contracts',
-];
+const SHARED = ['Orders', 'Prices', 'Garment tags', 'Payments', 'Riders', 'Stock', 'Staff roles', 'Reports'];
 
-function SectionLabel({ label }) {
-    return (
-        <div className="pf-mono mb-3 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">
-            <span>{label}</span>
-            <span className="h-px flex-1 bg-white/[0.08]" />
+const Flow = () => <span aria-hidden="true" className="mx-auto block h-10 w-px bg-ex-ink" />;
+
+const Architecture = () => (
+    <div className="mt-12">
+        <div className="grid gap-4 sm:grid-cols-3">
+            {[['Customer app', 'iOS and Android'], ['Rider app', 'iOS and Android'], ['CMS and POS', 'Browser, tablet or counter PC']].map(([name, text]) => (
+                <div key={name}>
+                    <div className="rounded-xl border border-ex-line bg-ex-bg p-5 text-center">
+                        <h3 className="text-xl font-bold">{name}</h3>
+                        <p className="mt-1 text-ex-muted">{text}</p>
+                    </div>
+                    <Flow />
+                </div>
+            ))}
         </div>
-    );
-}
+        <div className="rounded-xl p-6 text-center sm:p-8" style={{ backgroundColor: '#0c5a53', color: '#fff' }}>
+            <p className="ex-display text-2xl font-bold sm:text-3xl">Cleanso cloud: one order, {ORDER_ID}, seen by everyone</p>
+            <ul className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-lg" style={{ color: '#d5eeea' }}>
+                {SHARED.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+        </div>
+        <div className="hidden sm:block"><Flow /></div>
+        <div className="grid gap-4 max-sm:mt-4 sm:grid-cols-3">
+            {[['Payments', 'UPI, cards and cash records'], ['Messages', 'Push, SMS and WhatsApp updates'], ['Maps', 'Addresses, pickup areas and routes']].map(([name, text]) => (
+                <div key={name} className="rounded-xl border border-ex-line bg-ex-bg p-5 text-center">
+                    <h3 className="text-lg font-bold">{name}</h3>
+                    <p className="mt-1 text-ex-muted">{text}</p>
+                </div>
+            ))}
+        </div>
+    </div>
+);
 
 export default function CleansoLaundry() {
     const navigate = useNavigate();
+    const [tab, setTab] = useState(modules[0].id);
+    const active = modules.find((m) => m.id === tab);
 
     return (
         <EnitexaPageShell
-            badge="Software Solution"
-            title="Cleanso — custom laundry software, planned and built by Enitexa.Ai"
-            subtitle="A white-label laundry management product in active planning and build: customer app, delivery app, CMS + POS — tailored for operators across India, UAE, and the GCC."
-            backLabel="Back to Work"
-            onBack={() => navigate('/enitexa.ai/work')}
-            actions={(
-                <>
-                    <a
-                        href="https://kksarang.github.io/laundry/"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] text-slate-100 transition hover:border-indigo-300/45 hover:text-indigo-200"
-                    >
-                        Live product site
-                        <ExternalLink className="h-4 w-4" />
-                    </a>
-                    <button
-                        type="button"
-                        onClick={() => navigate('/enitexa.ai/contact')}
-                        className="inline-flex items-center gap-2 rounded-full border border-indigo-300/35 bg-indigo-500/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] text-indigo-100 transition hover:bg-indigo-500/30"
-                    >
-                        Plan your laundry stack
-                        <ArrowRight className="h-4 w-4" />
-                    </button>
-                </>
-            )}
+            title="Cleanso: laundry software that works like a food delivery app"
+            subtitle="Think of Swiggy or Zomato, but for clothes and under your own brand. Customers book, riders collect and deliver, and your store runs it all from one console."
+            backLabel="Products"
+            onBack={() => navigate('/enitexa.ai/products')}
+            actions={<a href={SITE} target="_blank" rel="noreferrer" className="ex-btn ex-btn--ghost ex-btn--sm">Cleanso website <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>}
         >
-            <div className="space-y-20">
-                {/* Hero strip */}
-                <section className="overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-indigo-500/15 via-[#0B0F19] to-cyan-500/10 p-8 sm:p-10">
-                    <div className="flex flex-wrap items-center gap-3">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-indigo-300/30 bg-indigo-500/15 px-3 py-1 pf-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-indigo-200">
-                            <Shirt className="h-3.5 w-3.5" />
-                            New software solution
-                        </span>
-                        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-500/10 px-3 py-1 pf-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-200">
-                            <Sparkles className="h-3.5 w-3.5" />
-                            Product planning in progress
-                        </span>
-                    </div>
-                    <h2 className="pf-display mt-6 max-w-3xl text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight text-white">
-                        Laundry businesses need more than a generic POS — they need a branded operating system.
-                    </h2>
-                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
-                        Enitexa.Ai is designing and building <strong className="font-semibold text-white">Cleanso</strong> as a customizable laundry software suite:
-                        booking, delivery, billing, and multi-store control under one white-label product plan — with flat yearly licensing for serious operators.
-                    </p>
-                    <div className="mt-8 flex flex-wrap gap-3">
-                        {['India', 'UAE', 'GCC'].map((region) => (
-                            <span
-                                key={region}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-sm text-slate-200"
-                            >
-                                <MapPin className="h-3.5 w-3.5 text-indigo-300" />
-                                {region}
-                            </span>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+
+            <section aria-label="How an order moves through Cleanso">
+                <OrderJourney />
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <Btn to="/enitexa.ai/contact" arrow>Get Cleanso for your laundry</Btn>
+                    <p className="text-ex-muted">In development, with setups planned for India, the UAE and the GCC.</p>
+                </div>
+            </section>
+
+            <section className="pt-24 sm:pt-32">
+                <SectionHead title="You already know how it works" text="Your customers have ordered dinner this way for years. Cleanso gives laundry the same habit." />
+                <table className="mt-10 w-full border-t-2 border-ex-ink text-left text-lg">
+                    <thead>
+                        <tr className="border-b border-ex-line">
+                            <th scope="col" className="w-[42%] py-4 pr-4 font-semibold text-ex-muted">In a food delivery app</th>
+                            <th scope="col" className="py-4 font-semibold text-ex-accent-text">In Cleanso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {comparison.map(([food, laundry]) => (
+                            <tr key={food} className="border-b border-ex-line align-top">
+                                <td className="py-4 pr-4 text-ex-muted">{food}</td>
+                                <td className="py-4 font-semibold">{laundry}</td>
+                            </tr>
                         ))}
-                    </div>
-                </section>
+                    </tbody>
+                </table>
+            </section>
 
-                {/* Modules */}
-                <section>
-                    <SectionLabel label="Product modules" />
-                    <h2 className="pf-display mb-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold text-white">
-                        What Cleanso is built to cover
-                    </h2>
-                    <p className="mb-8 max-w-2xl text-slate-400">
-                        One coherent stack instead of disconnected booking tools, paper tickets, and generic billing software.
-                    </p>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                        {MODULES.map((mod, i) => {
-                            const Icon = mod.icon;
-                            return (
-                                <Motion.article
-                                    key={mod.title}
-                                    initial={{ opacity: 0, y: 16 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: i * 0.06 }}
-                                    className="group rounded-2xl border border-white/[0.08] bg-[#0B0F19] p-6 transition-colors duration-400 hover:border-indigo-300/35 hover:bg-[#10152a]"
-                                >
-                                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-300/25 bg-indigo-500/10 text-indigo-300 transition-transform duration-400 group-hover:-translate-y-0.5">
-                                        <Icon className="h-5 w-5" />
-                                    </div>
-                                    <h3 className="pf-display text-xl font-bold text-white">{mod.title}</h3>
-                                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{mod.desc}</p>
-                                </Motion.article>
-                            );
-                        })}
+            <section className="pt-24 sm:pt-32">
+                <SectionHead title="Three apps, each made for one job" />
+                <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Choose an app">
+                    {modules.map((m) => (
+                        <button key={m.id} type="button" aria-pressed={m.id === tab} onClick={() => setTab(m.id)} className={`ex-btn ${m.id === tab ? 'bg-ex-ink text-ex-bg' : 'ex-btn--ghost'}`}>{m.name}</button>
+                    ))}
+                </div>
+                <div className="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+                    <div className="lg:col-span-5">
+                        <h3 className="text-3xl font-bold">{active.name}</h3>
+                        <p className="mt-3 text-lg leading-relaxed text-ex-muted">{active.text}</p>
+                        <CheckList items={active.features} className="mt-6 text-lg" />
+                        <p className="mt-6 text-lg font-semibold text-ex-accent-text">{active.price}</p>
                     </div>
-                </section>
+                    <div className="flex min-h-[30rem] items-center justify-center gap-6 overflow-hidden rounded-2xl p-5 sm:p-8 lg:col-span-7" style={{ backgroundColor: '#0c5a53' }}>
+                        {tab === 'customer' ? <><CustomerPhone step={0} /><CustomerPhone step={4} className="max-sm:hidden" /></> : null}
+                        {tab === 'rider' ? <><RiderPhone step={3} className="max-sm:hidden" /><RiderPhone step={4} /></> : null}
+                        {tab === 'store' ? <StoreConsole step={active.step} className="w-full" /> : null}
+                    </div>
+                </div>
+            </section>
 
-                {/* Product planning */}
-                <section>
-                    <SectionLabel label="Product planning" />
-                    <h2 className="pf-display mb-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold text-white">
-                        How we plan the custom laundry build
-                    </h2>
-                    <p className="mb-8 max-w-2xl text-slate-400">
-                        Cleanso is not a one-size template. Each engagement follows a product plan — from discovery to white-label launch —
-                        so the software matches how your counter, riders, and customers actually work.
-                    </p>
-                    <div className="border-t border-white/[0.08]">
-                        {PLAN_PHASES.map((step) => (
-                            <article
-                                key={step.phase}
-                                className="group grid gap-4 border-b border-white/[0.08] py-8 sm:grid-cols-[100px_1fr] sm:gap-10"
-                            >
-                                <span className="pf-display text-4xl font-extrabold leading-none text-white/[0.08] transition-colors duration-500 group-hover:text-indigo-400/50 sm:text-5xl">
-                                    {step.phase}
-                                </span>
-                                <div>
-                                    <div className="mb-3 flex items-center gap-2">
-                                        <ClipboardList className="h-4 w-4 text-indigo-300" />
-                                        <h3 className="pf-display text-xl font-bold text-white sm:text-2xl">{step.title}</h3>
-                                    </div>
-                                    <ul className="space-y-2">
-                                        {step.items.map((item) => (
-                                            <li key={item} className="flex gap-2.5 text-sm text-slate-400">
-                                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400/80" />
-                                                {item}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </article>
+            <section className="mt-24 rounded-2xl bg-ex-surface p-6 sm:mt-32 sm:p-12">
+                <SectionHead title="One system underneath" text="All three apps read and write the same order. When a rider scans a bag, the store and the customer see it straight away." />
+                <Architecture />
+            </section>
+
+            <section className="pt-24 sm:pt-32">
+                <SectionHead title="Flat yearly pricing" text="Prices are per year and come from the Cleanso website. No commission is taken on your orders." />
+                <div className="mt-10 border-t-2 border-ex-ink">
+                    {modules.map((m) => (
+                        <div key={m.id} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-ex-line py-5">
+                            <h3 className="text-xl font-bold">{m.name}</h3>
+                            <p className="text-xl">{m.price}</p>
+                        </div>
+                    ))}
+                    <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-7">
+                        <div>
+                            <h3 className="text-2xl font-bold sm:text-3xl">Full bundle</h3>
+                            <p className="mt-1 text-ex-muted">All three together, ₹5,000 less than buying them one by one.</p>
+                        </div>
+                        <p className="ex-display text-3xl font-extrabold text-ex-accent-text sm:text-4xl">₹30,000 a year</p>
+                    </div>
+                </div>
+            </section>
+
+            <section className="grid gap-14 pt-24 sm:pt-32 lg:grid-cols-2 lg:gap-20">
+                <div>
+                    <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight">Who it suits</h2>
+                    <dl className="mt-8 border-t border-ex-line">
+                        {audiences.map(([name, text]) => (
+                            <div key={name} className="border-b border-ex-line py-5">
+                                <dt className="text-xl font-bold">{name}</dt>
+                                <dd className="mt-1 text-lg text-ex-muted">{text}</dd>
+                            </div>
                         ))}
-                    </div>
-                </section>
+                    </dl>
+                </div>
+                <div>
+                    <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight">Getting started</h2>
+                    <ol className="mt-8 border-t border-ex-line">
+                        {rollout.map(([name, text], i) => (
+                            <li key={name} className="border-b border-ex-line py-5">
+                                <h3 className="text-xl font-bold">{i + 1}. {name}</h3>
+                                <p className="mt-1 text-lg text-ex-muted">{text}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
 
-                {/* Who it's for + why Enitexa.Ai */}
-                <section className="grid gap-6 lg:grid-cols-2">
-                    <div className="rounded-3xl border border-white/[0.08] bg-[#0B0F19] p-7 sm:p-8">
-                        <SectionLabel label="Built for" />
-                        <h3 className="pf-display mb-5 text-2xl font-bold text-white">Operators we design for</h3>
-                        <ul className="space-y-3">
-                            {AUDIENCES.map((item) => (
-                                <li key={item} className="flex gap-3 text-sm text-slate-300">
-                                    <Layers3 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300" />
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                    <div className="rounded-3xl border border-indigo-300/20 bg-indigo-500/10 p-7 sm:p-8">
-                        <SectionLabel label="Enitexa.Ai role" />
-                        <h3 className="pf-display mb-4 text-2xl font-bold text-white">Software studio behind Cleanso</h3>
-                        <p className="text-sm leading-relaxed text-slate-300">
-                            Enitexa.Ai owns product planning, UX, engineering, and white-label delivery for Cleanso —
-                            from the live marketing site to the custom laundry stack roadmap. If you run laundry or dry cleaning
-                            and need branded apps + POS, we plan and build it with you.
-                        </p>
-                        <div className="mt-6 flex flex-wrap gap-3">
-                            <span className="rounded-full border border-white/15 px-3 py-1 pf-mono text-[9px] uppercase tracking-[0.18em] text-slate-300">
-                                White-label
-                            </span>
-                            <span className="rounded-full border border-white/15 px-3 py-1 pf-mono text-[9px] uppercase tracking-[0.18em] text-slate-300">
-                                Flat yearly license
-                            </span>
-                            <span className="rounded-full border border-white/15 px-3 py-1 pf-mono text-[9px] uppercase tracking-[0.18em] text-slate-300">
-                                Custom workflows
-                            </span>
-                        </div>
-                    </div>
-                </section>
+            <section className="grid items-center gap-10 pt-24 sm:pt-32 lg:grid-cols-12 lg:gap-14">
+                <div className="lg:col-span-7"><BrowserFrame src="/assets/work/cleanso.webp" alt="Cleanso website home page" url="kksarang.github.io/laundry" /></div>
+                <div className="lg:col-span-5">
+                    <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight">See the Cleanso website</h2>
+                    <p className="mt-4 text-lg leading-relaxed text-ex-muted">Read the full plans there, or ask us to walk you through the {journey.length} order stages using your own services and prices.</p>
+                    <a href={SITE} target="_blank" rel="noreferrer" className="ex-btn ex-btn--ghost mt-6">Open the website <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+                </div>
+            </section>
 
-                {/* CTA */}
-                <section className="overflow-hidden rounded-3xl border border-white/[0.1] bg-[#0B0F19] p-8 sm:p-10">
-                    <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-                        <div className="max-w-xl">
-                            <p className="pf-mono mb-3 text-[10px] uppercase tracking-[0.3em] text-indigo-300">Next step</p>
-                            <h2 className="pf-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-white">
-                                See the live site — or start a laundry product plan
-                            </h2>
-                            <p className="mt-3 text-slate-400">
-                                Review the public Cleanso presence, then talk to Enitexa.Ai about customization for your stores.
-                            </p>
-                        </div>
-                        <div className="flex flex-wrap gap-3">
-                            <a
-                                href="https://kksarang.github.io/laundry/"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#070B17] transition hover:bg-indigo-100"
-                            >
-                                <Rocket className="h-4 w-4" />
-                                Open Cleanso site
-                            </a>
-                            <button
-                                type="button"
-                                onClick={() => navigate('/enitexa.ai/contact')}
-                                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-indigo-300/50 hover:bg-indigo-500/15"
-                            >
-                                <MessageSquare className="h-4 w-4" />
-                                Contact Enitexa.Ai
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => navigate('/enitexa.ai/work/cleanso')}
-                                className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-semibold text-slate-300 transition hover:text-white"
-                            >
-                                Case study
-                                <ArrowRight className="h-4 w-4" />
-                            </button>
-                        </div>
-                    </div>
-                </section>
-            </div>
+            <section className="grid gap-10 pt-24 sm:pt-32 lg:grid-cols-12 lg:gap-14">
+                <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05] lg:col-span-4">Questions from laundry owners</h2>
+                <div className="border-t border-ex-line lg:col-span-8">
+                    {faqs.map(([q, a]) => (
+                        <details key={q} className="group border-b border-ex-line">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                                {q}
+                                <Plus className="h-5 w-5 shrink-0 text-ex-accent-text transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+                            </summary>
+                            <p className="max-w-2xl pb-6 leading-relaxed text-ex-muted">{a}</p>
+                        </details>
+                    ))}
+                </div>
+            </section>
         </EnitexaPageShell>
     );
 }

@@ -6,6 +6,14 @@ export const workShots = {
     'holybro-qatar': { desktop: '/assets/work/holybro.webp', mobile: '/assets/work/holybro-m.webp', color: '#8a1538' },
     cleanso: { desktop: '/assets/work/cleanso.webp', mobile: '/assets/work/cleanso-m.webp', color: '#11756e' },
     'expenser-app': { image: '/assets/expenser/login_mockup.png', color: '#6d3fe0' },
+    'new-scotland-tours': { desktop: '/assets/work/newscotland.webp', mobile: '/assets/work/newscotland-m.webp', color: '#c2571f' },
+    'nexus-playzone': { desktop: '/assets/work/nexus.webp', mobile: '/assets/work/nexus-m.webp', color: '#7a1fd1' },
+    travacations: { desktop: '/assets/work/travacations.webp', mobile: '/assets/work/travacations-m.webp', color: '#4d6b73' },
+    'hn-perfumes': { desktop: '/assets/work/perfume.webp', mobile: '/assets/work/perfume-m.webp', color: '#a98a3f' },
+    kkcars: { desktop: '/assets/work/kkcars.webp', mobile: '/assets/work/kkcars-m.webp', color: '#d9a514' },
+    'infopark-daily-app': { phones: ['/assets/work/infopark-app.webp', '/assets/work/infopark-app-2.webp'], color: '#1f2326' },
+    resumex: { phones: ['/assets/work/resumex.webp', '/assets/work/resumex-2.webp'], color: '#aebbe6' },
+    duotrack: { phones: ['/assets/work/duotrack.webp', '/assets/work/duotrack-2.webp'], color: '#4b3fd6' },
 };
 
 export const heroShowcase = [
@@ -45,10 +53,43 @@ export const heroShowcase = [
     },
 ];
 
+/** status: Live | Demo | In development. Shown to visitors, so keep it accurate. */
 export const products = [
+    {
+        id: 'cleanso',
+        name: 'Cleanso',
+        status: 'In development',
+        summary: 'Laundry software that works the way food delivery apps do. Customers book from an app, riders collect and deliver, and the store runs everything from one console.',
+        points: ['Customer app with live order tracking', 'Rider app for pickup and delivery', 'Store CMS with counter billing'],
+        image: '/assets/work/cleanso.webp',
+        url: 'kksarang.github.io/laundry',
+        primary: { label: 'See how Cleanso works', to: '/enitexa.ai/cleanso' },
+    },
+    {
+        id: 'bakery',
+        name: 'Bakery Management System',
+        status: 'Demo',
+        summary: 'Counter billing, the morning baking plan, cake orders and ingredient stock on one screen. Try it with sample data in your browser.',
+        points: ['Fast counter billing for cash, UPI and card', 'Baking plan that updates the shelf', 'Custom cake orders and stock alerts'],
+        image: '/assets/work/bakery.webp',
+        url: 'enitexa.ai/products/bakery',
+        primary: { label: 'Try the bakery demo', to: '/enitexa.ai/products/bakery' },
+    },
+    {
+        id: 'infopark',
+        name: 'InfoparkDaily',
+        status: 'Live',
+        summary: 'A jobs, news and learning platform for people who work in Kerala’s IT parks, with a companion mobile app.',
+        points: ['Daily job openings and company pages', 'Free tutorials and interview guides', 'Resume builder in the mobile app'],
+        image: '/assets/work/infopark.webp',
+        url: 'infoparkdaily.online',
+        primary: { label: 'See the platform', to: '/enitexa.ai/work/infopark-daily' },
+        secondary: { label: 'Browse its tutorials', to: '/enitexa.ai/learning' },
+    },
     {
         id: 'erp',
         name: 'Enitexa.Ai ERP',
+        status: 'Demo',
         summary: 'Customers, projects, inventory, people and analytics in one console, set up around how your teams already work.',
         points: ['Customer, client and site records', 'Inventory and employee management', 'Revenue and project analytics'],
         image: '/assets/work/erp-analytics.webp',
@@ -57,17 +98,9 @@ export const products = [
         secondary: { label: 'ERP features', to: '/enitexa.ai/solutions/erp' },
     },
     {
-        id: 'cleanso',
-        name: 'Cleanso',
-        summary: 'White-label laundry software, now in development: a customer booking app, a delivery app, and a counter system with billing.',
-        points: ['Pickup and delivery booking', 'Rider assignment and proof of delivery', 'Counter billing across branches'],
-        image: '/assets/work/cleanso.webp',
-        url: 'kksarang.github.io/laundry',
-        primary: { label: 'See Cleanso', to: '/enitexa.ai/cleanso' },
-    },
-    {
         id: 'saas',
         name: 'Enitexa.Ai SaaS',
+        status: 'Demo',
         summary: 'A SaaS foundation for operations, finance and compliance teams, with thirteen console layouts you can click through.',
         points: ['Operational dashboards', 'Reporting modules', 'Multi-tenant platform model'],
         image: '/assets/work/saas.webp',
@@ -78,12 +111,38 @@ export const products = [
     {
         id: 'ai',
         name: 'Enitexa.Ai Assistant',
+        status: 'Demo',
         summary: 'An early preview of a guided assistant for architecture options, workflow ideas and project planning.',
         points: ['Chat interface', 'Modes for different kinds of question', 'Project planning help'],
         image: '/assets/work/ai.webp',
         url: 'enitexa.ai/ai',
         primary: { label: 'Open the preview', to: '/enitexa.ai/ai' },
     },
+];
+
+/** Systems we build to order. Not finished products: the page says so. */
+export const buildToOrder = [
+    { name: 'Restaurant and cafe POS', sector: 'Food', text: 'Table orders, kitchen tickets, billing and online orders', modules: 'Counter, kitchen screen, waiter app' },
+    { name: 'Food delivery platform', sector: 'Food', text: 'Your own ordering app, without marketplace commission', modules: 'Customer app, rider app, restaurant panel' },
+    { name: 'Cloud kitchen manager', sector: 'Food', text: 'Several brands and menus run from one kitchen', modules: 'Order queue, recipes, stock' },
+    { name: 'Supermarket billing', sector: 'Retail', text: 'Barcode billing, expiry tracking and supplier orders', modules: 'POS, stock, purchase, reports' },
+    { name: 'Online store', sector: 'Retail', text: 'Catalogue, cart, payments and order tracking', modules: 'Website, mobile app, admin' },
+    { name: 'Textile shop system', sector: 'Retail', text: 'Size and colour variants, tailoring orders and returns', modules: 'POS, variants, alterations' },
+    { name: 'Clinic management', sector: 'Health', text: 'Appointments, patient records, prescriptions and billing', modules: 'Front desk, doctor panel, patient app' },
+    { name: 'Pharmacy system', sector: 'Health', text: 'Batch and expiry control with quick counter billing', modules: 'Billing, batches, reorder alerts' },
+    { name: 'Gym and fitness', sector: 'Health', text: 'Memberships, attendance, trainers and renewals', modules: 'Member app, check-in, payments' },
+    { name: 'School management', sector: 'Education', text: 'Admissions, attendance, fees, exams and parent updates', modules: 'Office panel, teacher app, parent app' },
+    { name: 'Learning platform', sector: 'Education', text: 'Courses, live classes, quizzes and certificates', modules: 'Student app, course builder, payments' },
+    { name: 'Tour booking', sector: 'Travel', text: 'Trips, availability, deposits and driver schedules', modules: 'Website, booking engine, admin' },
+    { name: 'Hotel and homestay', sector: 'Travel', text: 'Rooms, rates, check-in and housekeeping', modules: 'Front desk, calendar, guest page' },
+    { name: 'Vehicle rental', sector: 'Travel', text: 'Fleet calendar, agreements, deposits and service dates', modules: 'Booking, fleet, invoices' },
+    { name: 'Car dealer CMS', sector: 'Services', text: 'Listings, seller enquiries and lead follow-up', modules: 'Showroom website, admin, leads' },
+    { name: 'Salon and spa booking', sector: 'Services', text: 'Staff calendars, packages, reminders and billing', modules: 'Booking page, staff app, POS' },
+    { name: 'Real estate CRM', sector: 'Services', text: 'Property listings, site visits and buyer follow-up', modules: 'Listings, leads, agent app' },
+    { name: 'Field service manager', sector: 'Services', text: 'Jobs, technicians, spare parts and customer sign-off', modules: 'Dispatch board, technician app' },
+    { name: 'HR and payroll', sector: 'Office', text: 'Attendance, leave, salary and payslips', modules: 'HR panel, employee app' },
+    { name: 'CRM for small teams', sector: 'Office', text: 'Leads, follow-ups, quotes and a clear sales pipeline', modules: 'Pipeline, quotes, WhatsApp' },
+    { name: 'Billing and accounts', sector: 'Office', text: 'Invoices, expenses, dues and tax-ready reports', modules: 'Invoices, ledger, reports' },
 ];
 
 export const founders = [

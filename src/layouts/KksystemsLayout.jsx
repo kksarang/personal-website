@@ -81,15 +81,19 @@ const FOOTER_LINKS = [
         links: [
             { label: 'ERP', to: '/enitexa.ai/solutions/erp' },
             { label: 'Cleanso', to: '/enitexa.ai/cleanso' },
+            { label: 'Bakery system', to: '/enitexa.ai/products/bakery' },
             { label: 'SaaS platform', to: '/enitexa.ai/saas' },
-            { label: 'Assistant', to: '/enitexa.ai/ai' },
+            { label: 'All products', to: '/enitexa.ai/products' },
         ],
     },
     {
         title: 'Services',
         links: [
-            { label: 'Mobile apps', to: '/enitexa.ai/solutions/mobile' },
-            { label: 'Web platforms', to: '/enitexa.ai/solutions/web' },
+            { label: 'SaaS development', to: '/enitexa.ai/services/saas-product-development' },
+            { label: 'Mobile apps', to: '/enitexa.ai/services/mobile-app-development' },
+            { label: 'Websites', to: '/enitexa.ai/services/website-development' },
+            { label: 'UI and UX design', to: '/enitexa.ai/services/ui-ux-design' },
+            { label: 'SEO', to: '/enitexa.ai/services/seo-services' },
             { label: 'All services', to: '/enitexa.ai/services' },
         ],
     },

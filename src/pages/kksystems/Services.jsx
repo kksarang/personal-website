@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 import { SectionHead } from '../../components/KkSystems/kit';
-import { servicesData } from '../../data/servicesData';
+import TechStack from '../../components/KkSystems/TechStack';
+import { mobilePlatforms, serviceCatalog, serviceCount } from '../../data/enitexaServices';
 
 const deliveryWorkflow = [
     {
@@ -45,32 +46,63 @@ const transferMethod = [
 
 const ServicesPage = () => {
     const navigate = useNavigate();
-    const services = Object.entries(servicesData).map(([slug, service]) => ({ slug, ...service }));
 
     return (
         <EnitexaPageShell
             title="Product, design and growth under one roof"
-            subtitle="Seven services you can take on their own or together. Each one runs on the same milestones, reviews and handover."
+            subtitle={`${serviceCount} services across software, design and marketing. Take one, or hand us the whole product. Our team has more than 10 years of programming experience.`}
             backLabel="Home"
             onBack={() => navigate('/enitexa.ai')}
         >
-            <ul className="border-t border-ex-line">
-                {services.map((service) => (
-                    <li key={service.slug}>
-                        <Link
-                            to={`/enitexa.ai/services/${service.slug}`}
-                            className="group grid gap-x-10 gap-y-3 border-b border-ex-line py-8 sm:py-10 lg:grid-cols-[1fr_1.35fr_auto]"
-                        >
-                            <h2 className="text-[clamp(1.6rem,2.8vw,2.25rem)] leading-tight transition-colors group-hover:text-ex-accent-text">{service.title}</h2>
-                            <span>
-                                <span className="block max-w-2xl text-lg leading-relaxed text-ex-muted">{service.overview}</span>
-                                <span className="mt-3 block text-ex-faint">{service.techStack.slice(0, 4).join(', ')}</span>
-                            </span>
-                            <ArrowRight className="mt-2 hidden h-6 w-6 text-ex-faint transition-transform group-hover:translate-x-1 group-hover:text-ex-accent-text lg:block" aria-hidden="true" />
-                        </Link>
-                    </li>
+            <nav aria-label="Service areas" className="flex flex-wrap gap-x-6 gap-y-3 border-y border-ex-line py-5">
+                {serviceCatalog.map((group) => (
+                    <Link key={group.id} to={`/enitexa.ai/services#${group.id}`} className="font-semibold text-ex-muted hover:text-ex-ink">{group.title}</Link>
                 ))}
-            </ul>
+            </nav>
+
+            {serviceCatalog.map((group) => (
+                <section key={group.id} id={group.id} className="grid scroll-mt-28 gap-8 border-b border-ex-line py-12 sm:py-16 lg:grid-cols-12 lg:gap-12">
+                    <div className="lg:col-span-4">
+                        <div className="lg:sticky lg:top-28">
+                            <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">{group.title}</h2>
+                            <p className="mt-3 max-w-md text-lg leading-relaxed text-ex-muted">{group.text}</p>
+                            <Link to={group.link[1]} className="ex-link mt-5 inline-block">{group.link[0]}</Link>
+                        </div>
+                    </div>
+                    <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+                        {group.items.map(([name, detail, to]) => (
+                            <li key={name} className="border-t border-ex-line first:border-t-0 sm:[&:nth-child(2)]:border-t-0">
+                                <Link to={to || group.link[1]} className="group flex h-full items-start justify-between gap-4 py-5">
+                                    <span>
+                                        <span className="block text-lg font-semibold group-hover:text-ex-accent-text">{name}</span>
+                                        <span className="mt-1 block text-ex-muted">{detail}</span>
+                                    </span>
+                                    <ArrowRight className="mt-1.5 h-4 w-4 shrink-0 text-ex-faint transition-transform group-hover:translate-x-1 group-hover:text-ex-accent-text" aria-hidden="true" />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
+
+            <section className="pt-24 sm:pt-32">
+                <SectionHead title="Native or cross-platform?" text="All four routes lead to a real app in the stores. This is how we choose between them." />
+                <div className="mt-10 grid border-t-2 border-ex-ink sm:grid-cols-2 lg:grid-cols-4">
+                    {mobilePlatforms.map((p) => (
+                        <div key={p.name} className="border-b border-ex-line py-6 pr-6 lg:border-b-0">
+                            <h3 className="text-2xl font-bold">{p.name}</h3>
+                            <p className="mt-1 font-semibold text-ex-accent-text">{p.stack}</p>
+                            <p className="mt-4 text-ex-ink">{p.best}</p>
+                            <p className="mt-2 text-ex-muted">{p.code}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section className="pt-24 sm:pt-32">
+                <SectionHead title="Technologies we work with" text="We pick from this list to suit your budget, your team and how long the product has to last." />
+                <TechStack className="mt-10" />
+            </section>
 
             <section className="pt-24 sm:pt-32">
                 <SectionHead title="How a project runs" />

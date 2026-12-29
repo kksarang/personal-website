@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { projects } from '../../data/projects';
+import { portfolio } from '../../data/enitexaPortfolio';
 import { workShots } from '../../data/enitexaShowcase';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 import ProjectVisual from '../../components/KkSystems/ProjectVisual';
 import { SectionHead } from '../../components/KkSystems/kit';
 
-const filters = ['All', 'Mobile', 'Web', 'Enterprise'];
+/* Personal profile and portfolio repositories do not belong in the company list */
+const PERSONAL_REPO = /^kksarang|sarangrajan|portfolio|personal/i;
+
+const filters = ['All', 'Mobile', 'Web', 'Travel', 'E-commerce', 'Enterprise'];
 
 export default function Work() {
     const navigate = useNavigate();
@@ -18,12 +21,12 @@ export default function Work() {
     useEffect(() => {
         let isMounted = true;
 
-        fetch('https://api.github.com/users/kksarang/repos?sort=updated&per_page=8')
+        fetch('https://api.github.com/users/kksarang/repos?sort=updated&per_page=20')
             .then((res) => res.json())
             .then((data) => {
                 if (!isMounted) return;
                 if (Array.isArray(data)) {
-                    setRepos(data.filter((repo) => !repo.fork));
+                    setRepos(data.filter((repo) => !repo.fork && !PERSONAL_REPO.test(repo.name)));
                 }
             })
             .catch(() => {
@@ -39,15 +42,16 @@ export default function Work() {
     }, []);
 
     const filteredProjects = useMemo(() => {
-        const visible = projects.filter((project) => !project.hidden);
-        if (filter === 'All') return visible;
+        if (filter === 'All') return portfolio;
 
-        return visible.filter((project) => {
+        return portfolio.filter((project) => {
             const category = (project.appDetails?.category || '').toLowerCase();
             const platform = (project.appDetails?.platform || '').toLowerCase();
 
-            if (filter === 'Mobile') return platform.includes('android') || platform.includes('mobile') || category.includes('app');
+            if (filter === 'Mobile') return platform.includes('android') || platform.includes('mobile') || /\bapps?\b/.test(category);
             if (filter === 'Web') return platform.includes('web') || category.includes('web');
+            if (filter === 'Travel') return category.includes('travel') || project.slug === 'kk-traveler';
+            if (filter === 'E-commerce') return category.includes('commerce');
             if (filter === 'Enterprise') return category.includes('corporate') || category.includes('erp') || platform.includes('enterprise');
             return true;
         });
@@ -59,8 +63,8 @@ export default function Work() {
 
     return (
         <EnitexaPageShell
-            title="Work people use every day"
-            subtitle="Mobile apps, web platforms and internal tools, built for clients in India, the Gulf and Canada."
+            title="Our experience, in work we have done"
+            subtitle="Mobile apps, websites, booking platforms and admin systems. Our team brings more than 10 years of programming experience to every project."
             backLabel="Home"
             onBack={() => navigate('/enitexa.ai')}
         >

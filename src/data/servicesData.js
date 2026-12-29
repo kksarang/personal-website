@@ -1,4 +1,7 @@
+import { extraServices } from './servicesDataExtra';
+
 export const servicesData = {
+    ...extraServices,
     "mobile-app-development": {
         title: "Mobile App Development",
         overview: "We design and engineer premium mobile products for founders, enterprises, and growth teams with structured execution from product strategy to launch and post-launch scale.",

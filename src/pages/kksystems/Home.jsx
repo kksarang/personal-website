@@ -6,43 +6,48 @@ import ProductRow from '../../components/KkSystems/ProductRow';
 import FounderList from '../../components/KkSystems/FounderList';
 import FAQ from '../../components/KkSystems/FAQ';
 import { Btn, Container, SectionHead } from '../../components/KkSystems/kit';
-import { products } from '../../data/enitexaShowcase';
+import TechStack from '../../components/KkSystems/TechStack';
+import ProjectVisual from '../../components/KkSystems/ProjectVisual';
+import { buildToOrder, products } from '../../data/enitexaShowcase';
+import { portfolio } from '../../data/enitexaPortfolio';
+import { serviceCount } from '../../data/enitexaServices';
 
+const S = '/enitexa.ai/services';
 const SERVICE_GROUPS = [
     {
         title: 'Build',
         text: 'Apps, platforms and internal systems, from first scope to release.',
         links: [
-            ['Mobile apps', '/enitexa.ai/services/mobile-app-development'],
-            ['Websites and web platforms', '/enitexa.ai/services/website-development'],
-            ['ERP systems', '/enitexa.ai/services/erp-development'],
+            ['SaaS products', `${S}/saas-product-development`],
+            ['Mobile apps: iOS, Android, Flutter, React Native', `${S}/mobile-app-development`],
+            ['Websites and web apps', `${S}/website-development`],
+            ['Backend, APIs and databases', `${S}/backend-development`],
+            ['ERP and business software', `${S}/erp-development`],
         ],
     },
     {
         title: 'Design',
         text: 'Interfaces people understand and a brand they recognise.',
         links: [
-            ['UI and UX design', '/enitexa.ai/services/ui-ux-design'],
-            ['Logo and brand identity', '/enitexa.ai/services/logo-design-branding'],
+            ['UI and UX design', `${S}/ui-ux-design`],
+            ['UI development in React and Angular', `${S}/ui-development`],
+            ['Logo and brand identity', `${S}/logo-design-branding`],
         ],
     },
     {
         title: 'Grow',
         text: 'Marketing run alongside the product, by the same team.',
         links: [
-            ['Digital marketing', '/enitexa.ai/services/digital-marketing'],
-            ['Social media marketing', '/enitexa.ai/services/social-media-marketing'],
+            ['SEO services', `${S}/seo-services`],
+            ['Digital marketing', `${S}/digital-marketing`],
+            ['Social media marketing', `${S}/social-media-marketing`],
         ],
     },
 ];
 
-const SHIPPED = [
-    ['InfoparkDaily', 'Jobs, news and community for Infopark Kochi', 'Web', '/enitexa.ai/work/infopark-daily'],
-    ['KK Traveler', 'Tour booking with availability and a customer dashboard', 'Web', '/enitexa.ai/work/kk-traveler'],
-    ['Holy Bro Group', 'Corporate site for an industrial services group in Qatar', 'Web', '/enitexa.ai/work/holybro-qatar'],
-    ['Expenser', 'Everyday expense tracking, live on Google Play', 'Android', '/enitexa.ai/work/expenser-app'],
-    ['Zaffabit', 'One cross-platform app for two stores', 'iOS and Android', '/enitexa.ai/work/zaffabit'],
-];
+const HOME_PRODUCTS = ['cleanso', 'bakery', 'infopark'].map((id) => products.find((p) => p.id === id));
+const PICTURED = ['new-scotland-tours', 'nexus-playzone', 'holybro-qatar', 'infopark-daily-app'].map((slug) => portfolio.find((p) => p.slug === slug));
+const LISTED = ['kk-traveler', 'resumex', 'kkcars', 'hn-perfumes', 'duotrack', 'expenser-app'].map((slug) => portfolio.find((p) => p.slug === slug));
 
 const STEPS = [
     ['Discover', 'Goals, constraints and how we will measure success.', 'Written scope'],
@@ -63,7 +68,8 @@ const KksystemsHome = () => (
                     <div className="lg:col-span-4 lg:pb-2">
                         <p className="text-lg leading-relaxed text-ex-muted">
                             Enitexa.Ai is a product studio in Kochi. We design and engineer apps, web platforms and ERP
-                            systems for clients, and make products of our own.
+                            systems for clients, and make SaaS products of our own. Our team brings more than 10 years of
+                            programming experience.
                         </p>
                         <div className="mt-6 flex flex-wrap gap-3">
                             <Btn to="/enitexa.ai/contact">Start a project</Btn>
@@ -82,7 +88,7 @@ const KksystemsHome = () => (
                 <SectionHead
                     title="One team for the whole product"
                     text="Hire us for a single piece or hand over the lot. You deal with the same people either way."
-                    action={<Link to="/enitexa.ai/services" className="ex-link">All services</Link>}
+                    action={<Link to="/enitexa.ai/services" className="ex-link">All {serviceCount} services</Link>}
                 />
                 <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
                     {SERVICE_GROUPS.map((group) => (
@@ -108,28 +114,47 @@ const KksystemsHome = () => (
         <section id="products" className="border-t border-ex-line py-20 sm:py-28">
             <Container>
                 <SectionHead
-                    title="Products you can open right now"
-                    text="No sales call needed. Click through the demos and see how we think about software."
+                    title="Our own SaaS products"
+                    text="Software we designed and developed ourselves. Look around, or open a demo in your browser."
                     action={<Link to="/enitexa.ai/products" className="ex-link">All products</Link>}
                 />
                 <div className="mt-14 space-y-20 sm:mt-16 sm:space-y-28">
-                    {products.filter((p) => p.id === 'erp' || p.id === 'saas').map((product, i) => (
+                    {HOME_PRODUCTS.map((product, i) => (
                         <ProductRow key={product.id} product={product} flip={i % 2 === 1} />
                     ))}
                 </div>
+                <Link to="/enitexa.ai/products#more" className="group mt-20 flex flex-col gap-3 border-y border-ex-line py-8 sm:mt-28 md:flex-row md:items-center md:justify-between md:gap-10">
+                    <span className="ex-display text-3xl font-bold group-hover:text-ex-accent-text sm:text-4xl">+ more products</span>
+                    <span className="max-w-xl text-lg text-ex-muted">
+                        ERP, an operations console and an assistant to try, plus {buildToOrder.length} systems we build to order for shops, clinics, schools and travel companies.
+                    </span>
+                    <ArrowRight className="hidden h-6 w-6 shrink-0 text-ex-faint transition-transform group-hover:translate-x-1 group-hover:text-ex-accent-text md:block" aria-hidden="true" />
+                </Link>
             </Container>
         </section>
 
         <section className="border-t border-ex-line bg-ex-surface py-20 sm:py-28">
             <Container>
-                <SectionHead title="Shipped and in use" action={<Link to="/enitexa.ai/work" className="ex-link">All work</Link>} />
-                <ul className="mt-10 border-t border-ex-line">
-                    {SHIPPED.map(([name, text, platform, to]) => (
-                        <li key={name}>
-                            <Link to={to} className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-b border-ex-line py-6 md:grid-cols-[1fr_1.6fr_0.6fr_auto]">
-                                <span className="ex-display text-2xl font-bold group-hover:text-ex-accent-text sm:text-3xl">{name}</span>
-                                <span className="text-ex-muted max-md:order-3 max-md:col-span-2">{text}</span>
-                                <span className="text-ex-faint max-md:hidden">{platform}</span>
+                <SectionHead
+                    title="Our experience, in work we have done"
+                    text="Travel companies, a gaming cafe, an industrial group in Qatar and Kerala’s IT community."
+                    action={<Link to="/enitexa.ai/work" className="ex-link">All {portfolio.length} projects</Link>}
+                />
+                <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+                    {PICTURED.map((project) => (
+                        <Link key={project.slug} to={`/enitexa.ai/work/${project.slug}`} className="group">
+                            <ProjectVisual slug={project.slug} title={project.title} />
+                            <h3 className="mt-5 text-2xl font-bold group-hover:text-ex-accent-text sm:text-3xl">{project.title}</h3>
+                            <p className="mt-2 text-lg leading-relaxed text-ex-muted">{project.description}</p>
+                        </Link>
+                    ))}
+                </div>
+                <ul className="mt-16 border-t border-ex-line">
+                    {LISTED.map((project) => (
+                        <li key={project.slug}>
+                            <Link to={`/enitexa.ai/work/${project.slug}`} className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-b border-ex-line py-5 md:grid-cols-[1fr_2fr_auto]">
+                                <span className="ex-display text-2xl font-bold group-hover:text-ex-accent-text">{project.title}</span>
+                                <span className="text-ex-muted max-md:order-3 max-md:col-span-2">{project.description}</span>
                                 <ArrowUpRight className="h-5 w-5 text-ex-faint group-hover:text-ex-accent-text" aria-hidden="true" />
                             </Link>
                         </li>
@@ -138,7 +163,14 @@ const KksystemsHome = () => (
             </Container>
         </section>
 
-        <section id="process" className="border-t border-ex-line py-20 sm:py-28">
+        <section id="technology" className="border-t border-ex-line py-20 sm:py-28">
+            <Container>
+                <SectionHead title="The languages and tools we work in" text="Native or cross-platform, SQL or NoSQL: we choose what suits the product, then explain why." />
+                <TechStack className="mt-12" />
+            </Container>
+        </section>
+
+        <section id="process" className="border-t border-ex-line bg-ex-surface py-20 sm:py-28">
             <Container>
                 <SectionHead title="You always know what ships next" text="Five stages, and you leave each one with something you can hold us to." />
                 <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
@@ -153,7 +185,7 @@ const KksystemsHome = () => (
             </Container>
         </section>
 
-        <section className="border-t border-ex-line bg-ex-surface py-20 sm:py-28">
+        <section className="border-t border-ex-line py-20 sm:py-28">
             <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
                 <div className="lg:col-span-4">
                     <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">Work directly with the founders</h2>

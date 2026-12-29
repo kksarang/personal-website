@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { enitexaSeo } from '../data/enitexaSeo';
 
 const DEFAULTS = {
   title: 'Sarang Rajan | Portfolio',
@@ -9,59 +10,6 @@ const DEFAULTS = {
 };
 
 const ENITEXA_OG_IMAGE = 'https://sarangrajan.in/assets/enitexa-logo-dark-bg.jpg';
-
-const ENITEXA_BY_PATH = {
-  '/enitexa.ai': {
-    title: 'Enitexa.Ai | Mobile Apps, Websites & Digital Product Studio',
-    description:
-      'Enitexa.Ai builds mobile apps, websites, UI/UX, and digital products. Software studio by Sarang Rajan — modern, performance-focused development.',
-  },
-  '/enitexa.ai/about': {
-    title: 'About Enitexa.Ai | Digital & Software Solutions Studio',
-    description:
-      'Learn about Enitexa.Ai — a digital and software solutions company delivering apps, websites, branding, and growth systems.',
-  },
-  '/enitexa.ai/services': {
-    title: 'Services | Enitexa.Ai — App, Web & Product Development',
-    description:
-      'Enitexa.Ai services: mobile app development, website development, UI/UX design, branding, and scalable software solutions.',
-  },
-  '/enitexa.ai/products': {
-    title: 'Products | Enitexa.Ai — ERP, Laundry Software & SaaS',
-    description:
-      'Software products by Enitexa.Ai: an ERP console, Cleanso laundry software, a SaaS platform and a planning assistant. Open the demos in your browser.',
-  },
-  '/enitexa.ai/work': {
-    title: 'Work & Case Studies | Enitexa.Ai',
-    description:
-      'Selected Enitexa.Ai projects and case studies — mobile apps, websites, and digital products shipped for real businesses.',
-  },
-  '/enitexa.ai/solutions/laundry': {
-    title: 'Cleanso | Custom Laundry Software by Enitexa.Ai',
-    description:
-      'Cleanso — white-label laundry management software. Customer app, delivery app, CMS + POS. Product planning and custom builds for India, UAE & GCC.',
-  },
-  '/enitexa.ai/cleanso': {
-    title: 'Cleanso | Custom Laundry Software by Enitexa.Ai',
-    description:
-      'Cleanso — white-label laundry management software. Customer app, delivery app, CMS + POS. Product planning and custom builds for India, UAE & GCC.',
-  },
-  '/enitexa.ai/contact': {
-    title: 'Contact Enitexa.Ai | Start a Project',
-    description:
-      'Contact Enitexa.Ai to discuss mobile apps, websites, or product development. Based in India — open for new work.',
-  },
-  '/enitexa.ai/core-enitexa': {
-    title: 'Core Enitexa.Ai | How We Build',
-    description:
-      'Core Enitexa.Ai — our principles, process, and approach to building modern software products.',
-  },
-  '/enitexa.ai/learning': {
-    title: 'Learning | Free Coding Tutorials & Career Roadmaps — Enitexa.Ai',
-    description:
-      'Free tutorials in HTML, JavaScript, React, Python, Java, SQL and more, with in-depth guides, interview questions and career roadmaps.',
-  },
-};
 
 function upsertMeta(attr, key, content) {
   if (!content) return;
@@ -94,9 +42,9 @@ export default function SeoManager() {
   useEffect(() => {
     const normalized = pathname.replace(/\/$/, '') || '/';
     const page =
-      ENITEXA_BY_PATH[normalized] ||
+      enitexaSeo[normalized] ||
       (normalized.startsWith('/enitexa.ai')
-        ? ENITEXA_BY_PATH['/enitexa.ai']
+        ? enitexaSeo['/enitexa.ai']
         : DEFAULTS);
 
     const title = page.title;

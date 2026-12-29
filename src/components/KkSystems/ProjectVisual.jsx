@@ -8,6 +8,17 @@ const ProjectVisual = ({ slug, title, wide = false }) => {
     if (!shot) return null;
     const height = wide ? 'h-[15rem] sm:h-[26rem] lg:h-[34rem]' : 'h-[15rem] sm:h-[22rem]';
 
+    if (shot.phones) {
+        return (
+            <div className={`flex justify-center gap-5 overflow-hidden rounded-2xl px-6 pt-8 sm:gap-8 sm:pt-12 ${height}`} style={{ backgroundColor: shot.color }}>
+                {shot.phones.map((src, i) => (
+                    <div key={src} className={`w-32 shrink-0 sm:w-48 ${i ? 'mt-8 sm:mt-14' : ''}`}>
+                        <PhoneFrame src={src} alt={`${title} app, screen ${i + 1}`} />
+                    </div>
+                ))}
+            </div>
+        );
+    }
     if (shot.image) {
         return (
             <div className={`overflow-hidden rounded-2xl ${height}`}>
