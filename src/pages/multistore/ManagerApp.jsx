@@ -5,6 +5,7 @@ import { Web } from '../../components/MultiStore/Devices';
 import PhoneRow from '../../components/MultiStore/PhoneRow';
 import { PageTop, Section } from '../../components/MultiStore/parts';
 import { Btn, Container, SectionHead } from '../../components/KkSystems/kit';
+import TotalsDemo from '../../components/MultiStore/TotalsDemo';
 import { adminGroups, M, roleNames, roles } from '../../data/multistore';
 
 const tabs = [...adminGroups.map(({ id, name }) => ({ id, label: name })), { id: 'access', label: 'Who sees what' }];
@@ -20,14 +21,18 @@ export default function ManagerApp() {
                 <Btn to={`${M}/demo`} arrow>Open it in the demo</Btn><Btn to={`${M}/pricing`} variant="ghost">See prices</Btn>
             </PageTop>
             <div className="sticky top-[4.5rem] z-30 border-b border-ex-line bg-ex-bg"><Container><SectionTabs items={tabs} base={`${M}/manager-app`} label="Parts of the Manager app" className="border-b-0" /></Container></div>
-            {adminGroups.map((g, i) => (
-                <Section key={g.id} id={g.id} tint={i % 2 === 1}>
+            {adminGroups.map((g) => (
+                <Section key={g.id} id={g.id}>
                     <SectionHead title={g.name} text={g.text} />
                     <div className="mt-12"><PhoneRow app="Manager app" screens={g.screens} /></div>
                 </Section>
             ))}
+            <Section>
+                <SectionHead title="No more adding up orders by hand" text="Change what each branch orders. The app does this for every product, every day." />
+                <div className="mt-12"><TotalsDemo /></div>
+            </Section>
             <Section id="access">
-                <SectionHead title="Everyone sees only their own work" text="The owner login and one login for each shop are in every plan. These detailed staff roles are an optional module." />
+                <SectionHead title="Everyone sees only their own work" text="The owner login and one login for each shop are in every plan. These staff roles are included too, and switched on if you need them." />
                 <div className="mt-10 overflow-x-auto">
                     <table className="w-full min-w-[42rem] border-t-2 border-ex-ink text-left">
                         <thead><tr className="border-b border-ex-line"><th scope="col" className="py-4 pr-4 font-semibold">Can they…</th>{roleNames.map((r) => <th key={r} scope="col" className="px-2 py-4 text-center font-semibold">{r}</th>)}</tr></thead>

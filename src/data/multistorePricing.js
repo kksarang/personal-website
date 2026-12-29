@@ -1,11 +1,11 @@
 /** Prices for Enitexa MultiStore, in rupees before tax. Change them here; every page follows. */
 export const plans = [
-    { id: 'starter', name: 'Starter', shops: 3, text: 'For a business with its first branches.', month: 2499, year: 24990, once: 119000, care: 23800 },
-    { id: 'growth', name: 'Growth', shops: 10, text: 'For a business opening new branches.', month: 4999, year: 49990, once: 199000, care: 39800 },
-    { id: 'chain', name: 'Chain', shops: 25, text: 'For a chain with managers in every area.', month: 8999, year: 89990, once: 349000, care: 69800 },
+    { id: 'starter', name: 'Starter', shops: 3, text: 'For a business with its first branches.', month: 999, year: 9990, once: 29999, care: 5999 },
+    { id: 'growth', name: 'Growth', shops: 10, text: 'For a business opening new branches.', month: 1999, year: 19990, once: 49999, care: 9999 },
+    { id: 'chain', name: 'Chain', shops: 25, text: 'For a chain with managers in every area.', month: 3499, year: 34990, once: 79999, care: 15999 },
 ];
-export const SETUP_MONTHLY = 9999;
-export const cms = { setup: 14999, month: 999, year: 9990, once: 49000 };
+export const SETUP_MONTHLY = 1999;
+export const cms = { setup: 4999, month: 299, year: 2990, once: 9999 };
 
 /** Payment links by `${plan}-${billing}`, for example { 'starter-year': 'https://rzp.io/...' }.
  *  While a link is missing, the order form asks for an invoice instead. */
@@ -26,7 +26,7 @@ export const waysToPay = [
     ['Your data', 'Yours. We send a copy', 'Yours. We send a copy', 'Already in your account'],
 ];
 
-export const inEveryPlan = ['Team app and Manager app', 'Your name, logo and colours', 'Unlimited products and orders', 'Total to prepare, reports and profit', 'Order and invoice PDFs', 'Your own separate database', 'Training for your team', 'Help on WhatsApp and phone'];
+export const inEveryPlan = ['Team app and Manager app', 'Your name, logo and colours', 'Unlimited products and orders', 'Stock, transfers and deliveries', 'Staff logins, roles and approvals', 'Payments, dues and coupons', 'Sales, profit and reports', 'One POS counter, tablet or Windows', 'Order and invoice PDFs', 'Your own separate database', 'Training for your team', 'Help on WhatsApp and phone'];
 
 export const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 export const planFor = (shops) => plans.find((p) => shops <= p.shops) || null;

@@ -11,7 +11,7 @@ export default function Activities() {
             <PageTop title="Choose what your business runs on it" text="Start with the activities you need today. Switch on more when you grow. Your team and your managers always work on the same information.">
                 <Btn to={`${M}/demo`} arrow>Try the live demo</Btn><Btn to={`${M}/features`} variant="ghost">Every feature</Btn>
             </PageTop>
-            <Section id="plan" tint>
+            <Section id="plan">
                 <SectionHead title="Plan your own platform" text="Pick the nearest business. We suggest a start, and you change it." />
                 <div className="mt-10"><Planner /></div>
             </Section>

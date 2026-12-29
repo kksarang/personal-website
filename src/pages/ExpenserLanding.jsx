@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Wallet, 
   TrendingUp, 
@@ -24,10 +24,6 @@ const ExpenserLanding = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 500], [0, 100]);
-  const y2 = useTransform(scrollY, [0, 500], [0, -100]);
 
   const features = [
     {

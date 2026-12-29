@@ -23,7 +23,7 @@ export default function Businesses() {
     return (
         <>
             <PageTop title="Your business, your words, the same platform" text="Shops, kitchens, salons, garages, clinics, schools, hotels, factories and sites. Start from the nearest one and change it." />
-            <Section tint>
+            <Section>
                 <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">Find your business</h2>
                 <p className="mt-4 max-w-2xl text-lg text-ex-muted">{businessTypes.length - 1} kinds to start from. Yours is not here? If people do the work and someone manages it, we can plan it.</p>
                 <div className="relative mt-8 max-w-xl">
@@ -70,7 +70,7 @@ export default function Businesses() {
                     </div>
                 </div>
             </Section>
-            <Section tint>
+            <Section>
                 <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">All trades at a glance</h2>
                 <table className="mt-10 block w-full border-t-2 border-ex-ink text-left text-lg md:table">
                     <thead className="hidden md:table-header-group"><tr className="border-b border-ex-line text-ex-muted">{['Business', 'Who prepares', 'When shops order', 'What you gain'].map((h) => <th key={h} scope="col" className="py-3 pr-6 font-medium">{h}</th>)}</tr></thead>

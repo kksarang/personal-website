@@ -8,10 +8,10 @@ const EMPTY = { bills: {}, done: [] };
 const pick = (on) => (on ? 'bg-ex-ink text-ex-bg' : 'bg-ex-surface-2 text-ex-ink');
 
 /** A working sample counter: bill, hold, discount, pay, and see the day add up. Nothing is saved. */
-const PosDemo = () => {
-    const [shop, setShop] = useState(counters[0]);
+const PosDemo = ({ start = 'salon' }) => {
+    const [shop, setShop] = useState(() => counters.find((c) => c.id === start));
     const [windows, setWindows] = useState(false);
-    const [place, setPlace] = useState(counters[0].bill[0]);
+    const [place, setPlace] = useState(shop.bill[0]);
     const [{ bills, done }, setDay] = useState(EMPTY);
     const [group, setGroup] = useState('All');
     const [query, setQuery] = useState('');

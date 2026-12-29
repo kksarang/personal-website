@@ -66,6 +66,11 @@ export const enitexaSeo = {
     description:
       'POS billing for shops, restaurants, salons, garages, laundries and hotels, on a tablet or Windows. Make a test bill in your browser. Built for you.',
   },
+  '/enitexa.ai/multistore/growth': {
+    title: 'Grow From One Shop to Many, Simply | Enitexa MultiStore',
+    description:
+      'What to switch on at each stage of growth, how much time calls and paper take, and which numbers tell you what to do next. Use your own figures.',
+  },
   '/enitexa.ai/multistore/activities': {
     title: 'Plan Your Business Management System | Enitexa MultiStore',
     description:
@@ -84,12 +89,12 @@ export const enitexaSeo = {
   '/enitexa.ai/multistore/features': {
     title: 'Multi-Store Software Features, Full List | MultiStore',
     description:
-      'Every MultiStore feature in one list: ordering, preparation totals, special prices, reports, security and optional modules such as inventory.',
+      'Every MultiStore feature in one list: ordering, preparation totals, special prices, reports, security and extras such as inventory at no added cost.',
   },
   '/enitexa.ai/multistore/demo': {
-    title: 'Multi-Store Software Live Demo in Your Browser | MultiStore',
+    title: 'Live Demo: Customer, POS, Delivery and Manager | MultiStore',
     description:
-      'Use both apps in your browser. Send an order from the Team app and watch it arrive in the Manager app. Sample data, and no sign-up.',
+      'Send an order as a customer, accept it at the POS counter, deliver it as the partner and watch the manager screen change. No sign-up needed.',
   },
   '/enitexa.ai/multistore/businesses': {
     title: 'Software for Shops, Kitchens, Clinics, Sites | MultiStore',

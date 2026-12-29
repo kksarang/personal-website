@@ -91,7 +91,7 @@ export default function Buy() {
                             <p className="ex-display text-5xl font-bold tabular-nums">{inr(sum.first)}</p>
                             <p className="mt-2 text-lg text-ex-muted">{sum.next ? `Then ${inr(sum.next)} ${sum.unit}` : 'Hosting is billed to you by the cloud provider'}</p>
                             <p className="mt-1 text-ex-muted">Taxes are extra where they apply.</p>
-                            {wanted.length ? <div className="mt-6 border-t border-ex-line pt-5"><h3 className="text-lg font-bold">Activities you chose</h3><p className="mt-1 text-ex-muted">{wanted.map((a) => a.name).join(', ')}</p>{wanted.some((a) => a.status === 'order' && a.id !== 'website') ? <p className="mt-3">The parts we build for you are not in this price. We send that price before you pay.</p> : null}</div> : null}
+                            {wanted.length ? <div className="mt-6 border-t border-ex-line pt-5"><h3 className="text-lg font-bold">Activities you chose</h3><p className="mt-1 text-ex-muted">{wanted.map((a) => a.name).join(', ')}</p>{wanted.some((a) => a.status === 'order' && !['website', 'pos'].includes(a.id)) ? <p className="mt-3">Some of these are built for you and are not in this price. We send a fixed price and a date before you pay.</p> : null}</div> : null}
                             {payLink ? <a href={payLink} target="_blank" rel="noreferrer" className="ex-btn ex-btn--primary mt-6 w-full">Pay now</a> : null}
                         </div>
                     </aside>

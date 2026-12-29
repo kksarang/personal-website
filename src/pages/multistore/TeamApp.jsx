@@ -23,7 +23,7 @@ export default function TeamApp() {
                 <SectionHead title="From empty shelf to sent order" />
                 <div className="mt-12"><PhoneRow app="Team app" screens={shopScreens} /></div>
             </Section>
-            <Section tint>
+            <Section>
                 <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-7">
                         <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">Why shop staff like it</h2>

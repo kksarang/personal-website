@@ -44,7 +44,7 @@ export default function Features() {
                     </section>
                 ))}
                 {!count ? <p className="pt-12 text-xl text-ex-muted">Nothing matches that. <a className="ex-link" href={`https://wa.me/919995254290?text=${encodeURIComponent(`Can MultiStore do this: ${query}?`)}`} target="_blank" rel="noreferrer">Ask us on WhatsApp</a></p> : null}
-                <p className="mt-12 max-w-3xl text-lg text-ex-muted"><b className="text-ex-ink">Optional modules</b> are ready and are switched on during setup if you need them. <b className="text-ex-ink">Built to order</b> means we plan and price it with you.</p>
+                <p className="mt-12 max-w-3xl text-lg text-ex-muted"><b className="text-ex-ink">Included, on request</b> means it is ready and costs nothing extra. We switch it on during setup. <b className="text-ex-ink">Built to order</b> means we plan and price it with you.</p>
             </Section>
         </>
     );

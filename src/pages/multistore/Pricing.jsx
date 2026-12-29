@@ -11,8 +11,8 @@ const STEPS = [['Send the order form', 'Tell us the plan, your business and how 
 export default function Pricing() {
     return (
         <>
-            <PageTop title="Pay monthly, yearly or once" text="The same two apps in every plan. The price depends on the number of branches, not on how many orders you take." />
-            <Section tint><PriceTable calculator /><p className="mt-8 max-w-3xl text-lg text-ex-muted"><b className="text-ex-ink">POS for a tablet or Windows</b> is priced in your written plan, because it depends on the number of counters, the printer and the tax setup. <Link to={`${M}/pos`} className="ex-link">See the POS</Link></p></Section>
+            <PageTop title="Everything included, from ₹999 a month" text="The same features in every plan. The price depends on the number of branches, not on how many orders you take." />
+            <Section><PriceTable calculator /><p className="mt-8 max-w-3xl text-lg text-ex-muted"><b className="text-ex-ink">No extra charge for modules.</b> Everything that is ready is in every plan, and so is one POS counter. The installed POS is still being built, so we agree its date with you before you pay. <Link to={`${M}/pos`} className="ex-link">See the POS</Link></p></Section>
             <Section>
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="min-w-0 lg:col-span-8">
@@ -27,7 +27,7 @@ export default function Pricing() {
                     <div className="self-start rounded-2xl bg-ex-surface p-6 sm:p-8 lg:col-span-4"><h2 className="text-3xl leading-tight">In every plan</h2><CheckList items={inEveryPlan} className="mt-6 text-lg" /></div>
                 </div>
             </Section>
-            <Section tint>
+            <Section>
                 <SectionHead title="How payment works" />
                 <ol className="mt-12 grid gap-8 md:grid-cols-3">{STEPS.map(([name, text], i) => <li key={name} className="border-t-2 border-ex-ink pt-5"><h3 className="text-2xl font-bold">{i + 1}. {name}</h3><p className="mt-2 text-lg text-ex-muted">{text}</p></li>)}</ol>
                 <Btn to={`${M}/order`} arrow className="mt-10">Open the order form</Btn>

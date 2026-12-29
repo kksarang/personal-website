@@ -37,6 +37,7 @@ export const activityGroups = [
     { name: 'Customers', items: [
         { id: 'customers', name: 'Customer records', team: 'Finds a customer and their history', manager: 'Sees who comes back', status: 'order' },
         { id: 'customerapp', name: 'Customer app', team: 'Receives orders from customers', manager: 'Sets prices, offers and areas', status: 'order' },
+        { id: 'partnerapp', name: 'Delivery partner app', team: 'Picks up, follows the map, collects cash', manager: 'Sees each rider and the cash to receive', status: 'order' },
         { id: 'website', name: 'Website and CMS', team: 'Answers enquiries', manager: 'Changes text, photos and offers', status: 'order' },
     ] },
 ];
@@ -46,7 +47,7 @@ const ALWAYS = ['orders', 'approvals', 'branches', 'sales', 'invoices'];
 /** [id, name, team, manager, team sends, manager answers, picks on top of ALWAYS] */
 export const sectors = [
     { name: 'Shops', list: [
-        ['grocery', 'Grocery and supermarket', 'Cashier', 'Owner', '48 packs of oil needed by tomorrow', 'Packed. Leaving at 9 am', 'pos stock returns payments'],
+        ['grocery', 'Grocery and supermarket', 'Cashier', 'Owner', '48 packs of oil needed by tomorrow', 'Packed. Leaving at 9 am', 'pos stock customerapp partnerapp'],
         ['textile', 'Textile and footwear', 'Shop staff', 'Owner', 'White shirt, size 40, is finished', '12 coming from Branch 2', 'pos stock returns offers'],
         ['medical', 'Medical and cosmetic shops', 'Counter staff', 'Owner', 'Face wash is low', 'Added to today’s order', 'pos stock purchase payments'],
         ['electronics', 'Mobile and electronics', 'Sales staff', 'Store manager', 'Customer asks for ₹500 off', 'Approved, ₹300', 'pos stock jobs returns'],
@@ -56,12 +57,12 @@ export const sectors = [
     ] },
     { name: 'Food', list: [
         ['bakery', 'Bakery and sweets', 'Shop staff', 'Kitchen', '60 puffs and 20 bread for the morning', 'Kitchen has started', 'pos prepare production delivery'],
-        ['restaurant', 'Restaurant and cloud kitchen', 'Waiter', 'Kitchen and owner', 'Table 4: two biryani, one lime', 'Ready in 10 minutes', 'pos tables prepare stock'],
+        ['restaurant', 'Restaurant and cloud kitchen', 'Waiter', 'Kitchen and owner', 'Table 4: two biryani, one lime', 'Ready in 10 minutes', 'pos tables customerapp partnerapp'],
         ['cafe', 'Cafe, tea and juice shops', 'Counter staff', 'Owner', 'Milk will finish by 5 pm', 'Sending two cases', 'pos tables stock offers'],
         ['catering', 'Catering and events', 'Event team', 'Office', 'Guest count is now 250', 'Menu quantity updated', 'jobs production payments customers'],
     ] },
     { name: 'Services', list: [
-        ['laundry', 'Laundry and dry cleaning', 'Store and rider', 'Owner', '12 items collected', 'Ready on Friday, 5 pm', 'pos delivery payments customers'],
+        ['laundry', 'Laundry and dry cleaning', 'Store and rider', 'Owner', '12 items collected', 'Ready on Friday, 5 pm', 'pos payments customerapp partnerapp'],
         ['service', 'Repair, cleaning and field service', 'Technician', 'Office', 'Job done. Photos added', 'Checked. Invoice sent', 'jobs customers payments staff'],
         ['auto', 'Garage and car wash', 'Mechanic', 'Service manager', 'Brake pads also need changing', 'Customer agreed. Go ahead', 'pos jobs stock customers'],
         ['print', 'Printing and photo studio', 'Front desk', 'Production', '200 cards, matt finish', 'Printing starts at 2 pm', 'pos jobs payments'],

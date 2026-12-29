@@ -14,11 +14,9 @@ import {
     BrainCircuit,
     Terminal
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { generateEnitexaAiResponse, ENITEXA_AI_SUGGESTIONS } from '../../lib/enitexaAiEngine';
 
 const EnitexaAI = () => {
-    const navigate = useNavigate();
     const [messages, setMessages] = useState([
         { role: 'ai', text: 'Welcome to the Enitexa.Ai Intelligence Layer. I am calibrated to assist with development, system optimization, and business logic. How can I facilitate your project today?', time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
     ]);

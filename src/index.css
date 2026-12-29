@@ -32,14 +32,6 @@ body {
   }
 }
 
-@layer utilities {
-  .animation-delay-100 { animation-delay: 100ms; }
-  .animation-delay-200 { animation-delay: 200ms; }
-  .animation-delay-300 { animation-delay: 300ms; }
-  .animation-delay-400 { animation-delay: 400ms; }
-  .animation-delay-500 { animation-delay: 500ms; }
-}
-
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -112,18 +104,9 @@ html.enitexa-site-scroll {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enitexa-ambient,
-  .enitexa-grid,
   .animate-fade-in-up,
   .animate-float-slow {
     animation: none !important;
-  }
-}
-
-@media (max-width: 1024px) {
-  .enitexa-noise,
-  .enitexa-grid {
-    display: none;
   }
 }
 
@@ -156,8 +139,7 @@ html.enitexa-site-scroll {
   }
 
   .enitexa-root .premium-surface,
-  .enitexa-root .gradient-stroke,
-  .enitexa-root .enitexa-glass {
+  .enitexa-root .gradient-stroke {
     max-width: 100%;
   }
 
@@ -175,12 +157,6 @@ html.enitexa-site-scroll {
   .enitexa-root section.py-20 {
     padding-top: 4rem;
     padding-bottom: 4rem;
-  }
-
-  .enitexa-root section.py-32,
-  .enitexa-root section.py-36 {
-    padding-top: 4.5rem;
-    padding-bottom: 4.5rem;
   }
 
   /* Sticky CTA never overlaps content awkwardly */
@@ -228,19 +204,6 @@ html.enitexa-site-scroll {
 
 .port-accent {
   color: var(--port-accent-readable);
-}
-
-.port-chip {
-  border: 1px solid rgba(17, 17, 16, 0.18);
-  background: #ffffff;
-  color: #111110;
-  box-shadow: 0 1px 2px rgba(17, 17, 16, 0.04);
-}
-.dark .port-chip {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(244, 244, 240, 0.88);
-  box-shadow: none;
 }
 
 .portfolio-root h1,

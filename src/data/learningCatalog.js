@@ -7,45 +7,6 @@ import {
   ENITEXA_PREMIUM_WEB_MEGA,
 } from "./enitexaPremiumTracks";
 
-export const learningCategorySections = [
-  {
-    id: "mobile",
-    title: "Mobile Development",
-    description: "Build Android and iOS apps from beginner to production level.",
-    topicSlugs: ["mobile-development"],
-  },
-  {
-    id: "frontend",
-    title: "Web Development & UI/UX Design",
-    description: "Full-stack web engineering from HTML to deployment plus premium UI/UX systems, research, and tooling.",
-    topicSlugs: ["frontend-architecture", "ui-ux-basics"],
-  },
-  {
-    id: "backend",
-    title: "Backend and APIs",
-    description: "Create secure APIs, manage services, and design reliable backend systems.",
-    topicSlugs: ["backend-engineering", "cloud-databases"],
-  },
-  {
-    id: "devops",
-    title: "DevOps and Cloud Delivery",
-    description: "Ship software continuously with CI/CD, containers, and cloud operations.",
-    topicSlugs: ["devops-cicd"],
-  },
-  {
-    id: "ai-security",
-    title: "AI and Security",
-    description: "AI development—from ML fundamentals to LLMs, agents, and deployment—plus secure engineering practices.",
-    topicSlugs: ["ai-ml-integration", "cybersecurity-basics"],
-  },
-  {
-    id: "marketing-growth",
-    title: "Digital Marketing and Growth",
-    description: "Learn SEO, paid media, content, analytics, and automation for business growth.",
-    topicSlugs: ["digital-marketing-learning"],
-  },
-];
-
 export const learningDetailsContent = {
   "mobile-development": {
     updatedOn: "May 2026",
@@ -2052,17 +2013,6 @@ export const learningDetailsContent = {
     ],
   },
 };
-
-export const learningStudyNavigation = [
-  { id: "starter", label: "Starter Path", targetSlug: "mobile-development" },
-  { id: "web", label: "Web Path", targetSlug: "frontend-architecture" },
-  { id: "marketing", label: "Marketing Path", targetSlug: "digital-marketing-learning" },
-  { id: "mobile", label: "Mobile Path", targetSlug: "mobile-development" },
-  { id: "backend", label: "Backend Path", targetSlug: "backend-engineering" },
-  { id: "devops", label: "DevOps Path", targetSlug: "devops-cicd" },
-  { id: "ai", label: "AI Path", targetSlug: "ai-ml-integration" },
-  { id: "security", label: "Security Path", targetSlug: "cybersecurity-basics" },
-];
 
 export const learningMegaChapters = {
   "mobile-development": [

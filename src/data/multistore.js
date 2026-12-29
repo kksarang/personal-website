@@ -39,7 +39,7 @@ export const adminGroups = [
         ],
     },
     {
-        id: 'stock', name: 'Products and stock', text: 'One product list for the whole business. Inventory and transfers are optional modules.',
+        id: 'stock', name: 'Products and stock', text: 'One product list for the whole business. Inventory and transfers are switched on if you need them.',
         screens: [
             [shot('admin-products'), 'Products', 'Categories, pictures and prices. Switch a product off when you stop selling it.'],
             [shot('admin-product'), 'Edit a product', 'Unit, base price, minimum quantity, and a special price for chosen shops.'],
@@ -48,7 +48,7 @@ export const adminGroups = [
         ],
     },
     {
-        id: 'people', name: 'Shops and people', text: 'Open a new shop without calling a developer. Staff accounts are an optional module.',
+        id: 'people', name: 'Shops and people', text: 'Open a new shop without calling a developer. Staff accounts are switched on if you need them.',
         screens: [
             [shot('admin-branches'), 'Shops', 'Each shop with its orders today, yesterday and in the last 30 days.'],
             [shot('admin-shop'), 'One shop', 'Contact details, login, special prices and order history.'],
@@ -90,7 +90,7 @@ export const cmsFeatures = [
 /** status: core | module (built, switched on at setup if needed) | order (built to order) | later */
 export const featureStatus = {
     core: 'Included',
-    module: 'Optional module',
+    module: 'Included, on request',
     order: 'Built to order',
     later: 'Not included yet',
 };

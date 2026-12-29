@@ -94,7 +94,7 @@ export const products = [
         name: 'Enitexa MultiStore',
         status: 'Available',
         summary: 'Our main product: a SaaS platform to sell, order and manage any business. Your team works in one app, you manage from the other, and a POS for tablet or Windows can be added.',
-        points: ['Works on phone, tablet and web', 'Choose only the activities you need', 'Monthly, yearly or one-time price'],
+        points: ['Works on phone, tablet and web', 'Choose only the activities you need', 'Everything included, from ₹999 a month'],
         primary: { label: 'Visit the MultiStore site', to: '/enitexa.ai/multistore' },
         secondary: { label: 'See prices', to: '/enitexa.ai/multistore/pricing' },
     },

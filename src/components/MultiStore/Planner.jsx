@@ -53,7 +53,7 @@ const Planner = () => {
                         <div className="flex justify-between border-b border-ex-line py-3"><dt>Ready now</dt><dd className="font-bold tabular-nums">{chosen.length - build.length}</dd></div>
                         <div className="flex justify-between border-b border-ex-line py-3"><dt>Built for you</dt><dd className="font-bold tabular-nums">{build.length}</dd></div>
                     </dl>
-                    <p className="mt-4 text-ex-muted">{build.length ? 'We plan and price the parts we build before you pay.' : 'Everything here can be set up from what we have today.'}</p>
+                    <p className="mt-4 text-ex-muted">{build.length ? 'One POS counter is included. For the other parts we build, you get a fixed price and a date before you pay.' : 'Everything here is ready and included in every plan.'}</p>
                     <Btn to={`${M}/order?for=${type.id}&with=${chosen.map((a) => a.id).join(',')}`} arrow className="mt-6 w-full">Send this plan</Btn>
                 </aside>
             </div>

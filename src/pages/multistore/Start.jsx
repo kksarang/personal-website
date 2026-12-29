@@ -22,7 +22,7 @@ export default function Start() {
                 <SectionHead title="A usual plan: about three weeks" text="Your own dates are in the written plan. A business with a ready product list can be faster." />
                 <ol className="mt-10 border-t-2 border-ex-ink">{timeline.map(([when, name, text, result]) => <li key={name} className="grid gap-x-8 gap-y-1 border-b border-ex-line py-6 md:grid-cols-[8rem_15rem_1fr_14rem] md:items-baseline"><p className="ex-display text-xl font-bold text-ex-accent-text">{when}</p><h3 className="text-2xl font-bold">{name}</h3><p className="text-lg text-ex-muted">{text}</p><p className="font-semibold">{result}</p></li>)}</ol>
             </Section>
-            <Section tint>
+            <Section>
                 <div className="grid gap-6 lg:grid-cols-2">
                     {[['What we need from you', weNeed], ['What you receive', youGet]].map(([title, items]) => <div key={title} className="rounded-2xl bg-ex-bg p-6 sm:p-10"><h2 className="text-3xl sm:text-4xl">{title}</h2><CheckList items={items} className="mt-6 text-lg" /></div>)}
                 </div>

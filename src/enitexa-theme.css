@@ -80,8 +80,6 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
   font-size: 0.8125rem;
   line-height: 1.4;
 }
-.enitexa-root .pf-outline-text { color: var(--ex-faint); }
-.enitexa-root .pf-gradient-text { color: var(--ex-accent-text); }
 
 .enitexa-root ::selection { background: var(--ex-accent); color: var(--ex-on-accent); }
 .enitexa-root :is(a, button, input, textarea, select, summary):focus-visible {
@@ -95,11 +93,10 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
 .enitexa-root .pf-mono:has(> .h-px) { margin-bottom: 1rem; }
 
 /* ---------- Shared surfaces ---------- */
-.enitexa-root :is(.premium-surface, .enitexa-glass) {
+.enitexa-root .premium-surface {
   background: var(--ex-surface);
   border: 1px solid var(--ex-line);
 }
-.enitexa-root .premium-gradient-text { color: var(--ex-accent-text); }
 .enitexa-contained-scroll {
   touch-action: pan-y;
   overscroll-behavior: contain;
@@ -142,8 +139,6 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
   background-image: none !important;
   background-color: var(--ex-surface) !important;
 }
-.enitexa-root .pf-row-link { transition: background-color 0.2s; }
-.enitexa-root .pf-row-link:hover { background-color: var(--ex-surface); }
 
 /* Solid accent and solid ink buttons (last: these win over text rules) */
 .enitexa-root :is([class~='bg-indigo-400'], [class~='bg-indigo-500'], [class~='bg-indigo-600'], [class~='bg-[#4F46E5]'], .saas-dash-tab-active),
@@ -237,7 +232,50 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
 
 /* ---------- MultiStore website ----------
    Same components, its own colours: white and deep navy with the product's orange. */
-.enitexa-root.ms-site {
+.enitexa-root.ms-site,
+.dark .enitexa-root.ms-site,
+.enitexa-root .ms-dark {
+  --ex-bg: #0c1430;
+  --ex-surface: #162048;
+  --ex-surface-2: #22305f;
+  --ex-ink: #ffffff;
+  --ex-muted: #c9d1ea;
+  --ex-faint: #a0abd0;
+  --ex-line: #3a487c;
+  --ex-accent: #ff6a2b;
+  --ex-accent-hover: #ff8650;
+  --ex-on-accent: #1a0800;
+  --ex-accent-text: #ffb08a;
+  --ex-accent-dim: #4b2a30;
+}
+.enitexa-root.ms-site .ex-btn { border-radius: 99px; }
+.enitexa-root.ms-site .ex-btn--ghost { background: transparent; border-color: var(--ex-faint); }
+.enitexa-root.ms-site .ex-btn--ghost:hover { border-color: var(--ex-ink); }
+
+/* Rings on the ground of the whole site, like signals leaving a shop. One tile repeats, so sections have no seams. */
+.enitexa-root .ms-ground {
+  background-image:
+    radial-gradient(circle at calc(100% - 9rem) 30rem, rgb(255 106 43 / 0.34) 0 5rem, rgb(255 106 43 / 0.25) 5rem 11rem, rgb(255 106 43 / 0.17) 11rem 18rem, rgb(255 106 43 / 0.09) 18rem 26rem, transparent 26rem),
+    radial-gradient(circle at 7rem 92rem, rgb(74 112 255 / 0.42) 0 5rem, rgb(74 112 255 / 0.31) 5rem 12rem, rgb(74 112 255 / 0.2) 12rem 20rem, rgb(74 112 255 / 0.1) 20rem 29rem, transparent 29rem);
+  background-size: 100% 125rem;
+  background-repeat: repeat-y;
+}
+.enitexa-root .ms-card { border: 1px solid var(--ex-line); border-radius: 1.25rem; background: rgb(28 40 84 / 0.82); }
+
+.ms-strip { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ms-strip__row { display: flex; width: max-content; animation: ms-strip 90s linear infinite; }
+.ms-strip:hover .ms-strip__row,
+.ms-strip:focus-within .ms-strip__row,
+.ms-strip[data-stopped] .ms-strip__row { animation-play-state: paused; }
+@keyframes ms-strip { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ms-strip { overflow-x: auto; }
+  .ms-strip__row { animation: none; }
+}
+.enitexa-root .ms-dark { background: var(--ex-bg); color: var(--ex-ink); }
+
+/* Product panels that stay light on any page and theme. */
+.enitexa-root .ms-light {
   --ex-bg: #ffffff;
   --ex-surface: #f1f4f7;
   --ex-surface-2: #e4e9ee;
@@ -245,20 +283,11 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
   --ex-muted: #4b5966;
   --ex-faint: #63707c;
   --ex-line: #d5dce3;
+  --ex-accent: #d63a02;
+  --ex-accent-hover: #b53000;
+  --ex-on-accent: #ffffff;
+  --ex-accent-text: #bd3300;
+  --ex-accent-dim: #fdebe4;
+  background: #ffd8c2;
+  color: var(--ex-ink);
 }
-.dark .enitexa-root.ms-site,
-.enitexa-root .ms-dark {
-  --ex-bg: #101a24;
-  --ex-surface: #1a2733;
-  --ex-surface-2: #243340;
-  --ex-ink: #f4f7f9;
-  --ex-muted: #b3c0cb;
-  --ex-faint: #8e9ca8;
-  --ex-line: #30404e;
-  --ex-accent: #ff6a2b;
-  --ex-accent-hover: #ff8650;
-  --ex-on-accent: #1a0800;
-  --ex-accent-text: #ff9466;
-  --ex-accent-dim: #3a2318;
-}
-.enitexa-root .ms-dark { background: var(--ex-bg); color: var(--ex-ink); }

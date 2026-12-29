@@ -2,9 +2,9 @@ import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Container } from '../KkSystems/kit';
 
-/** Dark opening band of an inner page. */
+/** Opening of an inner page. */
 export const PageTop = ({ title, text, picture, children }) => (
-    <header className="ms-dark">
+    <header>
         <Container className={`pb-14 pt-14 sm:pb-20 sm:pt-20 ${picture ? 'grid items-center gap-12 lg:grid-cols-[1fr_1.25fr]' : ''}`}>
             <div>
             <h1 className="max-w-4xl text-[clamp(2.25rem,5.6vw,4.25rem)] leading-[1.02]">{title}</h1>
@@ -16,8 +16,8 @@ export const PageTop = ({ title, text, picture, children }) => (
     </header>
 );
 
-export const Section = ({ id, tint = false, children }) => (
-    <section id={id} className={`scroll-mt-20 py-20 sm:py-28 ${tint ? 'bg-ex-surface' : ''}`}><Container>{children}</Container></section>
+export const Section = ({ id, children }) => (
+    <section id={id} className="scroll-mt-20 py-16 sm:py-24"><Container>{children}</Container></section>
 );
 
 export const Faqs = ({ items }) => (

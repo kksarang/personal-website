@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { productDetails, statusNotes } from '../../../data/enitexaProducts';
-import FlowScene from '../../MultiStore/FlowScene';
+import BusinessBoard from '../../MultiStore/BusinessBoard';
 import { BrowserFrame, Btn, CheckList } from '../kit';
 
 const Screen = ({ screen, name, wide }) => (screen.phones ? (
@@ -16,7 +16,7 @@ const ProductShowcase = ({ product, wide = false, flip = false }) => {
     const { color, madeFor, runsOn, flow, screens } = productDetails[product.id];
     const [at, setAt] = useState(0);
 
-    const visual = flow ? <FlowScene /> : (
+    const visual = flow ? <BusinessBoard /> : (
         <div>
             <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl ${wide ? 'sm:aspect-[16/9]' : ''}`} style={{ backgroundColor: color }}>
                 <div className="absolute inset-0 flex items-center justify-center gap-5 sm:gap-10"><Screen screen={screens[at]} name={product.name} wide={wide} /></div>
