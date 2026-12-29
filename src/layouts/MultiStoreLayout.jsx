@@ -7,9 +7,9 @@ import { Btn, Container } from '../components/KkSystems/kit';
 import { M } from '../data/multistore';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
-const NAV = [['Shop app', 'shop-app'], ['Admin app', 'admin-app'], ['Features', 'features'], ['Businesses', 'businesses'], ['Pricing', 'pricing'], ['Getting started', 'start']];
+const NAV = [['POS', 'pos'], ['Activities', 'activities'], ['Team app', 'team-app'], ['Manager app', 'manager-app'], ['Businesses', 'businesses'], ['Pricing', 'pricing'], ['Getting started', 'start']];
 const FOOT = [
-    ['Product', [['Shop app', 'shop-app'], ['Admin app', 'admin-app'], ['All features', 'features'], ['Live demo', 'demo']]],
+    ['Product', [['POS billing', 'pos'], ['Activities', 'activities'], ['Team app', 'team-app'], ['Manager app', 'manager-app'], ['All features', 'features'], ['Live demo', 'demo']]],
     ['Buying', [['Pricing', 'pricing'], ['Getting started', 'start'], ['Questions', 'questions'], ['Order MultiStore', 'order']]],
 ];
 
@@ -41,7 +41,7 @@ const Header = () => {
         <header className="ms-dark fixed inset-x-0 top-0 z-50 border-b border-ex-line">
             <nav aria-label="MultiStore" className="mx-auto flex h-[4.5rem] max-w-[82rem] items-center gap-4 px-5 sm:px-8">
                 <Link to={M} onClick={() => setOpen(false)} aria-label="Enitexa MultiStore home"><Brand /></Link>
-                <div className="ml-6 hidden items-center gap-7 xl:flex">
+                <div className="ml-6 hidden items-center gap-6 xl:flex">
                     {NAV.map(([label, path]) => <Link key={path} to={`${M}/${path}`} aria-current={here(path)} className="border-b-2 border-transparent py-1 font-medium text-ex-muted hover:text-ex-ink aria-[current]:border-ex-accent aria-[current]:text-ex-ink">{label}</Link>)}
                 </div>
                 <div className="ml-auto flex items-center gap-2">
@@ -53,7 +53,7 @@ const Header = () => {
             </nav>
             {open ? (
                 <div className="enitexa-contained-scroll h-[calc(100dvh-4.5rem)] overflow-y-auto px-5 pb-10 pt-3 sm:px-8 xl:hidden">
-                    {[...NAV, ['Questions', 'questions'], ['Order MultiStore', 'order']].map(([label, path]) => <Link key={path} to={`${M}/${path}`} onClick={() => setOpen(false)} className="ex-display block border-b border-ex-line py-3.5 text-2xl font-bold">{label}</Link>)}
+                    {[...NAV, ['Features', 'features'], ['Questions', 'questions'], ['Order MultiStore', 'order']].map(([label, path]) => <Link key={path} to={`${M}/${path}`} onClick={() => setOpen(false)} className="ex-display block border-b border-ex-line py-3.5 text-2xl font-bold">{label}</Link>)}
                     <button type="button" onClick={() => setDark(!dark)} className="mt-5 inline-flex min-h-11 items-center gap-3 font-medium text-ex-muted sm:hidden">{dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}{dark ? 'Use light theme' : 'Use dark theme'}</button>
                 </div>
             ) : null}
@@ -66,14 +66,14 @@ const Footer = ({ cta }) => (
         <Container className="pb-8 pt-16 sm:pt-24">
             {cta ? (
                 <div className="flex flex-col items-start gap-8 pb-16 sm:pb-24 lg:flex-row lg:items-end lg:justify-between">
-                    <h2 className="max-w-3xl text-[clamp(2.25rem,6vw,4.75rem)] leading-none">Start with one shop. Add the rest when you are ready.</h2>
+                    <h2 className="max-w-3xl text-[clamp(2.25rem,6vw,4.75rem)] leading-none">Start with one branch. Add the rest when you are ready.</h2>
                     <div className="flex flex-wrap gap-3"><Btn to={`${M}/order`} arrow>Order MultiStore</Btn><Btn to={`${M}/pricing`} variant="ghost">See prices</Btn></div>
                 </div>
             ) : null}
             <div className="grid grid-cols-2 gap-10 border-t border-ex-line pb-12 pt-12 md:grid-cols-4">
                 <div className="col-span-2">
                     <Brand />
-                    <p className="mt-4 text-ex-muted">Multi-store management software by</p>
+                    <p className="mt-4 text-ex-muted">Business management platform by</p>
                     <Link to="/enitexa.ai" className="mt-2 inline-block"><EnitexaMark height={22} tone="light" /></Link>
                     <address className="mt-5 space-y-1.5 not-italic text-ex-muted">
                         <a className="block w-fit hover:text-ex-ink" href="https://wa.me/919995254290" target="_blank" rel="noreferrer">WhatsApp +91 99952 54290</a>

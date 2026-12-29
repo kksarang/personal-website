@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { productDetails, statusNotes } from '../../../data/enitexaProducts';
+import FlowScene from '../../MultiStore/FlowScene';
 import { BrowserFrame, Btn, CheckList } from '../kit';
 
 const Screen = ({ screen, name, wide }) => (screen.phones ? (
@@ -12,10 +13,10 @@ const Screen = ({ screen, name, wide }) => (screen.phones ? (
 
 /** One product with its real screens to switch between. `wide` gives the screens the full width. */
 const ProductShowcase = ({ product, wide = false, flip = false }) => {
-    const { color, madeFor, runsOn, screens } = productDetails[product.id];
+    const { color, madeFor, runsOn, flow, screens } = productDetails[product.id];
     const [at, setAt] = useState(0);
 
-    const visual = (
+    const visual = flow ? <FlowScene /> : (
         <div>
             <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl ${wide ? 'sm:aspect-[16/9]' : ''}`} style={{ backgroundColor: color }}>
                 <div className="absolute inset-0 flex items-center justify-center gap-5 sm:gap-10"><Screen screen={screens[at]} name={product.name} wide={wide} /></div>

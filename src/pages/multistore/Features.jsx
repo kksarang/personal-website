@@ -4,7 +4,7 @@ import { Choice, PageTop, Section } from '../../components/MultiStore/parts';
 import { Btn } from '../../components/KkSystems/kit';
 import { featureCount, features, featureStatus, M } from '../../data/multistore';
 
-const APPS = ['All', 'Shop', 'Admin'];
+const APPS = ['All', 'Team', 'Manager'];
 const tone = { core: 'text-ex-ink', module: 'text-ex-accent-text', order: 'text-ex-muted', later: 'text-ex-faint' };
 
 export default function Features() {

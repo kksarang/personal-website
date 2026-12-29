@@ -3,12 +3,15 @@ import { ChevronDown } from 'lucide-react';
 import { Container } from '../KkSystems/kit';
 
 /** Dark opening band of an inner page. */
-export const PageTop = ({ title, text, children }) => (
+export const PageTop = ({ title, text, picture, children }) => (
     <header className="ms-dark">
-        <Container className="pb-14 pt-14 sm:pb-20 sm:pt-20">
+        <Container className={`pb-14 pt-14 sm:pb-20 sm:pt-20 ${picture ? 'grid items-center gap-12 lg:grid-cols-[1fr_1.25fr]' : ''}`}>
+            <div>
             <h1 className="max-w-4xl text-[clamp(2.25rem,5.6vw,4.25rem)] leading-[1.02]">{title}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ex-muted sm:text-xl">{text}</p>
             {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+            </div>
+            {picture}
         </Container>
     </header>
 );

@@ -34,10 +34,16 @@
     <loc>https://sarangrajan.in/enitexa.ai/multistore/</loc>
   </url>
   <url>
-    <loc>https://sarangrajan.in/enitexa.ai/multistore/shop-app/</loc>
+    <loc>https://sarangrajan.in/enitexa.ai/multistore/pos/</loc>
   </url>
   <url>
-    <loc>https://sarangrajan.in/enitexa.ai/multistore/admin-app/</loc>
+    <loc>https://sarangrajan.in/enitexa.ai/multistore/activities/</loc>
+  </url>
+  <url>
+    <loc>https://sarangrajan.in/enitexa.ai/multistore/team-app/</loc>
+  </url>
+  <url>
+    <loc>https://sarangrajan.in/enitexa.ai/multistore/manager-app/</loc>
   </url>
   <url>
     <loc>https://sarangrajan.in/enitexa.ai/multistore/features/</loc>

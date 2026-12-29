@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Choice, PageTop, Section } from '../../components/MultiStore/parts';
-import { BRAND, trades } from '../../data/multistore';
+import { BRAND } from '../../data/multistore';
+import { activities, businessTypes, sectors } from '../../data/multistoreActivities';
 import { billings, inr, payLinks, plans, quote } from '../../data/multistorePricing';
 
 const EMAIL = 'info.enitexa@gmail.com';
@@ -13,7 +14,9 @@ export default function Buy() {
     const pick = (list, key, fallback) => (list.some((x) => x.id === params.get(key)) ? params.get(key) : fallback);
     const [planId, setPlan] = useState(() => pick(plans, 'plan', 'starter'));
     const [billing, setBilling] = useState(() => pick(billings, 'pay', 'year'));
-    const [withCms, setCms] = useState(params.get('cms') === '1');
+    const [withCms, setCms] = useState(params.get('cms') === '1' || (params.get('with') || '').split(',').includes('website'));
+    const wanted = activities.filter((a) => (params.get('with') || '').split(',').includes(a.id));
+    const kind = (businessTypes.find((k) => k.id === (params.get('for') || params.get('trade'))) || businessTypes[0]).name;
     const [sent, setSent] = useState(null);
     const [copied, setCopied] = useState(false);
     const sum = quote({ planId, billing, withCms });
@@ -26,12 +29,13 @@ export default function Buy() {
         const f = Object.fromEntries(new FormData(event.currentTarget));
         const text = [
             `${BRAND} order request`, '',
-            `Plan: ${sum.plan.name}, up to ${sum.plan.shops} shops`,
+            `Plan: ${sum.plan.name}, up to ${sum.plan.shops} branches`,
+            wanted.length ? `Activities: ${wanted.map((a) => a.name).join(', ')}` : null,
             `Payment: ${billings.find((b) => b.id === billing).label}`,
             `Website and CMS: ${withCms ? 'Yes' : 'No'}`,
             `${billing === 'once' ? 'Price' : 'First payment'}: ${inr(sum.first)} before tax`,
             sum.next ? `Then: ${inr(sum.next)} ${sum.unit}` : null, '',
-            `Name: ${f.name}`, `Business: ${f.business}`, `Type: ${f.trade}`, `Shops now: ${f.shops}`, `Place: ${f.place}`, `Phone: ${f.phone}`,
+            `Name: ${f.name}`, `Business: ${f.business}`, `Type: ${f.trade}`, `Branches now: ${f.shops}`, `Place: ${f.place}`, `Phone: ${f.phone}`,
             f.email ? `Email: ${f.email}` : null, f.note ? `Note: ${f.note}` : null,
         ].filter((l) => l !== null).join('\n');
         setSent(text);
@@ -49,7 +53,7 @@ export default function Buy() {
                         <fieldset>
                             <legend className="ex-display text-2xl font-bold">1. Your plan</legend>
                             <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                                {plans.map((p) => <button key={p.id} type="button" aria-pressed={p.id === planId} onClick={() => change(setPlan)(p.id)} className={`rounded-xl border-2 p-4 text-left ${p.id === planId ? 'border-ex-accent' : 'border-ex-line hover:border-ex-ink'}`}><b className="block text-xl">{p.name}</b><span className="text-ex-muted">Up to {p.shops} shops</span></button>)}
+                                {plans.map((p) => <button key={p.id} type="button" aria-pressed={p.id === planId} onClick={() => change(setPlan)(p.id)} className={`rounded-xl border-2 p-4 text-left ${p.id === planId ? 'border-ex-accent' : 'border-ex-line hover:border-ex-ink'}`}><b className="block text-xl">{p.name}</b><span className="text-ex-muted">Up to {p.shops} branches</span></button>)}
                             </div>
                             <div role="group" aria-label="How you pay" className="mt-4 grid grid-cols-3 gap-1 rounded-xl border border-ex-line p-1">{billings.map((b) => <Choice key={b.id} on={b.id === billing} onClick={() => change(setBilling)(b.id)}>{b.label}</Choice>)}</div>
                             <label className="mt-5 flex cursor-pointer items-center gap-3 text-lg font-semibold"><input type="checkbox" checked={withCms} onChange={(e) => change(setCms)(e.target.checked)} className="h-6 w-6" style={{ accentColor: 'var(--ex-accent)' }} />Add a website and CMS</label>
@@ -59,13 +63,13 @@ export default function Buy() {
                             <div className="mt-4 grid gap-5 sm:grid-cols-2">
                                 <Field label="Your name"><input className="ex-field font-normal" name="name" autoComplete="name" required /></Field>
                                 <Field label="Business name"><input className="ex-field font-normal" name="business" autoComplete="organization" required /></Field>
-                                <Field label="Type of business"><select className="ex-field font-normal" name="trade" defaultValue={trades.find((t) => t.id === params.get('trade'))?.name || trades[0].name}>{trades.map((t) => <option key={t.id}>{t.name}</option>)}<option>Something else</option></select></Field>
-                                <Field label="Shops you have now"><input className="ex-field font-normal" name="shops" type="number" min="1" inputMode="numeric" required /></Field>
+                                <Field label="Type of business"><select className="ex-field font-normal" name="trade" defaultValue={kind}>{sectors.map((s) => <optgroup key={s.name} label={s.name}>{s.list.map((b) => <option key={b.id}>{b.name}</option>)}</optgroup>)}</select></Field>
+                                <Field label="Branches you have now"><input className="ex-field font-normal" name="shops" type="number" min="1" inputMode="numeric" required /></Field>
                                 <Field label="Phone or WhatsApp"><input className="ex-field font-normal" name="phone" type="tel" autoComplete="tel" required /></Field>
                                 <Field label="Town and country"><input className="ex-field font-normal" name="place" required /></Field>
                                 <Field label="Email" optional><input className="ex-field font-normal" name="email" type="email" autoComplete="email" /></Field>
                             </div>
-                            <div className="mt-5"><Field label="Anything we should know" optional><textarea className="ex-field font-normal" name="note" rows={3} placeholder="How do your shops order today?" /></Field></div>
+                            <div className="mt-5"><Field label="Anything we should know" optional><textarea className="ex-field font-normal" name="note" rows={3} placeholder="How do you run this today?" /></Field></div>
                         </fieldset>
                         <div>
                             <div className="flex flex-wrap gap-3"><button type="submit" value="whatsapp" className="ex-btn ex-btn--primary max-sm:w-full">Send on WhatsApp</button><button type="submit" value="email" className="ex-btn ex-btn--ghost max-sm:w-full">Send by email</button></div>
@@ -87,6 +91,7 @@ export default function Buy() {
                             <p className="ex-display text-5xl font-bold tabular-nums">{inr(sum.first)}</p>
                             <p className="mt-2 text-lg text-ex-muted">{sum.next ? `Then ${inr(sum.next)} ${sum.unit}` : 'Hosting is billed to you by the cloud provider'}</p>
                             <p className="mt-1 text-ex-muted">Taxes are extra where they apply.</p>
+                            {wanted.length ? <div className="mt-6 border-t border-ex-line pt-5"><h3 className="text-lg font-bold">Activities you chose</h3><p className="mt-1 text-ex-muted">{wanted.map((a) => a.name).join(', ')}</p>{wanted.some((a) => a.status === 'order' && a.id !== 'website') ? <p className="mt-3">The parts we build for you are not in this price. We send that price before you pay.</p> : null}</div> : null}
                             {payLink ? <a href={payLink} target="_blank" rel="noreferrer" className="ex-btn ex-btn--primary mt-6 w-full">Pay now</a> : null}
                         </div>
                     </aside>

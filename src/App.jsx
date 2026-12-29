@@ -9,8 +9,10 @@ import { lazyRoute } from './utils/lazyRoute';
 
 const MultiStoreLayout = lazyRoute(() => import('./layouts/MultiStoreLayout'));
 const MsHome = lazyRoute(() => import('./pages/multistore/Home'));
-const MsShopApp = lazyRoute(() => import('./pages/multistore/ShopApp'));
-const MsAdminApp = lazyRoute(() => import('./pages/multistore/AdminApp'));
+const MsPos = lazyRoute(() => import('./pages/multistore/Pos'));
+const MsActivities = lazyRoute(() => import('./pages/multistore/Activities'));
+const MsTeamApp = lazyRoute(() => import('./pages/multistore/TeamApp'));
+const MsManagerApp = lazyRoute(() => import('./pages/multistore/ManagerApp'));
 const MsFeatures = lazyRoute(() => import('./pages/multistore/Features'));
 const MsDemo = lazyRoute(() => import('./pages/multistore/Demo'));
 const MsBusinesses = lazyRoute(() => import('./pages/multistore/Businesses'));
@@ -112,8 +114,10 @@ function App() {
             {/* MultiStore: its own website inside Enitexa.Ai */}
             <Route path="/enitexa.ai/multistore" element={<MultiStoreLayout />}>
               <Route index element={<MsHome />} />
-              <Route path="shop-app" element={<MsShopApp />} />
-              <Route path="admin-app" element={<MsAdminApp />} />
+              <Route path="pos" element={<MsPos />} />
+              <Route path="activities" element={<MsActivities />} />
+              <Route path="team-app" element={<MsTeamApp />} />
+              <Route path="manager-app" element={<MsManagerApp />} />
               <Route path="features" element={<MsFeatures />} />
               <Route path="demo" element={<MsDemo />} />
               <Route path="businesses" element={<MsBusinesses />} />

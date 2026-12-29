@@ -1,7 +1,7 @@
 /** Prices for Enitexa MultiStore, in rupees before tax. Change them here; every page follows. */
 export const plans = [
-    { id: 'starter', name: 'Starter', shops: 3, text: 'For a main store with its first shops.', month: 2499, year: 24990, once: 119000, care: 23800 },
-    { id: 'growth', name: 'Growth', shops: 10, text: 'For a business opening new shops.', month: 4999, year: 49990, once: 199000, care: 39800 },
+    { id: 'starter', name: 'Starter', shops: 3, text: 'For a business with its first branches.', month: 2499, year: 24990, once: 119000, care: 23800 },
+    { id: 'growth', name: 'Growth', shops: 10, text: 'For a business opening new branches.', month: 4999, year: 49990, once: 199000, care: 39800 },
     { id: 'chain', name: 'Chain', shops: 25, text: 'For a chain with managers in every area.', month: 8999, year: 89990, once: 349000, care: 69800 },
 ];
 export const SETUP_MONTHLY = 9999;
@@ -26,7 +26,7 @@ export const waysToPay = [
     ['Your data', 'Yours. We send a copy', 'Yours. We send a copy', 'Already in your account'],
 ];
 
-export const inEveryPlan = ['Shop app and Admin app', 'Your name, logo and colours', 'Unlimited products and orders', 'Total to prepare, reports and profit', 'Order and invoice PDFs', 'Your own separate database', 'Training for your team', 'Help on WhatsApp and phone'];
+export const inEveryPlan = ['Team app and Manager app', 'Your name, logo and colours', 'Unlimited products and orders', 'Total to prepare, reports and profit', 'Order and invoice PDFs', 'Your own separate database', 'Training for your team', 'Help on WhatsApp and phone'];
 
 export const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 export const planFor = (shops) => plans.find((p) => shops <= p.shops) || null;
@@ -36,7 +36,7 @@ export function quote({ planId, billing, withCms }) {
     const plan = plans.find((p) => p.id === planId);
     if (!plan) return null;
     const unit = billings.find((b) => b.id === billing).unit;
-    const lines = [[`${plan.name}, up to ${plan.shops} shops`, plan[billing]]];
+    const lines = [[`${plan.name}, up to ${plan.shops} branches`, plan[billing]]];
     if (billing === 'month') lines.push(['Setup, paid once', SETUP_MONTHLY]);
     if (withCms) {
         lines.push(['Website and CMS', cms[billing]]);

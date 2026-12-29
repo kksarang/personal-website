@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, Minus } from 'lucide-react';
 import SectionTabs from '../../components/KkSystems/SectionTabs';
+import { Web } from '../../components/MultiStore/Devices';
 import PhoneRow from '../../components/MultiStore/PhoneRow';
 import { PageTop, Section } from '../../components/MultiStore/parts';
 import { Btn, Container, SectionHead } from '../../components/KkSystems/kit';
@@ -12,17 +13,17 @@ const Mark = ({ on }) => (on
     ? <Check className="mx-auto h-5 w-5 text-ex-accent-text" role="img" aria-label="Yes" />
     : <Minus className="mx-auto h-4 w-4 text-ex-faint" role="img" aria-label="No" />);
 
-export default function AdminApp() {
+export default function ManagerApp() {
     return (
         <>
-            <PageTop title="The Admin app: the whole business in your hand" text="Orders from every shop, what to prepare, products, prices, sales and profit. On your phone, wherever you are.">
+            <PageTop title="The Manager app, for running it all" text="Every branch, request, price and sale in one place. On your phone when you are out, on the web when you are at a desk." picture={<Web src="/assets/multistore/web-dashboard.webp" alt="Manager app on the web: today’s sales, orders, trend and best sellers" />}>
                 <Btn to={`${M}/demo`} arrow>Open it in the demo</Btn><Btn to={`${M}/pricing`} variant="ghost">See prices</Btn>
             </PageTop>
-            <div className="sticky top-[4.5rem] z-30 border-b border-ex-line bg-ex-bg"><Container><SectionTabs items={tabs} base={`${M}/admin-app`} label="Parts of the Admin app" className="border-b-0" /></Container></div>
+            <div className="sticky top-[4.5rem] z-30 border-b border-ex-line bg-ex-bg"><Container><SectionTabs items={tabs} base={`${M}/manager-app`} label="Parts of the Manager app" className="border-b-0" /></Container></div>
             {adminGroups.map((g, i) => (
                 <Section key={g.id} id={g.id} tint={i % 2 === 1}>
                     <SectionHead title={g.name} text={g.text} />
-                    <div className="mt-12"><PhoneRow app="Admin app" screens={g.screens} /></div>
+                    <div className="mt-12"><PhoneRow app="Manager app" screens={g.screens} /></div>
                 </Section>
             ))}
             <Section id="access">

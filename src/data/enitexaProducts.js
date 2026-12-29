@@ -14,15 +14,9 @@ export const statusNotes = {
 export const productDetails = {
     multistore: {
         short: 'MultiStore',
-        color: '#17212b',
-        madeFor: 'Any business that supplies its own shops',
-        runsOn: 'Android phones and tablets',
-        screens: [
-            ['Order and receive', 'shop-sale', 'admin-orders'],
-            ['Track and prepare', 'shop-order-preparing', 'admin-prepare'],
-            ['Shop home and dashboard', 'shop-home', 'admin-dashboard'],
-            ['Stock and profit', 'admin-inventory', 'admin-analytics'],
-        ].map(([label, ...names]) => ({ label, phones: names.map((n) => [`/assets/multistore/${n}.webp`, `${n.startsWith('shop') ? 'Shop' : 'Admin'} app screen: ${label.toLowerCase()}`]) })),
+        madeFor: 'Shops, food, services, clinics, schools, factories',
+        runsOn: 'Android, tablet and web. Windows POS to order',
+        flow: true,
     },
     cleanso: {
         short: 'Cleanso',
@@ -103,7 +97,7 @@ export const setupSteps = [
 ];
 
 export const productFaqs = [
-    { q: 'Can I start using one of these today?', a: 'Yes. Enitexa MultiStore, our Shop app and Admin app, can be set up for your business now, and InfoparkDaily is live. The bakery system, ERP, SaaS console and assistant are demos with sample data, and Cleanso is in development. Each one shows how the system works; we then set up a version for your business.' },
+    { q: 'Can I start using one of these today?', a: 'Yes. Enitexa MultiStore, our platform with a Team app and a Manager app, can be set up for your business now, and InfoparkDaily is live. The bakery system, ERP, SaaS console and assistant are demos with sample data, and Cleanso is in development. Each one shows how the system works; we then set up a version for your business.' },
     { q: 'Can you change a product to suit my business?', a: 'Yes. Your logo, prices, branches, staff roles, bill format, languages and reports can all change. We list every change in the plan before work starts.' },
     { q: 'How much does it cost?', a: 'MultiStore and Cleanso have prices on their own pages. For the others, the price depends on the features and the number of apps you need. Tell us what you want and we will send a costed plan.' },
     { q: 'What is the difference between a product and a build to order?', a: 'A product already has working screens you can open. A build to order starts from a scope we know well, but the software is made for you.' },

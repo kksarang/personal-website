@@ -7,7 +7,7 @@ const CARE = [
     ['Where your data lives', 'In a separate database for your business. No other customer shares it.'],
     ['Updates', 'We send new versions of both apps. You install them from a link, or from Google Play if you chose that.'],
     ['Help', 'Message or call us on WhatsApp. The person who set up your system answers.'],
-    ['A new shop', 'Add it from the Admin app in one form. If you pass your plan’s limit, you move to the next plan.'],
+    ['A new shop', 'Add it from the Manager app in one form. If you pass your plan’s limit, you move to the next plan.'],
     ['Changes later', 'Ask for a new report, a new step or another language. We tell you the price before we start.'],
     ['If you stop', 'Tell us before the period ends. We send you a copy of your data and close the logins.'],
 ];

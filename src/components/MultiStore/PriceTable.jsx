@@ -37,19 +37,19 @@ const PriceTable = ({ calculator = false }) => {
                                 {billing === 'year' ? `Same as ${inr(Math.round(p.year / 12))} a month. Setup included` : null}
                                 {billing === 'once' ? `Care after the first year: ${inr(p.care)} a year, optional` : null}
                             </p>
-                            <p className="mt-4 border-t border-ex-line pt-4 text-xl font-bold">Up to {p.shops} shops</p>
+                            <p className="mt-4 border-t border-ex-line pt-4 text-xl font-bold">Up to {p.shops} branches</p>
                             <Btn to={orderLink(p.id, billing, withCms)} variant={mine || !calculator ? 'primary' : 'ghost'} className="mt-6 w-full">{`Order ${p.name}`}</Btn>
                         </article>
                     );
                 })}
             </div>
-            <p className="mt-5 text-ex-muted">Taxes are extra where they apply. More than 25 shops? <a className="ex-link" href="https://wa.me/919995254290" target="_blank" rel="noreferrer">Ask for a price</a></p>
+            <p className="mt-5 text-ex-muted">Taxes are extra where they apply. More than 25 branches? <a className="ex-link" href="https://wa.me/919995254290" target="_blank" rel="noreferrer">Ask for a price</a></p>
 
             {calculator ? (
                 <div className="ms-dark mt-12 grid gap-10 rounded-2xl p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
                     <div>
                         <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight">Work out your price</h2>
-                        <label htmlFor="shops" className="mt-8 flex items-baseline justify-between gap-4 text-lg font-semibold">Number of shops <span className="ex-display text-4xl text-ex-accent-text">{shops > 25 ? '25+' : shops}</span></label>
+                        <label htmlFor="shops" className="mt-8 flex items-baseline justify-between gap-4 text-lg font-semibold">Number of branches <span className="ex-display text-4xl text-ex-accent-text">{shops > 25 ? '25+' : shops}</span></label>
                         <input id="shops" type="range" min="1" max="26" value={shops} onChange={(e) => setShops(Number(e.target.value))} className="mt-3 h-11 w-full" style={{ accentColor: 'var(--ex-accent)' }} />
                         <label className="mt-6 flex cursor-pointer items-start gap-4 border-t border-ex-line pt-6">
                             <input type="checkbox" checked={withCms} onChange={(e) => setWithCms(e.target.checked)} className="mt-1 h-6 w-6 shrink-0" style={{ accentColor: 'var(--ex-accent)' }} />
@@ -66,7 +66,7 @@ const PriceTable = ({ calculator = false }) => {
                                 <Btn to={orderLink(sum.plan.id, billing, withCms)} arrow className="mt-7 self-start">Continue with this</Btn>
                             </>
                         ) : (
-                            <><p className="text-2xl font-bold">More than 25 shops</p><p className="mt-2 text-lg text-ex-muted">We plan this with you, because training and data grow with the number of shops.</p><a className="ex-btn ex-btn--primary mt-7 self-start" href="https://wa.me/919995254290" target="_blank" rel="noreferrer">Talk to us on WhatsApp</a></>
+                            <><p className="text-2xl font-bold">More than 25 branches</p><p className="mt-2 text-lg text-ex-muted">We plan this with you, because training and data grow with the number of branches.</p><a className="ex-btn ex-btn--primary mt-7 self-start" href="https://wa.me/919995254290" target="_blank" rel="noreferrer">Talk to us on WhatsApp</a></>
                         )}
                     </div>
                 </div>

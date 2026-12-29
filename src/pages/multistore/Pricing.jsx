@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import PriceTable from '../../components/MultiStore/PriceTable';
 import { Faqs, PageTop, Section } from '../../components/MultiStore/parts';
 import { Btn, CheckList, SectionHead } from '../../components/KkSystems/kit';
@@ -10,8 +11,8 @@ const STEPS = [['Send the order form', 'Tell us the plan, your business and how 
 export default function Pricing() {
     return (
         <>
-            <PageTop title="Pay monthly, yearly or once" text="The same two apps in every plan. The price depends on the number of shops, not on how many orders you take." />
-            <Section tint><PriceTable calculator /></Section>
+            <PageTop title="Pay monthly, yearly or once" text="The same two apps in every plan. The price depends on the number of branches, not on how many orders you take." />
+            <Section tint><PriceTable calculator /><p className="mt-8 max-w-3xl text-lg text-ex-muted"><b className="text-ex-ink">POS for a tablet or Windows</b> is priced in your written plan, because it depends on the number of counters, the printer and the tax setup. <Link to={`${M}/pos`} className="ex-link">See the POS</Link></p></Section>
             <Section>
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="min-w-0 lg:col-span-8">

@@ -23,7 +23,7 @@ export const enitexaSeo = {
   '/enitexa.ai/products': {
     title: 'Business Software: MultiStore, Laundry, ERP | Enitexa.Ai',
     description:
-      'MultiStore for businesses with several shops, Cleanso laundry software, a bakery system and ERP. Try the demos, or ask for POS, clinic, school and CRM software.',
+      'MultiStore to manage any business, Cleanso laundry software, a bakery system and ERP. Try the demos, or ask for POS, clinic, school and CRM software.',
   },
   '/enitexa.ai/work': {
     title: 'Portfolio: Apps, Websites and Platforms | Enitexa.Ai',
@@ -57,19 +57,29 @@ export const enitexaSeo = {
       'Free tutorials in HTML, JavaScript, React, Python, Java, SQL and more, with in-depth guides, interview questions and career roadmaps.',
   },
   '/enitexa.ai/multistore': {
-    title: 'Multi-Store Management Software India | Enitexa MultiStore',
+    title: 'Business Management Platform, Two Apps | Enitexa MultiStore',
     description:
-      'Multi-store management software with two apps: shops send orders, and you manage products, prices and sales. Try the live demo and see prices.',
+      'A SaaS platform to manage any business: a Team app and a Manager app for orders, stock, staff, approvals and sales, on phone, tablet and web.',
   },
-  '/enitexa.ai/multistore/shop-app': {
-    title: 'Shop Ordering App for Branches | Enitexa MultiStore',
+  '/enitexa.ai/multistore/pos': {
+    title: 'POS Software for Tablet and Windows, Any Business | MultiStore',
     description:
-      'The Shop app lets every branch order from the main store in a few taps, even offline. No prices shown, and the order can be tracked to the end.',
+      'POS billing for shops, restaurants, salons, garages, laundries and hotels, on a tablet or Windows. Make a test bill in your browser. Built for you.',
   },
-  '/enitexa.ai/multistore/admin-app': {
-    title: 'Multi-Branch Admin App for Owners | Enitexa MultiStore',
+  '/enitexa.ai/multistore/activities': {
+    title: 'Plan Your Business Management System | Enitexa MultiStore',
     description:
-      'See orders from every shop, the total to prepare, products, prices, sales and profit margin in one Android app made for the owner.',
+      'Choose your business and the activities you need: orders, stock, delivery, staff, bookings, job visits, payments and more. See what is ready now.',
+  },
+  '/enitexa.ai/multistore/team-app': {
+    title: 'Team App for Branches and Staff | Enitexa MultiStore',
+    description:
+      'The Team app lets staff in every branch send orders and follow the work in a few taps, on a phone or tablet, even offline. No prices are shown.',
+  },
+  '/enitexa.ai/multistore/manager-app': {
+    title: 'Manager App for Multi-Branch Owners | Enitexa MultiStore',
+    description:
+      'See every branch, order, price, sale and profit margin in one Manager app. Use it on your phone, on a tablet or on the web.',
   },
   '/enitexa.ai/multistore/features': {
     title: 'Multi-Store Software Features, Full List | MultiStore',
@@ -79,17 +89,17 @@ export const enitexaSeo = {
   '/enitexa.ai/multistore/demo': {
     title: 'Multi-Store Software Live Demo in Your Browser | MultiStore',
     description:
-      'Use both apps in your browser. Send an order from the Shop app and watch it arrive in the Admin app. Sample data, and no sign-up.',
+      'Use both apps in your browser. Send an order from the Team app and watch it arrive in the Manager app. Sample data, and no sign-up.',
   },
   '/enitexa.ai/multistore/businesses': {
-    title: 'Branch Ordering for Bakery, Grocery, Kitchens | MultiStore',
+    title: 'Software for Shops, Kitchens, Clinics, Sites | MultiStore',
     description:
-      'How bakeries, supermarkets, central kitchens, wholesalers, textile and medical shops use MultiStore, with sample orders for each trade.',
+      'How shops, kitchens, service teams, clinics, schools and sites can run on MultiStore, with examples of what each side sends and sees.',
   },
   '/enitexa.ai/multistore/pricing': {
     title: 'Multi-Store Management Software Price | Enitexa MultiStore',
     description:
-      'MultiStore prices: monthly, yearly or a one-time licence for up to 3, 10 or 25 shops. Work out your total, with or without a website.',
+      'MultiStore prices: monthly, yearly or a one-time licence for up to 3, 10 or 25 branches. Work out your total, with or without a website.',
   },
   '/enitexa.ai/multistore/start': {
     title: 'How to Start with MultiStore: Setup Plan | Enitexa.Ai',
