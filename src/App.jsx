@@ -32,6 +32,7 @@ const EnitexaAI = lazyRoute(() => import('./pages/kksystems/EnitexaAI'));
 const EnitexaSaaS = lazyRoute(() => import('./pages/kksystems/EnitexaSaaS'));
 const EnitexaSaaSDemo = lazyRoute(() => import('./pages/kksystems/EnitexaSaaSDemo'));
 const CleansoLaundry = lazyRoute(() => import('./pages/kksystems/solutions/CleansoLaundry'));
+const SaaSDevelopment = lazyRoute(() => import('./pages/kksystems/SaaSDevelopment'));
 const ServiceDetail = lazyRoute(() => import('./components/KkSystems/ServiceDetail'));
 const ExpenserLanding = lazyRoute(() => import('./pages/ExpenserLanding'));
 
@@ -101,6 +102,7 @@ function App() {
             <Route path="/enitexa.ai" element={<KksystemsLayout />}>
               <Route index element={<KksystemsHome />} />
               <Route path="services" element={<KksystemsServices />} />
+              <Route path="services/saas-product-development" element={<SaaSDevelopment />} />
               <Route path="services/:slug" element={<ServiceDetail />} />
               <Route path="products" element={<KksystemsProducts />} />
               <Route path="products/bakery" element={<BakeryDemo />} />

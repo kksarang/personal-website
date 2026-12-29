@@ -25,7 +25,7 @@ import {
     Users,
     Workflow,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
     Area,
     AreaChart,
@@ -1367,7 +1367,9 @@ const DEMO_SHELLS = {
 
 export default function EnitexaSaaSDemo() {
     const navigate = useNavigate();
-    const [active, setActive] = useState(0);
+    const [params, setParams] = useSearchParams();
+    const active = Math.max(0, VARIANTS.findIndex((item) => item.id === params.get('view')));
+    const setActive = (i) => setParams({ view: VARIANTS[i].id }, { replace: true, preventScrollReset: true });
     const [previewMode, setPreviewMode] = useState('compact');
     const v = VARIANTS[active];
     const DemoPanel = DEMO_SHELLS[v.id];
@@ -1398,13 +1400,10 @@ export default function EnitexaSaaSDemo() {
                 <header className="max-w-3xl">
                     <p className="pf-mono text-[10px] uppercase tracking-[0.32em] text-indigo-300/85">Interactive product gallery</p>
                     <h1 className="enitexa-display mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl lg:leading-[1.05]">
-                        Real SaaS console variants — rendered in-browser
+                        Try a SaaS admin console, thirteen screens
                     </h1>
                     <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
-                        <strong className="font-semibold text-slate-300">Thirteen</strong> situational shells—each framed like a real product surface: left app
-                        chrome, URL context, and denser widgets (charts, manifests, SLA lanes, pager trees). Rotate through procurement, audits, incidents,
-                        allocation math, budgets, and peer benchmarks—not just three panels on repeat. Use{' '}
-                        <strong className="font-medium text-slate-300">Deep dive</strong> for a taller viewport plus IA notes for every demo.
+                        Pick a screen to see how a subscription product is run day to day: operations, finance, security, audits, budgets and more. All names and numbers are samples. Choose <strong className="font-medium text-slate-300">Deep dive</strong> for notes on each screen, or read <Link to="/enitexa.ai/services/saas-product-development" className="ex-link">how we build SaaS products</Link>.
                     </p>
                 </header>
 

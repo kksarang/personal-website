@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { enitexaSeo } from '../data/enitexaSeo';
+import { canonicalUrl, enitexaSeo, structuredData } from '../data/enitexaSeo';
 
 const DEFAULTS = {
   title: 'Sarang Rajan | Portfolio',
@@ -49,8 +49,8 @@ export default function SeoManager() {
 
     const title = page.title;
     const description = page.description;
-    const url = `https://sarangrajan.in${normalized === '/' ? '/' : normalized}`;
     const isEnitexa = normalized.startsWith('/enitexa.ai');
+    const url = canonicalUrl(normalized);
     const image = isEnitexa ? ENITEXA_OG_IMAGE : DEFAULTS.image;
 
     document.title = title;
@@ -66,6 +66,24 @@ export default function SeoManager() {
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', image);
     upsertLink('canonical', url);
+
+    // Demo screens and unknown addresses stay out of search results.
+    const hidden = page.noindex || (isEnitexa && !enitexaSeo[normalized]);
+    upsertMeta('name', 'robots', hidden ? 'noindex, follow' : 'index, follow');
+
+    const data = structuredData(normalized);
+    let script = document.getElementById('page-structured-data');
+    if (!data) {
+      script?.remove();
+      return;
+    }
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'page-structured-data';
+      script.type = 'application/ld+json';
+      document.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(data);
   }, [pathname]);
 
   return null;

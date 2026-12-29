@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 
 const EMAIL = 'info.enitexa@gmail.com';
-const PROJECT_TYPES = ['Mobile app', 'Web platform', 'ERP or operations system', 'Design or branding', 'Marketing', 'Something else'];
+const PROJECT_TYPES = ['Mobile app', 'Web platform', 'SaaS product', 'ERP or operations system', 'Design or branding', 'Marketing', 'Something else'];
 
 const Field = ({ label, optional = false, children }) => (
     <label className="block font-semibold">

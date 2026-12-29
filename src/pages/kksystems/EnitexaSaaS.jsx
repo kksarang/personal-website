@@ -1,10 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { 
-    animate,
     AnimatePresence,
     motion as Motion,
-    useInView,
-    useReducedMotion,
 } from 'framer-motion';
 import { 
     ArrowRight,
@@ -89,42 +86,6 @@ const tooltipStyles = {
     },
 };
 
-function MetricTicker({ label, suffix = '', decimals = 0, endValue, duration = 1.75 }) {
-    const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: '-40px' });
-    const prefersReducedMotion = useReducedMotion();
-    const [display, setDisplay] = useState(0);
-
-    useEffect(() => {
-        if (!inView) return undefined;
-        if (prefersReducedMotion) {
-            setDisplay(endValue);
-            return undefined;
-        }
-        const ctrl = animate(0, endValue, {
-            duration,
-            ease: [0.22, 1, 0.36, 1],
-            onUpdate: (latest) => setDisplay(latest),
-        });
-        return () => ctrl.stop();
-    }, [inView, endValue, duration, prefersReducedMotion]);
-
-    const formatted =
-        decimals > 0
-            ? display.toFixed(decimals)
-            : Math.round(display).toLocaleString('en-US');
-
-  return (
-        <div ref={ref} className="text-center sm:text-left">
-            <p className="enitexa-display text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
-                {formatted}
-                {suffix}
-            </p>
-            <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{label}</p>
-        </div>
-    );
-}
-
 function SpotlightHero({ navigate }) {
     const wrapRef = useRef(null);
     const [glow, setGlow] = useState({ x: 50, y: 40 });
@@ -135,7 +96,7 @@ function SpotlightHero({ navigate }) {
         setGlow({ x: e.clientX - r.left, y: e.clientY - r.top });
     }, []);
 
-    const trustBadges = ['SOC2 Ready', 'Enterprise Grade', 'Role-Based Access', 'Realtime Analytics'];
+    const trustBadges = ['Demo with sample data', 'Role-based access', 'Live charts'];
 
     return (
         <section
@@ -374,7 +335,7 @@ const bentoModules = [
     },
     {
         title: 'Audit Trails',
-        desc: 'Immutable event history for SOC2 narratives — exports your auditors actually accept.',
+        desc: 'A history of every change, with exports for your auditors.',
         icon: FileText,
         span: 'md:col-span-2',
         tone: 'from-slate-400/10 via-transparent',
@@ -426,7 +387,7 @@ const workflowSteps = [
     { title: 'License tracked', detail: 'Real seat telemetry across vendors' },
     { title: 'Usage monitored', detail: 'Dormancy + overlap surfaced weekly' },
     { title: 'Renewal optimized', detail: 'Benchmarks & negotiation dossier prefilled' },
-    { title: 'Audit-ready logs', detail: 'SOC2-ready export on demand' },
+    { title: 'Audit-ready logs', detail: 'Export the full history on demand' },
 ];
 
 const showcaseTabs = [
@@ -472,30 +433,6 @@ const devProcess = [
     { phase: 'QA & security', detail: 'Threat modeling hooks, penetration-ready defaults.' },
     { phase: 'Cloud deploy', detail: 'CI/CD, blue-green, observability dashboards live.' },
     { phase: 'Scale & observe', detail: 'SLOs on ingestion pipelines, anomaly alerts, ROI reviews.' },
-];
-
-const testimonials = [
-    {
-        quote:
-            'We stopped flying blind through renewals. Enitexa.Ai shipped an operations console that reconciled procurement’s contracts with engineering’s reality — CFO finally trusts the SaaS runway.',
-        name: 'Elena Matsuda',
-        role: 'COO · Series C Fintech',
-        metrics: [{ k: 'Renewal leakage', v: '-28%' }, { k: 'Cycle time', v: '-41%' }],
-    },
-    {
-        quote:
-            'Shadow IT cratered once workflows hit HRIS lifecycle events. Provision + revoke automation alone paid for phase one.',
-        name: 'Marcus Iyer',
-        role: 'Head of IT · Global Logistics',
-        metrics: [{ k: 'Unauthorized apps', v: '-62%' }, { k: 'IT tickets', v: '-3.8k/qtr' }],
-    },
-    {
-        quote:
-            'Audit prep went from frantic spreadsheets to streamed evidence packets. SOC2 reviewers asked fewer follow-ups than ever.',
-        name: 'Priya Nalawade',
-        role: 'VP Security · Health Data Platform',
-        metrics: [{ k: 'Prep hours', v: '-120 hrs' }, { k: 'Control gaps closed', v: '+14' }],
-    },
 ];
 
 export default function EnitexaSaaS() {
@@ -585,33 +522,6 @@ export default function EnitexaSaaS() {
         >
             <div className="enitexa-saas-page space-y-10 pb-28 md:space-y-14 lg:space-y-16">
                 <SpotlightHero navigate={navigate} />
-
-                <section className="rounded-2xl border border-white/[0.06] bg-white/[0.02] px-5 py-3 md:px-8 md:py-4">
-                    <p className="text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-                        Operational design partners benchmark against
-                    </p>
-                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-                        {['Vertex Systems', 'Aurora Bank', 'Kite Logistics', 'Nimbus Health', 'Helio Retail', 'Cadenza SaaS'].map((name) => (
-                            <span key={name} className="enitexa-display text-sm font-semibold tracking-tight text-slate-600 [text-shadow:0_0_40px_rgba(148,163,184,0.15)] md:text-[0.9375rem]">
-                                {name}
-                            </span>
-                        ))}
-                    </div>
-                </section>
-
-                {/* Floating metrics strip — scroll-mt clears fixed nav when jumping to anchors */}
-                <section
-                    id="saas-metrics"
-                    className="relative scroll-mt-32 overflow-hidden rounded-2xl border border-white/[0.1] bg-gradient-to-r from-[#101a33]/95 via-[#0d1629] to-[#101726] px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] md:scroll-mt-36 md:px-10 md:py-6"
-                >
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(ellipse_at_right,rgba(99,102,241,0.12),transparent_60%)]" />
-                    <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                        <MetricTicker label="SaaS spend monitored" suffix="M" decimals={2} endValue={2.4} duration={2} />
-                        <MetricTicker label="Active renewals in pipeline" endValue={340} duration={2.1} />
-                        <MetricTicker label="Platform uptime SLA" suffix="%" decimals={2} endValue={99.98} duration={1.9} />
-                        <MetricTicker label="License optimization rate" suffix="%" endValue={74} duration={2} />
-                    </div>
-                </section>
 
                 {/* Problem storyline */}
                 <section className="relative scroll-mt-32 md:scroll-mt-36">
@@ -833,7 +743,7 @@ export default function EnitexaSaaS() {
                                     {m.tall ? (
                                         <div className="mt-4 grid grid-cols-2 gap-2 text-[11px] text-slate-400">
                                             <div className="rounded-lg border border-white/[0.06] bg-black/25 p-2">
-                                                SOC2 exporter
+                                                Audit export
                                                 <div className="mt-2 h-14 rounded bg-gradient-to-br from-emerald-500/10 to-transparent" />
                                             </div>
                                             <div className="rounded-lg border border-white/[0.06] bg-black/25 p-2">
@@ -1018,48 +928,11 @@ export default function EnitexaSaaS() {
                     </div>
                 </section>
 
-                {/* Testimonials */}
-                <section>
-                    <p className="pf-mono text-[10px] uppercase tracking-[0.32em] text-emerald-300/85">Proof, not fluff</p>
-                    <h2 className="pf-display mt-3 text-[clamp(1.7rem,3.2vw,2.5rem)] font-bold text-white">
-                        Operational leaders on measurable deltas
-                                    </h2>
-                    <div className="mt-10 grid gap-5 lg:grid-cols-3">
-                        {testimonials.map((tm) => (
-                            <Motion.blockquote
-                                key={tm.name}
-                                initial={{ opacity: 0, y: 14 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                whileHover={{ y: -6 }}
-                                className="flex h-full flex-col rounded-[1.35rem] border border-white/[0.09] bg-gradient-to-b from-[#111a2f] via-[#0e1528] to-[#0b101d] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-shadow hover:shadow-[0_28px_80px_-48px_rgba(99,102,241,0.55)]"
-                            >
-                                <p className="text-sm leading-relaxed text-slate-200">&ldquo;{tm.quote}&rdquo;</p>
-                                <div className="mt-6 flex flex-wrap gap-3">
-                                    {tm.metrics.map((m) => (
-                                        <span
-                                            key={m.k}
-                                            className="inline-flex flex-col rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2"
-                                        >
-                                            <span className="enitexa-display text-lg font-semibold tracking-tight text-white">{m.v}</span>
-                                            <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">{m.k}</span>
-                                        </span>
-                                    ))}
-        </div>
-                                <footer className="mt-auto border-t border-white/[0.06] pt-5">
-                                    <p className="text-sm font-semibold text-white">{tm.name}</p>
-                                    <p className="text-xs text-indigo-200/85">{tm.role}</p>
-                                </footer>
-                            </Motion.blockquote>
-                        ))}
-      </div>
-                </section>
-
                 {/* Pricing */}
                 <section className="rounded-3xl border border-white/[0.1] bg-[#0c1325] px-6 py-10 md:px-10">
                     <div className="flex flex-wrap items-start justify-between gap-6">
                         <div>
-                            <p className="pf-mono text-[10px] uppercase tracking-[0.32em] text-indigo-300/85">Interactive pricing sketch</p>
+                            <p className="pf-mono text-[10px] uppercase tracking-[0.32em] text-indigo-300/85">Sample pricing, not a live offer</p>
                             <h2 className="pf-display mt-3 text-[clamp(1.7rem,3.2vw,2.5rem)] font-bold text-white">
                                 Scale teams, not spreadsheets
                                             </h2>
@@ -1119,7 +992,7 @@ export default function EnitexaSaaS() {
                                 >
                                     {tier.highlight ? (
                                         <span className="absolute -top-3 right-6 rounded-full border border-emerald-400/40 bg-emerald-400/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-200">
-                                                Most booked
+                                                Example
                                             </span>
                                         ) : null}
                                     <h3 className="enitexa-display text-xl font-semibold text-white">{tier.name}</h3>
@@ -1176,7 +1049,7 @@ export default function EnitexaSaaS() {
                         Build operational clarity across your SaaS ecosystem
                     </h2>
                     <p className="relative z-10 mx-auto mt-5 max-w-2xl text-base text-indigo-100/90 md:text-lg">
-                        Book a calibrated walkthrough tailored to procurement season, SOC2 timelines, or board-driven efficiency mandates.
+                        This console is a demo. Tell us what your team needs to manage and we will plan a product around it.
                                             </p>
                     <button
                         type="button"

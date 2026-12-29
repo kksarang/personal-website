@@ -49,30 +49,6 @@ export default function LearningDetails() {
     useEffect(() => {
         if (!seo || isMobileExperience) return undefined;
 
-        if (seo.title) {
-            document.title = seo.title;
-        }
-
-        if (seo.description) {
-            let metaDescription = document.querySelector('meta[name="description"]');
-            if (!metaDescription) {
-                metaDescription = document.createElement('meta');
-                metaDescription.setAttribute('name', 'description');
-                document.head.appendChild(metaDescription);
-            }
-            metaDescription.setAttribute('content', seo.description);
-        }
-
-        if (seo.keywords?.length) {
-            let keywordsMeta = document.querySelector('meta[name="keywords"]');
-            if (!keywordsMeta) {
-                keywordsMeta = document.createElement('meta');
-                keywordsMeta.setAttribute('name', 'keywords');
-                document.head.appendChild(keywordsMeta);
-            }
-            keywordsMeta.setAttribute('content', seo.keywords.join(', '));
-        }
-
         const schemaId = `learning-faq-schema-${id}`;
         if (faqForSchema.length) {
             const faqSchema = {
@@ -1011,19 +987,6 @@ function MobileLearningExperience({ navigate }) {
     }, [testimonials.length]);
 
     useEffect(() => {
-        if (mobileLearningExperienceData.seo?.title) {
-            document.title = mobileLearningExperienceData.seo.title;
-        }
-        if (mobileLearningExperienceData.seo?.description) {
-            let metaDescription = document.querySelector('meta[name="description"]');
-            if (!metaDescription) {
-                metaDescription = document.createElement('meta');
-                metaDescription.setAttribute('name', 'description');
-                document.head.appendChild(metaDescription);
-            }
-            metaDescription.setAttribute('content', mobileLearningExperienceData.seo.description);
-        }
-
         const faqSchema = {
             "@context": "https://schema.org",
             "@type": "FAQPage",

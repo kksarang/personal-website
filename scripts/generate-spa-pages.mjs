@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { enitexaSeo } from '../src/data/enitexaSeo.js';
+import { canonicalUrl, enitexaSeo, pageUrl, structuredData } from '../src/data/enitexaSeo.js';
 
 /**
  * GitHub Pages returns HTTP 404 for client-side routes (even with 404.html fallback).
@@ -15,7 +15,6 @@ const indexHtml = join(dist, 'index.html');
 
 const routes = [
   ...Object.keys(enitexaSeo).map((path) => path.slice(1)),
-  'enitexa.ai/work/cleanso',
   'work',
   'learning',
   'learning/materials',
@@ -29,7 +28,7 @@ const setTag = (html, pattern, value) => html.replace(pattern, (_, before, after
 function pageHtml(html, route) {
   const seo = enitexaSeo[`/${route}`];
   if (!seo) return html;
-  const url = `https://sarangrajan.in/${route}/`;
+  const url = canonicalUrl(`/${route}`);
   let out = setTag(html, /(<title>)[\s\S]*?(<\/title>)/, seo.title);
   for (const [name, value] of [
     ['name="description"', seo.description],
@@ -41,7 +40,16 @@ function pageHtml(html, route) {
   ]) {
     out = setTag(out, new RegExp(`(<meta\\s+${name}\\s+content=")[^"]*(")`), value);
   }
-  return setTag(out, /(<link\s+rel="canonical"\s+href=")[^"]*(")/, url);
+  out = setTag(out, /(<link\s+rel="canonical"\s+href=")[^"]*(")/, url);
+  out = setTag(out, /(<meta\s+property="og:site_name"\s+content=")[^"]*(")/, 'Enitexa.Ai');
+  out = setTag(out, /(<meta\s+property="og:image"\s+content=")[^"]*(")/, 'https://sarangrajan.in/assets/enitexa-logo-dark-bg.jpg');
+
+  const data = structuredData(`/${route}`);
+  const head = [
+    `<meta name="robots" content="${seo.noindex ? 'noindex' : 'index'}, follow" />`,
+    data ? `<script id="page-structured-data" type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : '',
+  ].join('\n    ');
+  return out.replace('</head>', () => `${head}\n  </head>`);
 }
 
 if (!existsSync(indexHtml)) {
@@ -57,5 +65,11 @@ for (const route of routes) {
   writeFileSync(join(dir, 'index.html'), pageHtml(index, route));
   console.log(`spa page: /${route}/`);
 }
+
+/** The sitemap lists the same pages, so the two can never disagree. */
+const listed = Object.entries(enitexaSeo).filter(([, page]) => !page.noindex && !page.canonical).map(([path]) => pageUrl(path));
+const urls = ['https://sarangrajan.in/', ...listed].map((loc) => `  <url>\n    <loc>${loc}</loc>\n  </url>`);
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+console.log(`sitemap.xml: ${urls.length} pages`);
 
 console.log(`Created ${routes.length} SPA route pages for GitHub Pages (HTTP 200).`);
