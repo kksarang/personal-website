@@ -6,10 +6,10 @@ export const M = '/enitexa.ai/multistore';
 const shot = (name) => `/assets/multistore/${name}.webp`;
 
 export const flow = [
-    { title: 'Choose', shop: 'Staff pick what they need. They never see your prices.', admin: 'You see sales and what is waiting from every branch.', adminShot: shot('admin-dashboard'), team: shot('flow-team-1'), manager: shot('web-dashboard') },
-    { title: 'Send', shop: 'The order is sent with a number and a time.', admin: 'It arrives at once with an alert, under the branch that sent it.', adminShot: shot('admin-orders'), team: shot('flow-team-2'), manager: shot('flow-manager-2') },
-    { title: 'Prepare', shop: 'The branch sees that work has started. Nobody has to call.', admin: 'Start the order, print the PDF and add every order into one work list.', adminShot: shot('admin-prepare'), team: shot('flow-team-3'), manager: shot('flow-manager-3') },
-    { title: 'Done', shop: 'The order turns green. Order again in one tap.', admin: 'Complete it and share the invoice. The sale is in your reports.', adminShot: shot('admin-order-completed'), team: shot('flow-team-4'), manager: shot('flow-manager-4') },
+    { title: 'Choose', shop: 'Staff pick what they need. They never see your prices.', team: shot('flow-team-1') },
+    { title: 'Send', shop: 'The order is sent with a number and a time.', team: shot('flow-team-2') },
+    { title: 'Prepare', shop: 'The branch sees that work has started. Nobody has to call.', team: shot('flow-team-3') },
+    { title: 'Done', shop: 'The order turns green. Order again in one tap.', team: shot('flow-team-4') },
 ];
 
 export const changes = [

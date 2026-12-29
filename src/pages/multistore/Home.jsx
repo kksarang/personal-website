@@ -58,7 +58,6 @@ export default function Home() {
             </Section>
 
             <Section>
-                <Section>
                 <SectionHead title="What would you do with the time?" text="Calls, paper and adding up take hours. Put in your own numbers." action={<Link to={`${M}/growth`} className="ex-link">How to grow with it</Link>} />
                 <div className="mt-10"><TimeSaved /></div>
             </Section>
@@ -75,6 +74,7 @@ export default function Home() {
                 <SectionHead title="For almost any kind of business" text="Open one to see what each side does and which activities fit." action={<Link to={`${M}/businesses`} className="ex-link">Search all businesses</Link>} />
                 <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {sectors.filter((g) => g.name !== 'Other').map((g) => <section key={g.name} className="ms-card p-6"><h3 className="text-xl font-bold">{g.name}</h3><ul className="mt-2">{g.list.map((b) => <li key={b.id}><Link to={`${M}/activities?for=${b.id}#plan`} className="flex min-h-11 items-center text-lg text-ex-muted hover:text-ex-accent-text">{b.name}</Link></li>)}</ul></section>)}
+                    <section className="flex flex-col rounded-[1.25rem] bg-ex-accent p-6 text-ex-on-accent"><h3 className="text-2xl font-bold leading-tight" style={{ color: "inherit" }}>Yours is not here?</h3><p className="mt-3 text-lg">If people do the work and someone manages it, we can plan it.</p><Link to={`${M}/order`} className="mt-auto pt-6 text-lg font-bold underline underline-offset-4">Tell us what you do</Link></section>
                 </div>
             </Section>
 

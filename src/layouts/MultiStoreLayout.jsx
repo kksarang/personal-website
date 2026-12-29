@@ -71,18 +71,19 @@ const Header = () => {
 
 const NEXT = [['demo', 'Use the live demo', 'Four apps, one order. No sign-up.'], ['order', 'Order MultiStore', 'Choose a plan and send it to us.']];
 
-const Footer = ({ cta }) => (
-    <footer>
-        {cta ? (
-            <div className="ms-ground pb-20 sm:pb-28">
-                <Container>
-                    <div className="ms-card grid gap-10 p-6 sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-                        <h2 className="text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02]">Start with one branch. Add the rest when you are ready.</h2>
-                        <ul>{NEXT.map(([path, title, text]) => <li key={path} className="border-b border-ex-line last:border-0"><Link to={`${M}/${path}`} className="group flex items-center gap-5 py-6"><span className="flex-1"><b className="ex-display block text-2xl group-hover:text-ex-accent-text sm:text-3xl">{title}</b><span className="text-lg text-ex-muted">{text}</span></span><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ex-faint group-hover:border-ex-accent group-hover:bg-ex-accent group-hover:text-ex-on-accent"><ArrowRight className="h-5 w-5" aria-hidden="true" /></span></Link></li>)}</ul>
-                    </div>
-                </Container>
+const NextStep = () => (
+    <div className="pb-20 pt-6 sm:pb-28">
+        <Container>
+            <div className="ms-card grid gap-10 p-6 sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+                <h2 className="text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02]">Start with one branch. Add the rest when you are ready.</h2>
+                <ul>{NEXT.map(([path, title, text]) => <li key={path} className="border-b border-ex-line last:border-0"><Link to={`${M}/${path}`} className="group flex items-center gap-5 py-6"><span className="flex-1"><b className="ex-display block text-2xl group-hover:text-ex-accent-text sm:text-3xl">{title}</b><span className="text-lg text-ex-muted">{text}</span></span><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ex-faint group-hover:border-ex-accent group-hover:bg-ex-accent group-hover:text-ex-on-accent"><ArrowRight className="h-5 w-5" aria-hidden="true" /></span></Link></li>)}</ul>
             </div>
-        ) : null}
+        </Container>
+    </div>
+);
+
+const Footer = () => (
+    <footer>
         <div className="overflow-hidden" style={{ background: '#070c1d' }}>
             <Container className="pt-16">
                 <div className="grid grid-cols-2 gap-10 pb-12 md:grid-cols-4">
@@ -126,8 +127,11 @@ const MultiStoreLayout = () => {
         <div className="enitexa-root ms-site relative flex min-h-screen flex-col">
             <Header />
             <ScrollToSection />
-            <main className="ms-ground w-full min-w-0 flex-1 pt-[4.5rem]"><Outlet /></main>
-            <Footer cta={!path.endsWith('/order')} />
+            <div className="ms-ground flex-1">
+                <main className="w-full min-w-0 pt-[4.5rem]"><Outlet /></main>
+                {path.endsWith('/order') ? null : <NextStep />}
+            </div>
+            <Footer />
         </div>
     );
 };

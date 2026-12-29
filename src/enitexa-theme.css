@@ -260,6 +260,18 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
   background-size: 100% 125rem;
   background-repeat: repeat-y;
 }
+@media (max-width: 767px) {
+  .enitexa-root .ms-ground {
+    background-image:
+      radial-gradient(circle at 100% 14rem, rgb(255 106 43 / 0.3) 0 3rem, rgb(255 106 43 / 0.21) 3rem 6rem, rgb(255 106 43 / 0.13) 6rem 9.5rem, rgb(255 106 43 / 0.06) 9.5rem 13rem, transparent 13rem),
+      radial-gradient(circle at 0 78rem, rgb(74 112 255 / 0.38) 0 3rem, rgb(74 112 255 / 0.27) 3rem 6.5rem, rgb(74 112 255 / 0.17) 6.5rem 10.5rem, rgb(74 112 255 / 0.08) 10.5rem 14rem, transparent 14rem);
+  }
+}
+/* Large panels on the ground read as cards. Panels inside a light product screen keep their own look. */
+.enitexa-root .ms-ground :is(.bg-ex-bg, .bg-ex-surface, .ms-dark).rounded-2xl:not(.ms-light *) {
+  background: rgb(20 30 66 / 0.94);
+  box-shadow: inset 0 0 0 1px var(--ex-line);
+}
 .enitexa-root .ms-card { border: 1px solid var(--ex-line); border-radius: 1.25rem; background: rgb(28 40 84 / 0.82); }
 
 .ms-strip { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

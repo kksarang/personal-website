@@ -71,7 +71,7 @@ const Loop = () => {
                 <path d={PATH} fill="none" stroke="var(--ex-line)" strokeWidth="2" strokeDasharray="2 12" strokeLinecap="round" />
                 <path ref={tail} d={PATH} fill="none" stroke="var(--ex-accent)" strokeWidth="10" />
                 {STOPS.map((s, i) => <circle key={s.name} cx={s.x} cy={s.y} r={i === at ? 15 : 10} fill={i === at ? 'var(--ex-accent-text)' : 'var(--ex-bg)'} stroke="var(--ex-accent-text)" strokeWidth="3" />)}
-                <g className="ex-display" fill="var(--ex-ink)" fontWeight="700" fontSize="34" textAnchor="middle"><text x="238" y="204">Your</text><text x="238" y="242">customer</text><text x="762" y="204">Your</text><text x="762" y="242">business</text></g>
+                <g className="ex-display" fill="var(--ex-ink)" fontWeight="700" fontSize="44" textAnchor="middle"><text x="238" y="200">Your</text><text x="238" y="248">customer</text><text x="762" y="200">Your</text><text x="762" y="248">business</text></g>
                 <g ref={token}><circle r="25" fill="var(--ex-accent)" stroke="#fff" strokeWidth="4" /><path d="M-9 -4H9L7.500 10H-7.500ZM-5 -4a5 5 0 0 1 10 0" fill="none" stroke="#fff" strokeWidth="2.600" strokeLinejoin="round" /></g>
             </svg>
             <div className="mt-10 flex items-center gap-4">

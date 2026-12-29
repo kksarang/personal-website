@@ -53,7 +53,7 @@ const PosDemo = ({ start = 'salon' }) => {
                 {counters.map((c) => <button key={c.id} type="button" aria-pressed={c === shop} onClick={() => open(c)} className={`min-h-12 shrink-0 rounded-lg px-4 font-semibold ${pick(c === shop)}`}>{c.name}</button>)}
             </div>
 
-            <div className={`mt-5 overflow-hidden bg-ex-bg shadow-[0_24px_50px_-22px_rgba(20,32,43,0.55)] ${windows ? 'rounded-lg border border-ex-line' : 'rounded-2xl border-[6px] sm:rounded-[1.6rem] sm:border-[10px]'}`} style={windows ? undefined : { borderColor: '#0b1015' }}>
+            <div className={`mt-5 ms-light overflow-hidden shadow-[0_24px_50px_-22px_rgba(20,32,43,0.55)] ${windows ? 'rounded-lg border border-ex-line' : 'rounded-2xl border-[6px] sm:rounded-[1.6rem] sm:border-[10px]'}`} style={{ background: '#fff', ...(windows ? {} : { borderColor: '#0b1015' }) }}>
                 <div className="flex items-center gap-3 border-b border-ex-line bg-ex-surface px-3 py-2 sm:px-5">
                     <p className="font-bold">{shop.name}<span className="font-normal text-ex-muted max-sm:hidden">, counter 1</span></p>
                     <div role="group" aria-label="Screen" className="ml-auto flex gap-1">
