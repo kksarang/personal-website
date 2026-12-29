@@ -91,6 +91,50 @@ const extraProjects = [
         techStack: ['HTML', 'CSS', 'JavaScript'],
     },
     {
+        id: 'ex-kkr',
+        title: 'KKR Group',
+        slug: 'kkr-group',
+        description: 'Neighbourhood shop online: a website and a Flutter app for fruit, bakery, vegetables and stationery.',
+        github: 'https://kksarang.github.io/kkgroup-online/',
+        appDetails: { category: 'E-commerce website and app', platform: 'Web, iOS and Android', availability: 'Website live', techStack: 'Web + Flutter' },
+        overview: 'KKR Group sells everyday essentials, from fresh fruit to plum cake. The website shows the range by category, and the app adds a cart, checkout and order history.',
+        features: ['Shop by category', 'Seasonal cake offers', 'Product details and cart', 'Checkout and order history', 'Guest and Google sign-in in the app', 'Contact page with map'],
+        techStack: ['HTML', 'SCSS', 'JavaScript', 'Flutter', 'Provider'],
+    },
+    {
+        id: 'ex-activity',
+        title: 'Activity',
+        slug: 'activity-tracker',
+        description: 'Wallet app for daily spending, budgets and splitting bills with friends.',
+        github: '#',
+        appDetails: { category: 'Mobile app', platform: 'Mobile (iOS + Android)', availability: 'Private build', techStack: 'Flutter' },
+        overview: 'Activity answers two questions: how much can I still spend today, and who owes whom. A daily budget keeps spending visible, and a four-step flow splits any bill between friends.',
+        features: ['Wallet with income and expenses', 'Daily budget and what is left', 'Four-step bill splitting', 'Friends and groups', 'Analytics and monthly report', 'Budget and category settings'],
+        techStack: ['Flutter', 'Dart', 'Riverpod', 'Firebase'],
+    },
+    {
+        id: 'ex-clinic',
+        title: 'Clinic directory',
+        slug: 'clinic-directory',
+        description: 'Native Android app to find clinics and doctors by service, location and opening hours.',
+        github: 'https://github.com/kksarang/Clinic',
+        appDetails: { category: 'Mobile app', platform: 'Android (native)', availability: 'Source on GitHub', techStack: 'Java' },
+        overview: 'Patients can scan nearby clinics, see which specialities each one covers, and move on to its doctors. The screens use sample listings.',
+        features: ['Clinic and doctor listings', 'Search and filters', 'Specialities, hours and location', 'Clinic and doctor detail pages'],
+        techStack: ['Java', 'Android SDK', 'RecyclerView'],
+    },
+    {
+        id: 'ex-connect',
+        title: 'Sarang Connect',
+        slug: 'sarang-connect',
+        description: 'Native Android chat app with accounts, profiles and one-to-one messages.',
+        github: 'https://github.com/kksarang/SarangChat',
+        appDetails: { category: 'Mobile app', platform: 'Android (native)', availability: 'Source on GitHub', techStack: 'Java + Firebase' },
+        overview: 'A straightforward messenger: create an account, choose a photo and status, and start a conversation with anyone on the list.',
+        features: ['Email sign-up and sign-in', 'Profile photo and status', 'Contact list', 'One-to-one chat', 'Settings and sign-out'],
+        techStack: ['Java', 'Android SDK', 'Firebase'],
+    },
+    {
         id: 'ex-delivery',
         title: 'Food delivery app interface',
         slug: 'food-delivery-app',
@@ -103,10 +147,25 @@ const extraProjects = [
     },
 ];
 
-const LEAD = ['infopark-daily', 'new-scotland-tours', 'nexus-playzone', 'holybro-qatar', 'kk-traveler', 'infopark-daily-app', 'resumex', 'kkcars', 'hn-perfumes', 'duotrack', 'expenser-app', 'travacations'];
+const LEAD = ['infopark-daily', 'new-scotland-tours', 'nexus-playzone', 'holybro-qatar', 'kk-traveler', 'infopark-daily-app', 'resumex', 'kkcars', 'hn-perfumes', 'kkr-group', 'duotrack', 'activity-tracker', 'expenser-app', 'travacations', 'clinic-directory', 'sarang-connect'];
 const rank = (slug) => {
     const i = LEAD.indexOf(slug);
     return i === -1 ? LEAD.length : i;
 };
 
-export const portfolio = [...projects.filter((p) => !p.hidden), ...extraProjects].sort((a, b) => rank(a.slug) - rank(b.slug));
+export const portfolio = [...projects.filter((p) => !p.hidden && !extraProjects.some((x) => x.slug === p.slug)), ...extraProjects].sort((a, b) => rank(a.slug) - rank(b.slug));
+
+/** Smaller builds, listed with their source code. [name, what it does, technology, repository] */
+const G = 'https://github.com/kksarang';
+export const smallerBuilds = [
+    ['Quiz app', 'Timed questions, a walkthrough and a results screen', 'Flutter, GetX', `${G}/centrric_quizapp`],
+    ['Finance dashboard', 'Responsive charts, transfers and payment history', 'Flutter', `${G}/flutter_dashboard_sarang`],
+    ['Covid tracker', 'World figures with a page for each country', 'Flutter, REST API', `${G}/Covid-Tracker-Flutter`],
+    ['Vaccination availability', 'Product page for a vaccine slot finder', 'HTML, CSS, JavaScript', `${G}/covidtrackerkkteck`],
+    ['Photo editor', 'Edit a picture from the camera or gallery', 'Android, Java', `${G}/AndroidPhotoEditorApp`],
+    ['Audio recorder', 'Record and play back voice notes', 'Android, Java', `${G}/AudioRecorder`],
+    ['Employee directory', 'Staff list from an API, saved for offline use', 'Android, Java, Room', `${G}/Employee-Directory-Application`],
+    ['Student marks', 'Marks table stored on the phone', 'Android, Java, SQLite', `${G}/StudentsMark`],
+    ['Grocery API', 'Server endpoints for a grocery app’s categories', 'Node.js, Express', `${G}/node_js_grocery_app_api`],
+    ['Slide navigation package', 'Reusable slide-in menu for Flutter apps', 'Flutter, Dart', `${G}/slide_navigation_package`],
+];

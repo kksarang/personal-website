@@ -114,6 +114,7 @@ const EnitexaFooter = ({ showCta }) => (
                     <address className="mt-5 space-y-1.5 not-italic text-ex-muted">
                         <a className="block w-fit hover:text-ex-ink" href="mailto:info.enitexa@gmail.com">info.enitexa@gmail.com</a>
                         <a className="block w-fit hover:text-ex-ink" href="tel:+919995254290">+91 99952 54290</a>
+                        <a className="block w-fit hover:text-ex-ink" href="https://wa.me/919995254290" target="_blank" rel="noreferrer">WhatsApp</a>
                         <span className="block">Kakkanad, Kochi, India</span>
                     </address>
                 </div>

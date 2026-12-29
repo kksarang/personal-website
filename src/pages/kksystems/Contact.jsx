@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 
 const EMAIL = 'info.enitexa@gmail.com';
@@ -14,6 +14,8 @@ const Field = ({ label, optional = false, children }) => (
 
 export default function Contact() {
     const navigate = useNavigate();
+    const [params] = useSearchParams();
+    const type0 = PROJECT_TYPES.includes(params.get('type')) ? params.get('type') : PROJECT_TYPES[0];
     const [draft, setDraft] = useState(null);
     const [copied, setCopied] = useState(false);
 
@@ -60,9 +62,9 @@ export default function Contact() {
                     <fieldset>
                         <legend className="font-semibold">What is it?</legend>
                         <div className="mt-3 flex flex-wrap gap-2">
-                            {PROJECT_TYPES.map((type, i) => (
+                            {PROJECT_TYPES.map((type) => (
                                 <label key={type} className="cursor-pointer">
-                                    <input type="radio" name="type" value={type} defaultChecked={i === 0} className="peer sr-only" />
+                                    <input type="radio" name="type" value={type} defaultChecked={type === type0} className="peer sr-only" />
                                     <span className="block rounded-lg border border-ex-line px-4 py-2.5 peer-checked:border-ex-ink peer-checked:bg-ex-ink peer-checked:text-ex-bg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ex-accent">
                                         {type}
                                     </span>
@@ -75,7 +77,7 @@ export default function Contact() {
                         <Field label="Timeline" optional><input className="ex-field font-normal" name="timeline" placeholder="8 weeks" /></Field>
                     </div>
                     <Field label="About the project">
-                        <textarea className="ex-field font-normal" name="brief" rows={6} required placeholder="What should it do, and who will use it?" />
+                        <textarea className="ex-field font-normal" name="brief" rows={6} defaultValue={(params.get('brief') || '').slice(0, 1000)} required placeholder="What should it do, and who will use it?" />
                     </Field>
                     <div>
                         <button type="submit" className="ex-btn ex-btn--primary max-sm:w-full">Write the email</button>
@@ -102,6 +104,8 @@ export default function Contact() {
                     <div>
                         <h2 className="text-xl">Phone</h2>
                         <a href="tel:+919995254290" className="ex-link mt-2 inline-block text-lg">+91 99952 54290</a>
+                        <br />
+                        <a href="https://wa.me/919995254290" target="_blank" rel="noreferrer" className="ex-link mt-3 inline-block text-lg">Chat on WhatsApp</a>
                     </div>
                     <div>
                         <h2 className="text-xl">Office</h2>

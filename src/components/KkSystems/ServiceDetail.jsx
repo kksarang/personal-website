@@ -1,8 +1,21 @@
 import React, { useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { ArrowRight, BarChart3, CheckCircle2, Clock3, GitBranch, Layers3, MessageCircle, Sparkles, ShieldCheck, TrendingUp } from 'lucide-react';
 import { servicesData } from '../../data/servicesData';
+import { portfolio } from '../../data/enitexaPortfolio';
 import EnitexaPageShell from './EnitexaPageShell';
+import ProjectVisual from './ProjectVisual';
+
+const RELATED_WORK = {
+    'mobile-app-development': ['infopark-daily-app', 'resumex'],
+    'website-development': ['new-scotland-tours', 'holybro-qatar'],
+    'saas-product-development': ['infopark-daily', 'kk-traveler'],
+    'backend-development': ['kkcars', 'infopark-daily'],
+    'ui-development': ['hn-perfumes', 'nexus-playzone'],
+    'ui-ux-design': ['duotrack', 'activity-tracker'],
+    'erp-development': ['kkcars', 'kk-traveler'],
+    'seo-services': ['new-scotland-tours', 'infopark-daily'],
+};
 
 const ServiceDetail = () => {
     const { slug } = useParams();
@@ -29,12 +42,7 @@ const ServiceDetail = () => {
         );
     }
 
-    const summaryCards = [
-        { label: 'Service Tracks', value: `${service.types.length}+` },
-        { label: 'Delivery Steps', value: `${service.process.length}` },
-        { label: 'Core Stack Areas', value: `${service.techStack?.length || 0}` },
-        { label: 'FAQ Coverage', value: `${service.faqs?.length || 0}` },
-    ];
+    const related = (RELATED_WORK[slug] || []).map((id) => portfolio.find((p) => p.slug === id)).filter(Boolean);
     const workingModes = (service.workingModes && service.workingModes.length)
         ? service.workingModes
         : [
@@ -128,14 +136,24 @@ const ServiceDetail = () => {
             )}
         >
             <div className="space-y-16">
-                <section className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] lg:grid-cols-4">
-                    {summaryCards.map((item) => (
-                        <article key={item.label} className="group bg-[#0B0F19] p-6 transition-colors duration-500 hover:bg-[#10152a]">
-                            <p className="pf-mono text-[9px] uppercase tracking-[0.22em] text-slate-500">{item.label}</p>
-                            <p className="pf-display mt-3 text-2xl font-bold text-white">{item.value}</p>
-                        </article>
-                    ))}
-                </section>
+                <ul aria-label="Technologies used" className="ex-display flex flex-wrap gap-x-8 gap-y-2 border-y border-ex-line py-6 text-xl font-bold sm:text-2xl">
+                    {service.techStack.map((tech) => <li key={tech}>{tech}</li>)}
+                </ul>
+
+                {related.length ? (
+                    <section>
+                        <h2 className="text-[clamp(1.6rem,3vw,2.4rem)]">Work like this</h2>
+                        <div className="mt-6 grid gap-x-8 gap-y-10 md:grid-cols-2">
+                            {related.map((project) => (
+                                <Link key={project.slug} to={`/enitexa.ai/work/${project.slug}`} className="group">
+                                    <ProjectVisual slug={project.slug} title={project.title} />
+                                    <h3 className="mt-4 text-2xl font-bold group-hover:text-ex-accent-text">{project.title}</h3>
+                                    <p className="mt-1 text-ex-muted">{project.description}</p>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+                ) : null}
 
                 <section>
                     <div className="pf-mono mb-2 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-white/35">

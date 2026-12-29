@@ -51,7 +51,7 @@ export default function WorkDetails() {
                             rel="noreferrer"
                             className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] text-slate-100 transition hover:border-indigo-300/45 hover:text-indigo-200"
                         >
-                            View Live
+                            {primaryLink.includes('github.com/') ? 'View source' : 'View live'}
                             <ExternalLink className="h-4 w-4" />
                         </a>
                     ) : null}

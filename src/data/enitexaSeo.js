@@ -174,4 +174,24 @@ export const enitexaSeo = {
     description:
       'Everyday expense tracking app, available on Google Play.',
   },
+  '/enitexa.ai/work/kkr-group': {
+    title: 'KKR Group, Online Shop and App | Enitexa.Ai',
+    description:
+      'Website and Flutter app for a shop selling fruit, bakery items, vegetables and stationery.',
+  },
+  '/enitexa.ai/work/activity-tracker': {
+    title: 'Activity, Budget and Split Bill App | Enitexa.Ai',
+    description:
+      'Flutter wallet app for daily spending, budgets and splitting bills with friends.',
+  },
+  '/enitexa.ai/work/clinic-directory': {
+    title: 'Clinic Directory Android App | Enitexa.Ai',
+    description:
+      'Native Android app to find clinics and doctors by service and location.',
+  },
+  '/enitexa.ai/work/sarang-connect': {
+    title: 'Sarang Connect, Android Chat App | Enitexa.Ai',
+    description:
+      'Native Android chat app built with Java and Firebase.',
+  },
 };

@@ -215,6 +215,17 @@
   .ex-stage, .ex-screen, .ex-progress { animation: none; transition: none; }
 }
 
+/* An odd last cell in a two-column ruled grid fills its row */
+@media (min-width: 640px) {
+  .enitexa-root .gap-px[class~='sm:grid-cols-2'] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Buttons on the coloured stage swap the stage's own two colours */
+.ex-stage-btn { background: var(--stage-ink); color: var(--stage); border-color: var(--stage-ink); }
+.ex-stage-btn--line { background: transparent; color: var(--stage-ink); }
+.ex-stage-btn:hover { background: transparent; color: var(--stage-ink); }
+.ex-stage-btn--line:hover { background: var(--stage-ink); color: var(--stage); }
+
 /* Buttons that used a gradient fill are primary actions */
 .enitexa-root :is(button, a)[class*='bg-gradient-to'] {
   background-color: var(--ex-accent) !important;

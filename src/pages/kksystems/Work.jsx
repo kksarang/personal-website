@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { portfolio } from '../../data/enitexaPortfolio';
+import { portfolio, smallerBuilds } from '../../data/enitexaPortfolio';
 import { workShots } from '../../data/enitexaShowcase';
 import EnitexaPageShell from '../../components/KkSystems/EnitexaPageShell';
 import ProjectVisual from '../../components/KkSystems/ProjectVisual';
@@ -111,9 +111,27 @@ export default function Work() {
             ) : null}
             {!filteredProjects.length ? <p className="mt-10 text-lg text-ex-muted">No public projects in this category yet.</p> : null}
 
+            <section className="pt-24 sm:pt-32">
+                <SectionHead title="Smaller builds" text="Compact apps, tools and experiments. The source code for each one is on GitHub." />
+                <ul className="mt-10 grid gap-x-10 border-t border-ex-line md:grid-cols-2">
+                    {smallerBuilds.map(([name, text, tech, url]) => (
+                        <li key={name} className="border-b border-ex-line">
+                            <a href={url} target="_blank" rel="noreferrer" className="group flex items-start justify-between gap-4 py-5">
+                                <span>
+                                    <span className="block text-xl font-bold group-hover:text-ex-accent-text">{name}</span>
+                                    <span className="mt-1 block text-ex-muted">{text}</span>
+                                    <span className="mt-1 block text-ex-faint">{tech}</span>
+                                </span>
+                                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-ex-faint group-hover:text-ex-accent-text" aria-hidden="true" />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
             {loadingRepos || repos.length ? (
                 <section className="pt-24 sm:pt-32">
-                    <SectionHead title="Open source" text="Public repositories, straight from GitHub." />
+                    <SectionHead title="Latest on GitHub" text="Repositories we have updated most recently." />
                     {loadingRepos ? (
                         <p className="mt-10 text-ex-muted">Loading repositories…</p>
                     ) : (
