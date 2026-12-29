@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Search } from 'lucide-react';
 import { Choice, PageTop, Section } from '../../components/MultiStore/parts';
 import { Btn } from '../../components/KkSystems/kit';
+import { featureGains } from '../../data/multistoreSaas';
 import { featureCount, features, featureStatus, M } from '../../data/multistore';
 
 const APPS = ['All', 'Team', 'Manager'];
@@ -31,7 +32,7 @@ export default function Features() {
                 <p role="status" className="sr-only">{count} features shown</p>
                 {shown.map((g) => (
                     <section key={g.group} className="grid gap-x-12 gap-y-5 pt-16 lg:grid-cols-[16rem_1fr]">
-                        <h2 className="text-3xl leading-tight lg:sticky lg:top-28 lg:self-start">{g.group}</h2>
+                        <div className="lg:sticky lg:top-28 lg:self-start"><h2 className="text-3xl leading-tight">{g.group}</h2><p className="mt-2 text-lg font-semibold leading-snug text-ex-accent-text">{featureGains[g.group]}</p></div>
                         <ul className="border-t-2 border-ex-ink">
                             {g.items.map(([name, text, where, status]) => (
                                 <li key={name} className="grid gap-x-6 gap-y-1 border-b border-ex-line py-4 sm:grid-cols-[1fr_5.5rem_9rem] sm:items-baseline">

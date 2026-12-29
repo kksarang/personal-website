@@ -47,7 +47,14 @@ const CoreEnitexa = lazyRoute(() => import('./pages/kksystems/CoreEnitexa'));
 const EnitexaAI = lazyRoute(() => import('./pages/kksystems/EnitexaAI'));
 const EnitexaSaaS = lazyRoute(() => import('./pages/kksystems/EnitexaSaaS'));
 const EnitexaSaaSDemo = lazyRoute(() => import('./pages/kksystems/EnitexaSaaSDemo'));
-const CleansoLaundry = lazyRoute(() => import('./pages/kksystems/solutions/CleansoLaundry'));
+const CleansoLayout = lazyRoute(() => import('./layouts/CleansoLayout'));
+const ClHome = lazyRoute(() => import('./pages/cleanso/Home'));
+const ClCounter = lazyRoute(() => import('./pages/cleanso/Counter'));
+const ClApps = lazyRoute(() => import('./pages/cleanso/Apps'));
+const ClFeatures = lazyRoute(() => import('./pages/cleanso/Features'));
+const ClLaundries = lazyRoute(() => import('./pages/cleanso/Laundries'));
+const ClPricing = lazyRoute(() => import('./pages/cleanso/Pricing'));
+const ClStart = lazyRoute(() => import('./pages/cleanso/Start'));
 const SaaSDevelopment = lazyRoute(() => import('./pages/kksystems/SaaSDevelopment'));
 const ServiceDetail = lazyRoute(() => import('./components/KkSystems/ServiceDetail'));
 const ExpenserLanding = lazyRoute(() => import('./pages/ExpenserLanding'));
@@ -114,6 +121,18 @@ function App() {
               <Route path="our-projects/:projectSlug" element={<ProjectDetail />} />
             </Route>
 
+            {/* Cleanso: its own website inside Enitexa.Ai */}
+            <Route path="/enitexa.ai/cleanso" element={<CleansoLayout />}>
+              <Route index element={<ClHome />} />
+              <Route path="counter" element={<ClCounter />} />
+              <Route path="apps" element={<ClApps />} />
+              <Route path="features" element={<ClFeatures />} />
+              <Route path="laundries" element={<ClLaundries />} />
+              <Route path="pricing" element={<ClPricing />} />
+              <Route path="start" element={<ClStart />} />
+              <Route path="*" element={<Navigate to="/enitexa.ai/cleanso" replace />} />
+            </Route>
+
             {/* MultiStore: its own website inside Enitexa.Ai */}
             <Route path="/enitexa.ai/multistore" element={<MultiStoreLayout />}>
               <Route index element={<MsHome />} />
@@ -171,8 +190,7 @@ function App() {
               <Route path="solutions/mobile-detail" element={<MobileAppDevDetail />} />
               <Route path="solutions/web" element={<WebSolutions />} />
               <Route path="solutions/erp" element={<ERPSolutions />} />
-              <Route path="solutions/laundry" element={<CleansoLaundry />} />
-              <Route path="cleanso" element={<CleansoLaundry />} />
+              <Route path="solutions/laundry" element={<Navigate to="/enitexa.ai/cleanso" replace />} />
             </Route>
 
             {/* Legacy: redirect old brand URLs */}

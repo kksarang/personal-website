@@ -1,7 +1,9 @@
 import React from 'react';
 import BillingDemo from '../../components/MultiStore/billing/BillingDemo';
 import PhoneRow from '../../components/MultiStore/PhoneRow';
+import Payoff from '../../components/MultiStore/Payoff';
 import { Faqs, PageTop, Section } from '../../components/MultiStore/parts';
+import { payoff } from '../../data/multistoreSaas';
 import { Btn, SectionHead } from '../../components/KkSystems/kit';
 import { M } from '../../data/multistore';
 
@@ -42,6 +44,7 @@ export default function Billing() {
                 <SectionHead title="Try the office" text="Create a bill with a part payment. Then open Reports and look at Dues." />
                 <div className="mt-10"><BillingDemo /></div>
             </Section>
+            <Payoff title="What you gain from connected billing" items={payoff.billing} link={[`${M}/pricing`, 'See what it costs']} note="All three are ready today and included in every plan." />
             <Section>
                 <SectionHead title="In the Manager app today" text="Real screens with sample data. These are in every plan, or switched on when you ask." />
                 <div className="mt-12"><PhoneRow app="Manager app" screens={SCREENS} /></div>

@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PriceTable from '../../components/MultiStore/PriceTable';
+import Payoff from '../../components/MultiStore/Payoff';
 import { Faqs, PageTop, Section } from '../../components/MultiStore/parts';
+import { payoff } from '../../data/multistoreSaas';
 import { Btn, CheckList, SectionHead } from '../../components/KkSystems/kit';
 import { cmsFeatures, faqGroups, M } from '../../data/multistore';
 import { billings, inEveryPlan, waysToPay } from '../../data/multistorePricing';
@@ -13,6 +15,7 @@ export default function Pricing() {
         <>
             <PageTop title="Everything included, from ₹999 a month" text="The same features in every plan. The price depends on the number of branches, not on how many orders you take." />
             <Section><PriceTable calculator /><p className="mt-8 max-w-3xl text-lg text-ex-muted"><b className="text-ex-ink">No extra charge for modules.</b> Everything that is ready is in every plan, and so is one POS counter. The installed POS is still being built, so we agree its date with you before you pay. <Link to={`${M}/pos`} className="ex-link">See the POS</Link></p></Section>
+            <Payoff title="What you get for your money" items={payoff.price} link={[`${M}/saas`, 'Why SaaS']} />
             <Section>
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="min-w-0 lg:col-span-8">

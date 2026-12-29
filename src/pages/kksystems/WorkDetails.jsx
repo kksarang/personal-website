@@ -62,7 +62,7 @@ export default function WorkDetails() {
                     {project.slug === 'cleanso' ? (
                         <button
                             type="button"
-                            onClick={() => navigate('/enitexa.ai/solutions/laundry')}
+                            onClick={() => navigate('/enitexa.ai/cleanso')}
                             className="inline-flex items-center gap-2 rounded-full border border-indigo-300/35 bg-indigo-500/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.13em] text-indigo-100 transition hover:bg-indigo-500/30"
                         >
                             Product plan

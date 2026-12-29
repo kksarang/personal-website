@@ -251,7 +251,7 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
 :is(.enitexa-root.ms-site, .enitexa-root .ms-band) .ex-btn--ghost:hover { border-color: var(--ex-ink); }
 
 /* Sections take turns: white, then a pale blue on which panels turn white. */
-.enitexa-root .ms-ground main > .ms-sec:nth-of-type(even):not(.ms-dark) { --ex-surface: #ffffff; background: #f1f4fb; }
+.enitexa-root .ms-ground main > .ms-sec:nth-of-type(even):not(.ms-dark) { --ex-surface: #ffffff; background: var(--ms-band, #f1f4fb); }
 .enitexa-root .ms-ground :is(.bg-ex-bg, .bg-ex-surface).rounded-2xl:not(.ms-light *, .ms-dark *) {
   background: #ffffff;
   box-shadow: inset 0 0 0 1px var(--ex-line);
@@ -306,3 +306,42 @@ html.enitexa-site-scroll :is(body, #root) { overflow-x: clip; }
 }
 .enitexa-root.ms-site { background: #ffffff; }
 .enitexa-root .ms-light { background: #ffd8c2; }
+
+/* Cleanso: the same parts in teal and yellow. On its whole site, or on one panel elsewhere. */
+.enitexa-root.ms-site.cl-theme,
+:is(.enitexa-root.cl-theme, .enitexa-root .cl-theme) .ms-light {
+  --ms-band: #eef6f5;
+  --ex-surface: #eef6f5;
+  --ex-surface-2: #dcecea;
+  --ex-ink: #0c2d2a;
+  --ex-muted: #44605c;
+  --ex-faint: #546e6a;
+  --ex-line: #d0e2df;
+  --ex-accent: #0f6f67;
+  --ex-accent-hover: #0a564f;
+  --ex-accent-text: #0b675f;
+  --ex-accent-dim: #d9f0ed;
+}
+:is(.enitexa-root.cl-theme, .enitexa-root .cl-theme) .ms-light { background: #ffe9a6; }
+:is(.enitexa-root.cl-theme, .enitexa-root .cl-theme) .ms-dark {
+  --ex-bg: #0b3f3a;
+  --ex-surface: #11504a;
+  --ex-surface-2: #1a625b;
+  --ex-muted: #cfe6e2;
+  --ex-faint: #a8cdc8;
+  --ex-line: #2f766e;
+  --ex-accent: #ffd24a;
+  --ex-accent-hover: #ffe08a;
+  --ex-on-accent: #2a1f00;
+  --ex-accent-text: #ffdf80;
+  --ex-accent-dim: #355f3f;
+}
+.enitexa-root.cl-theme .ms-orange {
+  --ex-bg: #ffd24a;
+  --ex-ink: #0c2d2a;
+  --ex-muted: #3d3a12;
+  --ex-line: #b8921c;
+  --ex-faint: #6b5612;
+  --ex-accent: #0b3f3a;
+  --ex-accent-text: #0b3f3a;
+}

@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Gains from '../../components/MultiStore/Gains';
 import { Phone } from '../../components/MultiStore/Devices';
 import PriceTable from '../../components/MultiStore/PriceTable';
 import SaasProof from '../../components/MultiStore/SaasProof';
 import { Faqs, PageTop, Section } from '../../components/MultiStore/parts';
 import { Btn, SectionHead } from '../../components/KkSystems/kit';
 import { M } from '../../data/multistore';
-import { FROM_DAY, saasClean, saasCompare, saasFaqs, saasIncluded } from '../../data/multistoreSaas';
+import { afterBuying, FROM_DAY, gains, saasClean, saasCompare, saasFaqs, saasIncluded } from '../../data/multistoreSaas';
 
 export default function Saas() {
     return (
@@ -14,6 +15,12 @@ export default function Saas() {
             <PageTop title={`Run the whole business on one SaaS, from ${FROM_DAY} a day`} text="MultiStore is software you subscribe to, not software you install and look after. Sign in on a phone, a tablet or the web. We host it, update it and help your team use it.">
                 <Btn to={`${M}/demo`} arrow>Use the live demo</Btn><Btn to={`${M}/pricing`} variant="ghost">See the prices</Btn>
             </PageTop>
+            <Section id="gains">
+                <SectionHead title="What your business gains" text="One subscription changes the day for everyone, not only for the owner." />
+                <div className="mt-10"><Gains people={gains} /></div>
+                <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{afterBuying.map(([when, what]) => <li key={when} className="border-t-2 border-ex-ink pt-5"><h3 className="text-2xl font-bold">{when}</h3><p className="mt-2 text-lg text-ex-muted">{what}</p></li>)}</ol>
+            </Section>
+
             <Section id="proof">
                 <SectionHead title="Low cost and fast. Check both." text="Move the slider for your branches, then time yourself at the counter." />
                 <div className="mt-10"><SaasProof /></div>

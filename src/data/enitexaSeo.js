@@ -31,15 +31,45 @@ export const enitexaSeo = {
       'See mobile apps, travel websites, online stores, booking platforms and admin systems built by the Enitexa.Ai team, with real screens.',
   },
   '/enitexa.ai/solutions/laundry': {
-    title: 'Cleanso | Laundry Management Software with Delivery Apps',
+    title: 'Cleanso | SaaS Laundry Management Software',
     description:
       'Laundry software that works like a food delivery app: customer app, rider app, CMS and POS under your own brand. For India, the UAE and the GCC.',
     canonical: '/enitexa.ai/cleanso',
   },
   '/enitexa.ai/cleanso': {
-    title: 'Cleanso | Laundry Management Software with Delivery Apps',
+    title: 'Cleanso | SaaS Laundry Management Software',
     description:
       'Laundry software that works like a food delivery app: customer app, rider app, CMS and POS under your own brand. For India, the UAE and the GCC.',
+  },
+  '/enitexa.ai/cleanso/counter': {
+    title: 'Laundry POS and Garment Tag Software | Cleanso',
+    description:
+      'A laundry counter you can try now: bill by garment, wash, dry clean or iron, add express, take part payment and print a tag for every piece.',
+  },
+  '/enitexa.ai/cleanso/apps': {
+    title: 'Laundry Customer App, Rider App and Console | Cleanso',
+    description:
+      'See every screen of the Cleanso customer app and rider app, and click through the store console for orders, billing, stock, staff and reports.',
+  },
+  '/enitexa.ai/cleanso/features': {
+    title: 'Laundry Management Software Features | Cleanso',
+    description:
+      'Laundry POS, garment tags, order board, pickup and delivery, rider app, stock, expenses, branches, staff roles and reports in one SaaS platform.',
+  },
+  '/enitexa.ai/cleanso/laundries': {
+    title: 'Software for Dry Cleaners, Hotels and Chains | Cleanso',
+    description:
+      'Cleanso for neighbourhood laundries, dry cleaners, pickup services, hotel and hospital linen, hostels, several branches and franchises.',
+  },
+  '/enitexa.ai/cleanso/pricing': {
+    title: 'Laundry Software Price, From ₹5,000 a Year | Cleanso',
+    description:
+      'Flat yearly prices with no fee on orders: CMS and POS ₹5,000, rider app ₹10,000, customer app ₹20,000, or all three for ₹30,000.',
+  },
+  '/enitexa.ai/cleanso/start': {
+    title: 'Start With Cleanso Laundry Software | Setup and FAQs',
+    description:
+      'How a laundry starts with Cleanso: what we need, what you get, four setup steps, and answers about branches, apps, payment and countries.',
   },
   '/enitexa.ai/contact': {
     title: 'Contact Enitexa.Ai | Software Company in Kakkanad, Kochi',

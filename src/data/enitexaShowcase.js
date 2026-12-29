@@ -106,7 +106,7 @@ export const products = [
         points: ['Customer app with live order tracking', 'Rider app for pickup and delivery', 'Store CMS with counter billing'],
         image: '/assets/work/cleanso.webp',
         url: 'kksarang.github.io/laundry',
-        primary: { label: 'See how Cleanso works', to: '/enitexa.ai/cleanso' },
+        primary: { label: 'Visit the Cleanso site', to: '/enitexa.ai/cleanso' },
     },
     {
         id: 'bakery',

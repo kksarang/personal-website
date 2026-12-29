@@ -1,4 +1,6 @@
 import React from 'react';
+import Payoff from '../../components/MultiStore/Payoff';
+import { payoff } from '../../data/multistoreSaas';
 import { Tablet } from '../../components/MultiStore/Devices';
 import PhoneRow from '../../components/MultiStore/PhoneRow';
 import { PageTop, Section } from '../../components/MultiStore/parts';
@@ -19,6 +21,7 @@ export default function TeamApp() {
             <PageTop title="The Team app, for the people doing the work" text="Few buttons, large text and nothing to learn. On a phone at the counter, or a tablet on the wall." picture={<Tablet src="/assets/multistore/tablet-order.webp" alt="Team app on a tablet: products on the left, the order on the right" />}>
                 <Btn to={`${M}/demo`} arrow>Send a test order</Btn><Btn to={`${M}/pricing`} variant="ghost">See prices</Btn>
             </PageTop>
+            <Payoff title="What the Team app saves you" items={payoff.team} link={[`${M}/pricing`, 'See what it costs']} />
             <Section>
                 <SectionHead title="From empty shelf to sent order" />
                 <div className="mt-12"><PhoneRow app="Team app" screens={shopScreens} /></div>

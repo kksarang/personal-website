@@ -3,12 +3,14 @@ import { Check, Minus } from 'lucide-react';
 import SectionTabs from '../../components/KkSystems/SectionTabs';
 import { Web } from '../../components/MultiStore/Devices';
 import PhoneRow from '../../components/MultiStore/PhoneRow';
+import Payoff from '../../components/MultiStore/Payoff';
 import { PageTop, Section } from '../../components/MultiStore/parts';
-import { Btn, Container, SectionHead } from '../../components/KkSystems/kit';
+import { payoff } from '../../data/multistoreSaas';
+import { Btn, SectionHead } from '../../components/KkSystems/kit';
 import TotalsDemo from '../../components/MultiStore/TotalsDemo';
 import { adminGroups, M, roleNames, roles } from '../../data/multistore';
 
-const tabs = [...adminGroups.map(({ id, name }) => ({ id, label: name })), { id: 'access', label: 'Who sees what' }];
+const tabs = [{ id: 'gains', label: 'What you gain' }, ...adminGroups.map(({ id, name }) => ({ id, label: name })), { id: 'access', label: 'Who sees what' }];
 
 const Mark = ({ on }) => (on
     ? <Check className="mx-auto h-5 w-5 text-ex-accent-text" role="img" aria-label="Yes" />
@@ -21,6 +23,7 @@ export default function ManagerApp() {
                 <Btn to={`${M}/demo`} arrow>Open it in the demo</Btn><Btn to={`${M}/pricing`} variant="ghost">See prices</Btn>
             </PageTop>
             <SectionTabs items={tabs} base={`${M}/manager-app`} label="Parts of the Manager app" className="" />
+            <Payoff title="What the Manager app gives you" items={payoff.manager} link={[`${M}/pricing`, 'See what it costs']} />
             {adminGroups.map((g) => (
                 <Section key={g.id} id={g.id}>
                     <SectionHead title={g.name} text={g.text} />

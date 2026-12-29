@@ -1,4 +1,5 @@
-/** Cleanso explainer content. Prices and go-live times match kksarang.github.io/laundry. */
+/** Everything the Cleanso website says. Prices and go-live times match kksarang.github.io/laundry. */
+export const C = '/enitexa.ai/cleanso';
 export const ORDER_ID = 'CL-2048';
 
 export const journey = [
@@ -47,13 +48,6 @@ export const modules = [
     },
 ];
 
-export const audiences = [
-    ['One store', 'Take app bookings and walk-ins on the same board.'],
-    ['Several branches', 'Compare stores and move work between them.'],
-    ['Franchise', 'Shared brand and prices, separate accounts for each owner.'],
-    ['Hotels and offices', 'Bulk pickups, regular schedules and monthly invoices.'],
-];
-
 export const rollout = [
     ['Choose your apps', 'Start with the console or take the full bundle.'],
     ['Add your brand', 'Logo, colours, services, prices and pickup areas.'],
@@ -67,6 +61,7 @@ export const faqs = [
     ['Can I use only the counter billing?', 'Yes. The CMS and POS can run alone. Add the customer and rider apps when you start home pickup.'],
     ['Does it work for more than one branch?', 'Yes. Branches keep separate orders, staff and stock, and the owner sees all of them together.'],
     ['Is it a one-time purchase?', 'No. Licences are yearly and include updates and support for that year. There is no commission or fee per order.'],
+    ['Is it ready to use today?', 'Cleanso is in development. The screens on this site are working samples. We agree what your laundry needs and the date in writing before you pay.'],
     ['Do you help with the App Store and Play Store?', 'Yes. We prepare the images and text and guide the submission. The store accounts stay in your business name.'],
     ['Can you add something only our laundry does?', 'Usually. Branding, services, prices and roles are part of setup. Bigger additions are scoped and priced separately.'],
     ['What do we need before starting?', 'Your logo, a list of services with prices, your pickup areas, staff names and a payment gateway account if you want online payment.'],
@@ -141,9 +136,138 @@ export const planMatrix = [
     ['Connection', [['Customer, rider and store fully linked', 0, 0, 0, 1]]],
 ];
 
-export const siteShots = [
-    ['/assets/work/gallery/cleansosite-1.webp', 'Products'],
-    ['/assets/work/gallery/cleansosite-2.webp', 'Pricing'],
-    ['/assets/work/gallery/cleansosite-3.webp', 'For franchises'],
-    ['/assets/work/gallery/cleansosite-4.webp', 'Customer app plan'],
+/** Yearly licence for each part, in rupees. The three together cost less. */
+export const parts = [
+    { id: 'store', name: 'CMS and POS', year: 5000, text: 'Counter, order board, tags, stock, staff and reports' },
+    { id: 'rider', name: 'Rider app', year: 10000, text: 'Pickups, deliveries and QR handover' },
+    { id: 'customer', name: 'Customer app', year: 20000, text: 'Booking, tracking and payment under your brand' },
 ];
+export const BUNDLE = 30000;
+export const rupees = (n) => `₹${n.toLocaleString('en-IN')}`;
+
+/** [name, wash and iron, dry clean, iron only] in rupees; 0 means we do not offer it for that garment. */
+export const garments = [
+    ['Shirt', 45, 150, 20], ['T-shirt', 40, 120, 15], ['Trousers', 50, 160, 20], ['Kurta', 60, 180, 25],
+    ['Saree', 90, 220, 40], ['Dress', 80, 250, 40], ['Suit', 0, 350, 90], ['Jacket', 0, 280, 60],
+    ['Bedsheet', 60, 160, 25], ['Blanket', 180, 250, 0], ['Curtain', 80, 120, 40], ['Shoes', 300, 0, 0],
+];
+
+/** [id, group, [[name, text, three points]]] */
+export const featureGroups = [
+    ['counter', 'At the counter', [
+        ['Laundry POS', 'Tap the garment, choose the service, take the payment.', ['By piece, by kilo or by panel', 'Express and advance payments', 'Printed, PDF or WhatsApp bill']],
+        ['Garment tags', 'One tag for each piece, so a five-piece order has five tags.', ['Order number and piece count', 'Colour, stain and care notes', 'Scan to find the order']],
+        ['Prices and services', 'One list for the app and every counter.', ['Standard and express rates', 'Special rates for hotels and offices', 'Offers with a start and an end']],
+        ['Customers', 'Know who is at the counter before they speak.', ['Order history and balance', 'Washing preferences', 'Home, office and pickup addresses']],
+    ]],
+    ['floor', 'On the wash floor', [
+        ['Order board', 'Every order in its stage, from booked to delivered.', ['Due time on every order', 'Late orders come to the top', 'Move an order with one tap']],
+        ['Quality check', 'Count the pieces and look for stains before packing.', ['Pieces matched with tags', 'Photo of a stain or a tear', 'Send back to wash with a reason']],
+        ['Stock', 'Detergent, solvent, tags, hangers and bags.', ['Reorder level for each item', 'Days left at today’s use', 'Purchase and usage record']],
+    ]],
+    ['road', 'On the road', [
+        ['Pickup and delivery', 'Slots that match the riders you have.', ['Areas and time slots', 'Assign a rider or let the nearest take it', 'Failed visits with a reason']],
+        ['Rider app', 'The day’s jobs in the order to do them.', ['Map, call and address notes', 'QR handover in both directions', 'Cash collected by each rider']],
+        ['Customer app', 'Your brand on your customer’s phone.', ['Book, track and pay', 'Repeat the last order', 'Offers and washing preferences']],
+        ['Messages', 'Customers hear about each step without calling.', ['App, SMS and WhatsApp', 'Your own words', 'Payment link with the final bill']],
+    ]],
+    ['owner', 'For the owner', [
+        ['Reports', 'Sales, services, riders and branches.', ['Today, this week or any dates', 'Sales by service and by channel', 'Export for your accountant']],
+        ['Expenses', 'What came in, what went out and what is left.', ['Rent, wages, power and supplies', 'By branch', 'Cash in the drawer at closing']],
+        ['Branches', 'One owner login for every store.', ['Compare stores side by side', 'Move work to a free branch', 'Shared or separate prices']],
+        ['Staff and activity', 'Each person has a login, and each change has a name.', ['Roles you can edit', 'Deleted and edited bills stay visible', 'Reason needed to cancel']],
+    ]],
+];
+export const featureTotal = featureGroups.reduce((n, [, , list]) => n + list.length, 0);
+
+/** A sample activity list for the owner. */
+export const activity = [
+    ['9:12 am', 'Meera', 'made bill CL-2051', '₹340'],
+    ['9:40 am', 'Meera', 'changed 4 shirts to 3', '₹295'],
+    ['10:05 am', 'Divya', 'gave Hotel Bay its special rate', '₹4,180'],
+    ['11:20 am', 'Meera', 'cancelled CL-2049. Reason: customer took it back', '₹120'],
+    ['1:15 pm', 'Rahul', 'collected cash at the door', '₹612'],
+];
+
+export const connections = [
+    ['Online payment', 'UPI and cards through a gateway account in your name'],
+    ['WhatsApp and SMS', 'Bills and order updates from your own number'],
+    ['Maps', 'Pickup areas, addresses and routes'],
+    ['Accounts', 'Sales, expenses and tax as a file for your accountant'],
+    ['Printers', 'Receipt printers and garment tag printers'],
+    ['Scanners', 'QR and barcode, or the camera of a phone'],
+];
+
+/** [id, name, one line, how the day runs, what matters] */
+export const laundries = [
+    ['shop', 'Neighbourhood laundry', 'Walk-ins, regulars and a wash floor behind the counter.', ['Bill by piece or kilo', 'Print a tag for each piece', 'Tell the customer it is ready'], 'CMS and POS'],
+    ['dry', 'Dry cleaner', 'Suits, sarees and garments that need care notes.', ['Note stains and fabric at the counter', 'Photo before cleaning', 'Check again before packing'], 'CMS and POS'],
+    ['pickup', 'Pickup and delivery laundry', 'No counter needed. Orders come from the app.', ['Customer picks a slot', 'Rider scans the bag', 'Online payment before delivery'], 'Full bundle'],
+    ['chain', 'Several branches', 'Many counters, sometimes one wash plant.', ['Collect at any branch', 'Wash where there is room', 'Compare branches every day'], 'Full bundle'],
+    ['hotel', 'Hotel laundry', 'Linen by the hundred and guest clothes by the room.', ['Count what is sent and what returns', 'Guest orders by room number', 'One invoice a month'], 'CMS, POS and rider app'],
+    ['hospital', 'Hospital and clinic linen', 'High volume with separate handling.', ['Separate bags by department', 'Record each wash batch', 'Count before return'], 'CMS and POS'],
+    ['hostel', 'Hostels, gyms and staff housing', 'The same people every week.', ['Monthly plans by kilo or piece', 'Bag number for each person', 'Fixed collection days'], 'CMS, POS and customer app'],
+    ['franchise', 'Franchise', 'One brand, many owners.', ['Shared prices and offers', 'Separate accounts for each owner', 'Head office sees the totals'], 'Full bundle'],
+];
+
+/** Sample hotel linen: [item, sent, back, rate for a piece] */
+export const linen = [['Bedsheets', 60, 60, 25], ['Pillow covers', 120, 118, 10], ['Bath towels', 90, 90, 18], ['Napkins', 200, 196, 6]];
+
+/** What each person gains: [who, gain, points] */
+export const gains = [
+    ['For you, the owner', 'See the whole laundry from your phone', ['Sales, dues and late orders for every branch', 'Edited and cancelled bills stay visible', 'Know which service earns the most']],
+    ['For the counter', 'No more searching for whose shirt it is', ['A tag for every piece', 'Prices fill in by garment and service', 'Balance and washing notes come up by phone number']],
+    ['For the wash floor', 'Know what is due first', ['Orders in the order they are due', 'Stain and fabric notes on the tag', 'Pieces counted before packing']],
+    ['For your customers', 'Clean clothes without a trip', ['Pick a slot at home', 'Follow washing, ironing and delivery', 'Repeat last week’s wash']],
+    ['For riders', 'One list, no phone calls', ['Pickups and deliveries in the right order', 'A scan shows who has the bag', 'Cash collected is recorded']],
+    ['For your money', 'A flat price, and customers who stay yours', ['No fee or commission on orders', 'Your brand, your customer list', 'Updates and support for the year included']],
+];
+export const afterBuying = [
+    ['Setup', 'Your brand, services, prices and pickup areas go in. Staff and riders practise.'],
+    ['First week', 'Every piece has a tag. Questions about lost clothes have an answer.'],
+    ['First month', 'Regular customers book from the app, and the counter gets quieter.'],
+    ['After that', 'Add a branch, a hotel or another rider on the same system.'],
+];
+
+/** Why each part is worth having, for its own page. items: [gain, how, what it replaces] */
+export const payoff = {
+    counter: [
+        ['Every piece goes back to its owner', 'Each garment gets a tag with the order number and piece count.', 'marker pen and a guess'],
+        ['The same price at every counter', 'Rates fill in by garment and service, with express and hotel rates.', 'each person remembering prices'],
+        ['Balances are collected', 'An advance is recorded, and what is left shows at delivery.', 'a notebook of pending payments'],
+        ['Promises you can keep', 'The ready date comes from the services on the bill.', 'telling everyone “tomorrow”'],
+    ],
+    apps: [
+        ['Bookings come in after closing', 'Customers book at night for a slot you have opened.', 'missed calls and unread chats'],
+        ['Regulars come back more easily', 'One tap repeats last week’s wash, and offers bring quiet customers back.', 'waiting for them to remember you'],
+        ['No arguments about a missing bag', 'A scan records each handover between rider and store.', 'one person’s word against another’s'],
+        ['Keep all of what you charge', 'Your own app, with no commission on any order.', 'giving a share to a marketplace'],
+    ],
+};
+
+/** What each group of features gives the laundry. */
+export const featureGains = {
+    counter: 'Faster billing, correct prices and no mixed-up clothes.',
+    floor: 'Orders leave on time, complete and checked.',
+    road: 'More orders from home, with fewer calls to the store.',
+    owner: 'Clear numbers and full control, wherever you are.',
+};
+
+/** What each app earns for the owner. */
+export const appGains = {
+    customer: 'Customers book with you again and again, and stop calling to ask where their clothes are.',
+    rider: 'You know who holds each bag and how much cash each rider collected.',
+    store: 'You see late orders, low stock and the day’s sales while there is still time to act.',
+};
+
+/** What each kind of laundry gains. */
+export const laundryGains = {
+    shop: 'Less time at the counter and no lost garments.',
+    dry: 'A record of each garment’s condition protects you in a dispute.',
+    pickup: 'Take orders all day without renting a shopfront.',
+    chain: 'Run every branch from one screen.',
+    hotel: 'Settle linen counts and the monthly bill without a dispute.',
+    hospital: 'Trace each department’s linen from collection to return.',
+    hostel: 'Steady monthly income with a fixed collection routine.',
+    franchise: 'The same standard everywhere, with each owner’s money kept apart.',
+};

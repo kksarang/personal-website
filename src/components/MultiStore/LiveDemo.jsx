@@ -21,7 +21,7 @@ const useAutoplay = (on, stop) => {
     const live = useLive();
     useEffect(() => {
         if (!on) return undefined;
-        const order = [...live.orders].reverse().find((o) => NEXT[o.status]);
+        const order = [...live.orders].reverse().find((o) => !o.sample && NEXT[o.status]);
         const id = setTimeout(() => {
             if (order) {
                 actions[NEXT[order.status]](order.id);

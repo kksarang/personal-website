@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bike, Check, ChevronRight, MapPin, QrCode, Shirt, Star } from 'lucide-react';
+import { Bike, Check, Clock, MapPin, Phone as PhoneIcon, QrCode, Shirt, Star, Wallet } from 'lucide-react';
 import { journey, ORDER_ID } from '../../../data/cleanso';
 import { STAGES, T } from './theme';
 
@@ -12,20 +12,20 @@ export const Phone = ({ label, children, className = '' }) => (
 );
 
 export const Bar = ({ children }) => (
-    <div className="mt-auto p-3">
+    <div className="mt-auto shrink-0 p-3">
         <div className="rounded-xl py-2.5 text-center text-sm font-semibold" style={{ background: T.teal, color: '#fff' }}>{children}</div>
     </div>
 );
 
 export const Top = ({ title, sub }) => (
-    <div className="px-4 pb-3 pt-4" style={{ background: T.teal, color: '#fff' }}>
+    <div className="shrink-0 px-4 pb-3 pt-4" style={{ background: T.teal, color: '#fff' }}>
         <p className="text-base font-bold">{title}</p>
         <p style={{ color: '#cdeae6' }}>{sub}</p>
     </div>
 );
 
-export const RouteMap = ({ progress }) => (
-    <svg viewBox="0 0 230 120" className="block w-full shrink-0" style={{ background: '#e6efed' }}>
+export const RouteMap = ({ progress, short = false }) => (
+    <svg viewBox="0 0 230 120" preserveAspectRatio="xMidYMid slice" className={`block w-full shrink-0 ${short ? 'h-[5.5rem]' : ''}`} style={{ background: '#e6efed' }}>
         <g stroke="#fff" strokeWidth="9" fill="none">
             <path d="M-5 32H235M-5 88H235M48 -5V125M126 -5V125M196 -5V125" />
         </g>
@@ -58,63 +58,80 @@ const BookingBody = () => (
     </>
 );
 
-export const CustomerPhone = ({ step, className }) => (
-    <Phone label={`Customer app: ${journey[step].customer}`} className={className}>
-        {step === 0 ? <BookingBody /> : (
-            <>
-                <Top title={step === 5 ? 'All done' : STAGES[step]} sub={`Order ${ORDER_ID}`} />
-                {step === 1 || step === 4 ? <RouteMap progress={0.62} /> : null}
-                <ol className="space-y-2.5 p-4">
-                    {STAGES.map((s, i) => (
-                        <li key={s} className="flex items-center gap-3" style={{ color: i <= step ? T.ink : '#7d9390' }}>
-                            <span className="grid h-5 w-5 place-items-center rounded-full border-2" style={{ borderColor: i <= step ? T.teal : '#c2d3d0', background: i <= step ? T.teal : '#fff', color: '#fff' }}>
-                                {i <= step ? <Check className="h-3 w-3" strokeWidth={3} /> : null}
-                            </span>
-                            <span className={i === step ? 'font-bold' : ''}>{s}</span>
-                        </li>
-                    ))}
-                </ol>
-                {step === 5 ? (
-                    <div className="mx-4 flex gap-1" style={{ color: '#d98e04' }}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} className="h-6 w-6 fill-current" />)}</div>
-                ) : null}
-                <Bar>{step === 5 ? 'Order again' : step >= 2 ? 'Pay ₹780' : 'Contact rider'}</Bar>
-            </>
-        )}
-    </Phone>
+const Row = ({ icon, title, sub, end, on }) => (
+    <div className="flex items-center gap-2.5 rounded-xl border p-2" style={{ borderColor: on ? T.teal : T.line, background: on ? T.soft : '#fff' }}>
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg" style={{ background: on ? '#fff' : T.soft, color: T.teal }}>{React.createElement(icon, { className: 'h-4 w-4' })}</span>
+        <span className="min-w-0 flex-1"><b className="block truncate font-semibold">{title}</b><span className="block truncate" style={{ color: T.muted }}>{sub}</span></span>
+        {end ? <b className="shrink-0">{end}</b> : null}
+    </div>
 );
+const Stats = ({ items }) => (
+    <div className="grid grid-cols-3 gap-1.5 text-center">
+        {items.map(([v, l]) => <div key={l} className="rounded-xl border bg-white py-1.5" style={{ borderColor: T.line }}><b className="block text-sm">{v}</b><span className="text-xs" style={{ color: T.muted }}>{l}</span></div>)}
+    </div>
+);
+const NOTE = [null, [Clock, 'Rahul arrives in 8 min', 'Pickup slot 10 to 12'], [Shirt, '11 pieces counted', 'All tagged at the store'], [Clock, 'Ready tomorrow, 6 pm', 'Wash in progress'], [Clock, 'Arriving in 12 min', 'Rahul has your bag'], [Wallet, '₹780 paid by UPI', 'Receipt sent']];
+
+export const CustomerPhone = ({ step, className }) => {
+    const moving = step === 1 || step === 4;
+    return (
+        <Phone label={`Customer app: ${journey[step].customer}`} className={className}>
+            {step === 0 ? <BookingBody /> : (
+                <>
+                    <Top title={step === 5 ? 'All done' : STAGES[step]} sub={`Order ${ORDER_ID}`} />
+                    {moving ? <RouteMap progress={0.62} short /> : null}
+                    <div className="p-3 pb-0"><Row icon={NOTE[step][0]} title={NOTE[step][1]} sub={NOTE[step][2]} on /></div>
+                    <ol className={`grid px-4 py-3 ${moving ? 'grid-flow-col grid-cols-2 grid-rows-3 gap-x-2 gap-y-2 text-xs' : 'gap-y-1.5'}`}>
+                        {STAGES.map((s, i) => (
+                            <li key={s} className="flex items-center gap-2" style={{ color: i <= step ? T.ink : '#5f7774' }}>
+                                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full border-2" style={{ borderColor: i <= step ? T.teal : '#c2d3d0', background: i <= step ? T.teal : '#fff', color: '#fff' }}>
+                                    {i <= step ? <Check className="h-3 w-3" strokeWidth={3} /> : null}
+                                </span>
+                                <span className={i === step ? 'font-bold' : ''}>{s}</span>
+                            </li>
+                        ))}
+                    </ol>
+                    {step === 5 ? (
+                        <div className="mx-4 flex gap-1" style={{ color: '#d98e04' }}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} className="h-5 w-5 fill-current" />)}</div>
+                    ) : null}
+                    <Bar>{step === 5 ? 'Order again' : step >= 2 ? 'Pay ₹780' : 'Contact rider'}</Bar>
+                </>
+            )}
+        </Phone>
+    );
+};
 
 export const RiderPhone = ({ step, className }) => {
     const delivery = step >= 4;
     const active = step === 1 || step === 4;
     return (
         <Phone label={`Rider app: ${journey[step].rider}`} className={className}>
-            <Top title={active ? (delivery ? 'Deliver now' : 'Collect now') : step === 2 ? 'Hand over' : 'Your jobs'} sub={step === 5 ? 'Job closed' : 'Online'} />
+            <Top title={active ? (delivery ? 'Deliver now' : 'Collect now') : step === 2 ? 'Hand over' : 'Your jobs'} sub={step === 5 ? 'Job closed' : active ? `${ORDER_ID}, 1.8 km away` : 'Online, Kakkanad route'} />
             {active ? (
                 <>
-                    <RouteMap progress={0.45} />
-                    <div className="space-y-2.5 p-4">
-                        <p className="flex items-center gap-2 font-semibold"><MapPin className="h-4 w-4" style={{ color: '#e2571b' }} />Kakkanad, Kochi</p>
-                        <p style={{ color: T.muted }}>{delivery ? '1 bag, 11 pieces' : '1 bag to collect'}</p>
-                        <p style={{ color: T.muted }}>Order {ORDER_ID}</p>
+                    <RouteMap progress={0.45} short />
+                    <div className="space-y-1.5 p-3 pb-0">
+                        <Row icon={MapPin} title="Flat 4B, Kakkanad" sub="Gate 2, ask for the lift" />
+                        <Row icon={PhoneIcon} title="Call Anu" sub={delivery ? '1 bag, 11 pieces' : '1 bag to collect'} />
+                        <Row icon={delivery ? Wallet : Clock} title={delivery ? 'Collect ₹780' : 'Slot 10 to 12'} sub={delivery ? 'Cash or UPI' : 'On time'} end={delivery ? 'Due' : '8 min'} on />
                     </div>
                     <Bar>{delivery ? 'Mark delivered' : 'Scan bag'}</Bar>
                 </>
             ) : step === 2 ? (
                 <>
-                    <div className="grid flex-1 place-items-center"><QrCode className="h-32 w-32" strokeWidth={1.3} /></div>
-                    <p className="px-6 text-center" style={{ color: T.muted }}>Show this code at the counter for {ORDER_ID}.</p>
+                    <div className="mx-3 mt-3 grid flex-1 place-items-center rounded-2xl border bg-white" style={{ borderColor: T.line }}><QrCode className="h-28 w-28" strokeWidth={1.3} /></div>
+                    <div className="space-y-1.5 p-3 pb-0">
+                        <Row icon={Check} title={ORDER_ID} sub="Scanned at counter 1" on />
+                        <Row icon={QrCode} title="CL-2049" sub="Next bag to scan" />
+                    </div>
                     <Bar>Bag handed over</Bar>
                 </>
             ) : (
                 <>
-                    <div className="space-y-2 p-3">
-                        {[['Pickup', 'Edappally', '10:15'], ['Delivery', 'Vyttila', '11:00'], ['Pickup', 'Palarivattom', '11:40']].map(([k, a, t]) => (
-                            <div key={a} className="flex items-center gap-2.5 rounded-xl border bg-white p-3" style={{ borderColor: T.line }}>
-                                <Bike className="h-5 w-5" style={{ color: T.teal }} />
-                                <span className="flex-1"><b className="block font-semibold">{k}</b><span style={{ color: T.muted }}>{a}</span></span>
-                                <span>{t}</span>
-                                <ChevronRight className="h-4 w-4" style={{ color: T.muted }} />
-                            </div>
+                    <div className="space-y-1.5 p-3 pb-0">
+                        <Stats items={[[step === 5 ? '6' : '4', 'Done'], ['3', 'Left'], ['₹612', 'Cash']]} />
+                        {[['Pickup, 2.1 km', 'Edappally', '10:15'], ['Delivery, ₹340', 'Vyttila', '11:00'], ['Pickup, 3.4 km', 'Palarivattom', '11:40']].map(([k, a, t], i) => (
+                            <Row key={a} icon={Bike} title={k} sub={a} end={t} on={!i} />
                         ))}
                     </div>
                     <Bar>{step === 5 ? 'Next job' : 'Start first job'}</Bar>

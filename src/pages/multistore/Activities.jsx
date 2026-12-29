@@ -1,6 +1,8 @@
 import React from 'react';
 import Planner from '../../components/MultiStore/Planner';
+import Payoff from '../../components/MultiStore/Payoff';
 import { PageTop, Section } from '../../components/MultiStore/parts';
+import { payoff } from '../../data/multistoreSaas';
 import { Btn, SectionHead } from '../../components/KkSystems/kit';
 import { featureStatus, M } from '../../data/multistore';
 import { activityGroups } from '../../data/multistoreActivities';
@@ -15,6 +17,7 @@ export default function Activities() {
                 <SectionHead title="Plan your own platform" text="Pick the nearest business. We suggest a start, and you change it." />
                 <div className="mt-10"><Planner /></div>
             </Section>
+            <Payoff title="Why run it all in one place" items={payoff.activities} link={[`${M}/pricing`, 'See what it costs']} />
             <Section>
                 <SectionHead title="What each side does" text="Every activity has two ends. One person does the work, another keeps it moving." />
                 {activityGroups.map((g) => (

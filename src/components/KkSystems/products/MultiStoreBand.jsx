@@ -4,17 +4,18 @@ import { ArrowRight, Store } from 'lucide-react';
 import { M } from '../../../data/multistore';
 import { counters } from '../../../data/multistorePos';
 import { inr, plans } from '../../../data/multistorePricing';
-import { FROM_DAY } from '../../../data/multistoreSaas';
+import { FROM_DAY, gains } from '../../../data/multistoreSaas';
 import AppTabs from '../../MultiStore/AppTabs';
 import HeroScreens from '../../MultiStore/HeroScreens';
 import { Btn } from '../kit';
+import GainList from './GainList';
 
 const SHOWN = ['hotel', 'restaurant', 'grocery', 'bakery', 'salon', 'clinic', 'auto', 'textile', 'gym', 'laundry', 'education', 'wholesale'].map((id) => counters.find((c) => c.id === id));
 const PARTS = [['billing', 'Billing and reports'], ['activities', 'Activities you can switch on'], ['growth', 'Growing to more branches'], ['saas', 'Why SaaS']];
 
 /** The main product: its colours, its price, its businesses and its apps. */
 const MultiStoreBand = () => (
-    <section id="multistore" aria-labelledby="multistore-name" className="ms-band scroll-mt-32 pt-8 sm:pt-10">
+    <section id="multistore" aria-labelledby="multistore-name" className="ms-band scroll-mt-32 pt-16 sm:pt-20">
         <div className="ms-dark relative overflow-hidden rounded-[1.75rem]">
             <div className="grid gap-12 px-6 pt-9 sm:px-12 sm:pt-12 lg:min-h-[34rem] lg:grid-cols-[1fr_1.12fr] lg:items-center lg:gap-14 lg:py-14">
                 <div>
@@ -32,7 +33,7 @@ const MultiStoreBand = () => (
                 <h3 className="text-xl font-bold">From</h3>
                 <p className="ex-display text-7xl font-bold leading-none tabular-nums">{FROM_DAY}</p>
                 <p className="mt-2 text-lg">a day for up to {plans[0].shops} branches, paid yearly</p>
-                <ul className="mt-6">{plans.map((p) => <li key={p.id} className="border-t" style={{ borderColor: '#e2a988' }}><Link to={`${M}/order?plan=${p.id}&pay=month`} className="flex min-h-12 items-center justify-between gap-3 hover:underline"><span><b>{p.name}</b>, {p.shops} branches</span><span className="tabular-nums">{inr(p.month)} a month</span></Link></li>)}</ul>
+                <ul className="mt-6">{plans.map((p) => <li key={p.id} className="border-t" style={{ borderColor: '#e2a988' }}><Link to={`${M}/order?plan=${p.id}&pay=month`} className="flex min-h-12 items-center justify-between gap-3 hover:underline"><span><b>{p.name}</b><span className="lg:max-xl:hidden">, {p.shops} branches</span></span><span className="whitespace-nowrap tabular-nums">{inr(p.month)} a month</span></Link></li>)}</ul>
                 <Link to={`${M}/pricing`} className="ex-link mt-auto w-fit pt-6">Compare the prices</Link>
             </div>
             <div className="flex flex-col rounded-[1.75rem] border border-ex-line bg-ex-surface p-6 sm:p-8">
@@ -47,6 +48,7 @@ const MultiStoreBand = () => (
             </nav>
         </div>
 
+        <GainList title="What your business gains" people={gains} />
         <div className="mt-4 rounded-[1.75rem] border border-ex-line bg-ex-surface p-4 sm:p-10">
             <h3 className="mb-7 text-[clamp(1.75rem,3vw,2.75rem)] font-bold leading-[1.05] max-sm:px-2 max-sm:pt-3">Try the five apps here</h3>
             <AppTabs />

@@ -2,7 +2,9 @@ import React from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import PosDemo from '../../components/MultiStore/PosDemo';
 import PosTrades from '../../components/MultiStore/PosTrades';
+import Payoff from '../../components/MultiStore/Payoff';
 import { Faqs, PageTop, Section } from '../../components/MultiStore/parts';
+import { payoff } from '../../data/multistoreSaas';
 import { Btn, SectionHead } from '../../components/KkSystems/kit';
 import { M } from '../../data/multistore';
 import { counters, hotelDoes, posDoes, posHardware, posModes, posSteps, roomBill } from '../../data/multistorePos';
@@ -31,6 +33,7 @@ export default function Pos() {
                 <SectionHead title="Try the counter" text={`${counters.length} kinds of business. Pick yours, add items, keep a second bill open and take the payment.`} />
                 <div className="mt-10"><PosDemo key={key} start={params.get('for') || 'hotel'} /></div>
             </Section>
+            <Payoff title="What this POS does for your business" items={payoff.pos} link={[`${M}/pricing`, 'See what it costs']} note="One POS counter is included in every plan. We build it for your business and agree the date before you pay." />
             <Section id="businesses">
                 <SectionHead title="Find your counter" text="Each one opens with its own bills and sample items." />
                 <div className="mt-10"><PosTrades /></div>
@@ -43,7 +46,7 @@ export default function Pos() {
                         <dl className="mt-8 border-t-2 border-ex-ink">{hotelDoes.map(([name, text]) => <div key={name} className="grid gap-x-6 border-b border-ex-line py-4 sm:grid-cols-[14rem_1fr]"><dt className="text-lg font-bold">{name}</dt><dd className="text-lg text-ex-muted">{text}</dd></div>)}</dl>
                         <p className="mt-4 text-ex-muted">Built to order with your rooms and rates.</p>
                     </div>
-                    <div className="ms-light self-center rounded-2xl p-6 sm:p-8" style={{ background: '#fff' }}>
+                    <div className="ms-light self-center rounded-2xl border border-ex-line p-6 sm:p-8" style={{ background: '#fff' }}>
                         <h3 className="text-2xl font-bold">Room 204</h3><p className="text-ex-muted">Sample bill at check-out</p>
                         <ul className="mt-5">{roomBill.map(([from, what, amount]) => <li key={what} className="flex justify-between gap-4 border-t border-ex-line py-3 text-lg"><span><b className="block font-semibold">{what}</b><span className="text-ex-muted">{from}</span></span><span className="tabular-nums">{inr(amount)}</span></li>)}</ul>
                         <p className="flex items-baseline justify-between border-t-2 border-ex-ink pt-4 text-lg">To pay <b className="ex-display text-4xl tabular-nums">{inr(roomBill.reduce((n, r) => n + r[2], 0))}</b></p>

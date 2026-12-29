@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Phone, Web } from '../../components/MultiStore/Devices';
 import LiveDemo from '../../components/MultiStore/LiveDemo';
+import Payoff from '../../components/MultiStore/Payoff';
 import { PageTop, Section } from '../../components/MultiStore/parts';
+import { payoff } from '../../data/multistoreSaas';
 import { Btn, Container } from '../../components/KkSystems/kit';
 import { M } from '../../data/multistore';
 
@@ -28,6 +30,7 @@ export default function Demo() {
                 <LiveDemo />
                 <p className="mt-6 max-w-3xl text-lg text-ex-muted">This is a working sample of how the apps talk. The customer app, delivery partner app and installed POS are built for each business, with your name and items.</p>
             </Section>
+            <Payoff title="What this means for your business" items={payoff.demo} link={[`${M}/order?with=pos,customerapp,partnerapp`, 'Ask for these apps']} />
             <section>
                 <Container className="pb-16 pt-12 sm:pt-16">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
@@ -35,7 +38,7 @@ export default function Demo() {
                         <p className="max-w-md text-lg text-ex-muted">The Team app and the Manager app, made for ordering between branches. These are the real apps with sample data.</p>
                     </div>
                     <div className="mt-10 grid gap-12">
-                        <div className="relative -mx-5 h-[min(52rem,calc(100svh-5rem))] min-h-[36rem] overflow-hidden sm:mx-0 sm:rounded-2xl" style={{ background: '#17212b' }}>
+                        <div className="ms-dark relative -mx-5 h-[min(52rem,calc(100svh-5rem))] min-h-[36rem] overflow-hidden sm:mx-0 sm:rounded-2xl">
                             {state === 'idle' ? (
                                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-5">
                                     <div className="flex w-full max-w-3xl items-end justify-center gap-5" aria-hidden="true"><div className="w-28 sm:w-44"><Phone src="/assets/multistore/flow-team-1.webp" alt="" /></div><div className="flex-1 max-sm:hidden"><Web src="/assets/multistore/web-orders.webp" alt="" /></div></div>

@@ -32,6 +32,7 @@ export const productDetails = {
     },
     bakery: {
         short: 'Bakery',
+        gain: 'Bake what sells, and waste less at closing',
         color: '#d9a066',
         madeFor: 'Bakeries and cake shops',
         runsOn: 'Any browser: counter PC, tablet or phone',
@@ -45,6 +46,7 @@ export const productDetails = {
     },
     infopark: {
         short: 'InfoparkDaily',
+        gain: 'Reach people who work in Kerala’s IT parks every day',
         color: '#f2b705',
         madeFor: 'Job seekers and staff in Kerala’s IT parks',
         runsOn: 'Website and mobile app',
@@ -58,6 +60,7 @@ export const productDetails = {
     },
     erp: {
         short: 'ERP',
+        gain: 'Customers, projects and stock stop living in separate files',
         color: '#c3d0db',
         madeFor: 'Companies with projects, stock and several teams',
         runsOn: 'Web console',
@@ -70,6 +73,7 @@ export const productDetails = {
     },
     saas: {
         short: 'SaaS',
+        gain: 'Launch your own subscription product from a working base',
         color: '#7f97b5',
         madeFor: 'Founders starting a subscription product',
         runsOn: 'Web console',
@@ -82,6 +86,7 @@ export const productDetails = {
     },
     ai: {
         short: 'Assistant',
+        gain: 'Turn a rough idea into a plan you can discuss',
         color: '#e6c9b4',
         madeFor: 'Teams planning a new system',
         runsOn: 'Web preview',

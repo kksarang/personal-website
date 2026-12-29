@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Gains from '../../components/MultiStore/Gains';
 import HeroScreens from '../../components/MultiStore/HeroScreens';
 import BusinessBoard from '../../components/MultiStore/BusinessBoard';
 import BillingDemo from '../../components/MultiStore/billing/BillingDemo';
@@ -12,7 +13,7 @@ import TradeStrip from '../../components/MultiStore/TradeStrip';
 import { Faqs, Section } from '../../components/MultiStore/parts';
 import { Btn, Container, SectionHead } from '../../components/KkSystems/kit';
 import { changes, faqGroups, M, timeline } from '../../data/multistore';
-import { FROM_DAY } from '../../data/multistoreSaas';
+import { afterBuying, FROM_DAY, gains } from '../../data/multistoreSaas';
 
 const TOP = faqGroups.flatMap((g) => g.items).filter((_, i) => [1, 2, 5, 8, 12].includes(i));
 
@@ -32,6 +33,12 @@ export default function Home() {
                 </div>
                 <TradeStrip />
             </section>
+
+            <Section id="gains">
+                <SectionHead title="What your business gains" text="One subscription changes the day for everyone, not only for the owner." />
+                <div className="mt-10"><Gains people={gains} /></div>
+                <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{afterBuying.map(([when, what]) => <li key={when} className="border-t-2 border-ex-ink pt-5"><h3 className="text-2xl font-bold">{when}</h3><p className="mt-2 text-lg text-ex-muted">{what}</p></li>)}</ol>
+            </Section>
 
             <Section id="saas">
                 <SectionHead title="Low cost and fast. Check both." text="It is a subscription. Hosting, updates and support are in the price, and there is no server to buy." action={<Link to={`${M}/saas`} className="ex-link">Why SaaS</Link>} />
@@ -68,10 +75,7 @@ export default function Home() {
                 <div className="mt-10"><Planner /></div>
             </Section>
 
-            <Section>
-                <Section>
-                <Section>
-                <Section id="prices">
+            <Section id="prices">
                 <SectionHead title="Pay monthly, yearly or once" text="Everything ready is in every plan. Choose by the number of branches." action={<Link to={`${M}/pricing`} className="ex-link">Compare and calculate</Link>} />
                 <div className="mt-10"><PriceTable /></div>
             </Section>

@@ -3,7 +3,7 @@ import { Printer } from 'lucide-react';
 import { inr } from '../../../data/multistorePricing';
 import { printBill } from '../billing/books';
 import { Bar, Big, Pick, Quiet, Tiles } from './pieces';
-import { actions, ago, asBill, listText, SHOPS, useLive, useNow } from './store';
+import { actions, ago, asBill, listText, personOf, SHOPS, useLive, useNow } from './store';
 
 const LABEL = { new: 'New', preparing: 'Preparing', ready: 'Waiting for rider', onway: 'On the way' };
 
@@ -34,7 +34,7 @@ const CounterApp = () => {
                     {open.map((o) => (
                         <li key={o.id} className={`rounded-xl border-2 bg-ex-bg p-3.5 ${o.status === 'new' ? 'border-ex-accent' : 'border-transparent'}`}>
                             <p className="flex justify-between gap-3"><b>{o.id}, {o.kind === 'app' ? 'customer app' : 'counter'}</b><span className="text-ex-muted">{ago(now, o.times[o.status])}</span></p>
-                            <p className="mt-1">{listText(o.lines)}</p>
+                            <p className="mt-1">{listText(o.lines)}</p><p className="text-ex-muted">{personOf(o.id).name}, {personOf(o.id).place}</p>
                             <p className="mt-1 flex justify-between"><span className="font-semibold text-ex-accent-text">{LABEL[o.status]}</span><b>{inr(o.total)}</b></p>
                             {o.status === 'new' ? <div className="mt-3 flex gap-2"><Big className="flex-1" onClick={() => actions.accept(o.id)}>Accept</Big><Quiet onClick={() => actions.decline(o.id)}>Decline</Quiet></div> : null}
                             {o.status === 'preparing' ? <Big className="mt-3 w-full" onClick={() => actions.ready(o.id)}>Ready</Big> : null}

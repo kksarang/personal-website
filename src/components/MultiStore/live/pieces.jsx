@@ -1,5 +1,5 @@
 import React from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { CakeSlice, CupSoda, Egg, House, Milk, Minus, Plus, Sandwich, Shirt, Soup, Sparkles, UtensilsCrossed, WashingMachine, Wheat } from 'lucide-react';
 import { inr } from '../../../data/multistorePricing';
 import { TRIP, useNow } from './store';
 
@@ -10,13 +10,25 @@ export const Pick = ({ on, children, ...rest }) => <button type="button" aria-pr
 /** The blue bar at the top of every app. */
 export const Bar = ({ title, children }) => <div className="ms-dark flex min-h-[3.75rem] shrink-0 items-center justify-between gap-3 px-4"><h4 className="text-xl font-bold">{title}</h4>{children}</div>;
 
+const ICONS = { Rice: UtensilsCrossed, Breads: Sandwich, Curries: Soup, Drinks: CupSoda, Staples: Wheat, Dairy: Milk, Snacks: CakeSlice, Home: House, 'Wash and iron': WashingMachine, 'Iron only': Shirt, 'Dry clean': Sparkles };
+/** A small picture for an item, by its group. */
+export const Thumb = ({ group, className = 'h-14 w-14' }) => <span className={`grid shrink-0 place-items-center rounded-xl bg-ex-accent-dim text-ex-accent-text ${className}`} aria-hidden="true">{React.createElement(ICONS[group] || Egg, { className: 'h-6 w-6' })}</span>;
+
+/** The buttons at the bottom of a phone app. tabs: [id, label, icon] */
+export const Tabs = ({ tabs, at, go, label }) => (
+    <div role="group" aria-label={label} className="grid shrink-0 border-t border-ex-line" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)`, background: '#fff' }}>
+        {tabs.map(([id, name, icon, count]) => <button key={id} type="button" aria-pressed={id === at} onClick={() => go(id)} className={`relative flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 text-sm font-semibold ${id === at ? 'text-ex-accent-text' : 'text-ex-muted'}`}>{React.createElement(icon, { className: 'h-5 w-5', 'aria-hidden': true })}{name}{count ? <span className="absolute right-1/4 top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-ex-accent px-1 text-xs text-ex-on-accent">{count}</span> : null}</button>)}
+    </div>
+);
+
 export const Items = ({ items, cart, change, soldOut, columns = '' }) => (
     <ul className={`grid gap-x-5 ${columns}`}>
         {items.map((i) => {
             const out = soldOut.includes(i.name);
             const qty = cart[i.name] || 0;
             return (
-                <li key={i.name} className="flex min-h-[3.75rem] items-center gap-2 border-b border-ex-line py-1.5">
+                <li key={i.name} className="flex min-h-[4.75rem] items-center gap-3 border-b border-ex-line py-2.5">
+                    <Thumb group={i.group} />
                     <span className={`min-w-0 flex-1 leading-tight ${out ? 'text-ex-faint' : ''}`}><b className="block font-semibold">{i.name}</b><span className="text-ex-muted">{out ? 'Sold out' : inr(i.price)}</span></span>
                     {qty ? <><button type="button" onClick={() => change(i.name, -1)} aria-label={`One less ${i.name}`} className="grid h-11 w-9 place-items-center rounded-lg bg-ex-surface-2"><Minus className="h-4 w-4" /></button><b className="w-5 text-center tabular-nums">{qty}</b></> : null}
                     <button type="button" disabled={out} onClick={() => change(i.name, 1)} aria-label={`Add ${i.name}`} className="grid h-11 w-11 place-items-center rounded-lg bg-ex-accent-dim text-ex-accent-text disabled:opacity-40"><Plus className="h-5 w-5" /></button>
