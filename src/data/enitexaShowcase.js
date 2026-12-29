@@ -90,13 +90,13 @@ export const heroShowcase = [
 /** status: Live | Demo | In development. Shown to visitors, so keep it accurate. */
 export const products = [
     {
-        id: 'orders',
-        name: 'Enitexa.Ai Orders',
+        id: 'multistore',
+        name: 'Enitexa MultiStore',
         status: 'Available',
-        summary: 'Our main product: two apps to manage your business. Shops order from the Shop app, and you run orders, products, stock, staff and sales from the Admin app.',
-        points: ['Shop app and Admin app', 'Total to prepare, added up for you', 'Optional website and CMS'],
-        primary: { label: 'See the two apps', to: '/enitexa.ai/products/orders' },
-        secondary: { label: 'Website and CMS', to: '/enitexa.ai/products/orders#cms' },
+        summary: 'Our main product: multi-store management software with two apps. Shops order from the Shop app, and you run orders, products, prices and sales from the Admin app.',
+        points: ['Shop app and Admin app', 'Total to prepare, added up for you', 'Monthly, yearly or one-time price'],
+        primary: { label: 'Visit the MultiStore site', to: '/enitexa.ai/multistore' },
+        secondary: { label: 'See prices', to: '/enitexa.ai/multistore/pricing' },
     },
     {
         id: 'cleanso',

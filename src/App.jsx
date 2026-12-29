@@ -7,7 +7,17 @@ import ErrorBoundary from './components/ErrorBoundary';
 import SeoManager from './components/SeoManager';
 import { lazyRoute } from './utils/lazyRoute';
 
-const OrdersProduct = lazyRoute(() => import('./pages/kksystems/OrdersProduct'));
+const MultiStoreLayout = lazyRoute(() => import('./layouts/MultiStoreLayout'));
+const MsHome = lazyRoute(() => import('./pages/multistore/Home'));
+const MsShopApp = lazyRoute(() => import('./pages/multistore/ShopApp'));
+const MsAdminApp = lazyRoute(() => import('./pages/multistore/AdminApp'));
+const MsFeatures = lazyRoute(() => import('./pages/multistore/Features'));
+const MsDemo = lazyRoute(() => import('./pages/multistore/Demo'));
+const MsBusinesses = lazyRoute(() => import('./pages/multistore/Businesses'));
+const MsPricing = lazyRoute(() => import('./pages/multistore/Pricing'));
+const MsStart = lazyRoute(() => import('./pages/multistore/Start'));
+const MsQuestions = lazyRoute(() => import('./pages/multistore/Questions'));
+const MsBuy = lazyRoute(() => import('./pages/multistore/Buy'));
 const ProjectDetail = lazyRoute(() => import('./components/Projects/ProjectDetail'));
 const WorkPage = lazyRoute(() => import('./components/Work/WorkPage'));
 const LearningPage = lazyRoute(() => import('./components/Learning/LearningPage'));
@@ -99,6 +109,21 @@ function App() {
               <Route path="our-projects/:projectSlug" element={<ProjectDetail />} />
             </Route>
 
+            {/* MultiStore: its own website inside Enitexa.Ai */}
+            <Route path="/enitexa.ai/multistore" element={<MultiStoreLayout />}>
+              <Route index element={<MsHome />} />
+              <Route path="shop-app" element={<MsShopApp />} />
+              <Route path="admin-app" element={<MsAdminApp />} />
+              <Route path="features" element={<MsFeatures />} />
+              <Route path="demo" element={<MsDemo />} />
+              <Route path="businesses" element={<MsBusinesses />} />
+              <Route path="pricing" element={<MsPricing />} />
+              <Route path="start" element={<MsStart />} />
+              <Route path="questions" element={<MsQuestions />} />
+              <Route path="order" element={<MsBuy />} />
+              <Route path="*" element={<Navigate to="/enitexa.ai/multistore" replace />} />
+            </Route>
+
             {/* New Company Website Layout Wrap */}
             <Route path="/enitexa.ai" element={<KksystemsLayout />}>
               <Route index element={<KksystemsHome />} />
@@ -106,7 +131,7 @@ function App() {
               <Route path="services/saas-product-development" element={<SaaSDevelopment />} />
               <Route path="services/:slug" element={<ServiceDetail />} />
               <Route path="products" element={<KksystemsProducts />} />
-              <Route path="products/orders" element={<OrdersProduct />} />
+              <Route path="products/orders" element={<Navigate to="/enitexa.ai/multistore" replace />} />
               <Route path="products/bakery" element={<BakeryDemo />} />
               <Route path="work" element={<KksystemsWork />} />
               <Route path="work/:id" element={<KksystemsWorkDetails />} />

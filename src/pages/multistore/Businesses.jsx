@@ -19,7 +19,7 @@ export default function Businesses() {
         <>
             <PageTop title="Your trade, your words, the same two apps" text="If shops or branches order from one main place, MultiStore fits. Pick a trade to see how a day looks." />
             <Section>
-                <div className="grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-14">
+                <div id={picked.id} className="grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-14">
                     <div role="group" aria-label="Trades" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:flex-col lg:gap-1">
                         {trades.map((t) => <button key={t.id} type="button" aria-pressed={t === picked} onClick={() => navigate(`#${t.id}`, { replace: true, preventScrollReset: true })} className={`min-h-12 shrink-0 rounded-lg px-4 py-2.5 text-left text-lg font-semibold ${t === picked ? 'bg-ex-ink text-ex-bg' : 'bg-ex-surface hover:bg-ex-surface-2 lg:bg-transparent'}`}>{t.name}</button>)}
                     </div>

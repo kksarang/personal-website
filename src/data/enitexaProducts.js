@@ -12,8 +12,8 @@ export const statusNotes = {
 
 /** screens: { label, url, image } for a browser, or { label, phones } for app screens. */
 export const productDetails = {
-    orders: {
-        short: 'Orders',
+    multistore: {
+        short: 'MultiStore',
         color: '#17212b',
         madeFor: 'Any business that supplies its own shops',
         runsOn: 'Android phones and tablets',
@@ -22,7 +22,7 @@ export const productDetails = {
             ['Track and prepare', 'shop-order-preparing', 'admin-prepare'],
             ['Shop home and dashboard', 'shop-home', 'admin-dashboard'],
             ['Stock and profit', 'admin-inventory', 'admin-analytics'],
-        ].map(([label, ...names]) => ({ label, phones: names.map((n) => [work(`orders/${n}`), `${n.startsWith('shop') ? 'Shop' : 'Admin'} app screen: ${label.toLowerCase()}`]) })),
+        ].map(([label, ...names]) => ({ label, phones: names.map((n) => [`/assets/multistore/${n}.webp`, `${n.startsWith('shop') ? 'Shop' : 'Admin'} app screen: ${label.toLowerCase()}`]) })),
     },
     cleanso: {
         short: 'Cleanso',
@@ -103,9 +103,9 @@ export const setupSteps = [
 ];
 
 export const productFaqs = [
-    { q: 'Can I start using one of these today?', a: 'Yes. Enitexa.Ai Orders, our Shop app and Admin app, can be set up for your business now, and InfoparkDaily is live. The bakery system, ERP, SaaS console and assistant are demos with sample data, and Cleanso is in development. Each one shows how the system works; we then set up a version for your business.' },
+    { q: 'Can I start using one of these today?', a: 'Yes. Enitexa MultiStore, our Shop app and Admin app, can be set up for your business now, and InfoparkDaily is live. The bakery system, ERP, SaaS console and assistant are demos with sample data, and Cleanso is in development. Each one shows how the system works; we then set up a version for your business.' },
     { q: 'Can you change a product to suit my business?', a: 'Yes. Your logo, prices, branches, staff roles, bill format, languages and reports can all change. We list every change in the plan before work starts.' },
-    { q: 'How much does it cost?', a: 'Cleanso has yearly prices on its own page. For the others, the price depends on the features and the number of apps you need. Tell us what you want and we will send a costed plan.' },
+    { q: 'How much does it cost?', a: 'MultiStore and Cleanso have prices on their own pages. For the others, the price depends on the features and the number of apps you need. Tell us what you want and we will send a costed plan.' },
     { q: 'What is the difference between a product and a build to order?', a: 'A product already has working screens you can open. A build to order starts from a scope we know well, but the software is made for you.' },
     { q: 'Can it work with the tools I already use?', a: 'Often, yes. Payment gateways, WhatsApp, maps, accounting tools and barcode printers are common requests. Tell us which ones you use and we will check before we quote.' },
 ];

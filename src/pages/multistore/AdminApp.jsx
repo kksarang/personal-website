@@ -18,7 +18,7 @@ export default function AdminApp() {
             <PageTop title="The Admin app: the whole business in your hand" text="Orders from every shop, what to prepare, products, prices, sales and profit. On your phone, wherever you are.">
                 <Btn to={`${M}/demo`} arrow>Open it in the demo</Btn><Btn to={`${M}/pricing`} variant="ghost">See prices</Btn>
             </PageTop>
-            <Container className="contents"><div className="sticky top-[4.5rem] z-30 mx-auto w-full max-w-[82rem] px-5 sm:px-8"><SectionTabs items={tabs} base={`${M}/admin-app`} label="Parts of the Admin app" className="" /></div></Container>
+            <div className="sticky top-[4.5rem] z-30 border-b border-ex-line bg-ex-bg"><Container><SectionTabs items={tabs} base={`${M}/admin-app`} label="Parts of the Admin app" className="border-b-0" /></Container></div>
             {adminGroups.map((g, i) => (
                 <Section key={g.id} id={g.id} tint={i % 2 === 1}>
                     <SectionHead title={g.name} text={g.text} />

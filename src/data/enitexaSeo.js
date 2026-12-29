@@ -21,9 +21,9 @@ export const enitexaSeo = {
       'Mobile app development, React and Angular websites, Django backends, MySQL databases, SaaS, UI/UX, logo design, digital marketing and SEO.',
   },
   '/enitexa.ai/products': {
-    title: 'Business Apps: Orders, Laundry, Bakery, ERP | Enitexa.Ai',
+    title: 'Business Software: MultiStore, Laundry, ERP | Enitexa.Ai',
     description:
-      'Shop and Admin apps to manage your business, Cleanso laundry software, a bakery system and ERP. Try the demos, or ask for POS, clinic, school and CRM software.',
+      'MultiStore for businesses with several shops, Cleanso laundry software, a bakery system and ERP. Try the demos, or ask for POS, clinic, school and CRM software.',
   },
   '/enitexa.ai/work': {
     title: 'Portfolio: Apps, Websites and Platforms | Enitexa.Ai',
@@ -56,10 +56,55 @@ export const enitexaSeo = {
     description:
       'Free tutorials in HTML, JavaScript, React, Python, Java, SQL and more, with in-depth guides, interview questions and career roadmaps.',
   },
-  '/enitexa.ai/products/orders': {
-    title: 'Shop and Admin Apps for Multi-Branch Business | Enitexa.Ai',
+  '/enitexa.ai/multistore': {
+    title: 'Multi-Store Management Software India | Enitexa MultiStore',
     description:
-      'Two Android apps to manage your business: shops send orders, you control products, stock, staff and sales. Optional website and CMS.',
+      'Multi-store management software with two apps: shops send orders, and you manage products, prices and sales. Try the live demo and see prices.',
+  },
+  '/enitexa.ai/multistore/shop-app': {
+    title: 'Shop Ordering App for Branches | Enitexa MultiStore',
+    description:
+      'The Shop app lets every branch order from the main store in a few taps, even offline. No prices shown, and the order can be tracked to the end.',
+  },
+  '/enitexa.ai/multistore/admin-app': {
+    title: 'Multi-Branch Admin App for Owners | Enitexa MultiStore',
+    description:
+      'See orders from every shop, the total to prepare, products, prices, sales and profit margin in one Android app made for the owner.',
+  },
+  '/enitexa.ai/multistore/features': {
+    title: 'Multi-Store Software Features, Full List | MultiStore',
+    description:
+      'Every MultiStore feature in one list: ordering, preparation totals, special prices, reports, security and optional modules such as inventory.',
+  },
+  '/enitexa.ai/multistore/demo': {
+    title: 'Multi-Store Software Live Demo in Your Browser | MultiStore',
+    description:
+      'Use both apps in your browser. Send an order from the Shop app and watch it arrive in the Admin app. Sample data, and no sign-up.',
+  },
+  '/enitexa.ai/multistore/businesses': {
+    title: 'Branch Ordering for Bakery, Grocery, Kitchens | MultiStore',
+    description:
+      'How bakeries, supermarkets, central kitchens, wholesalers, textile and medical shops use MultiStore, with sample orders for each trade.',
+  },
+  '/enitexa.ai/multistore/pricing': {
+    title: 'Multi-Store Management Software Price | Enitexa MultiStore',
+    description:
+      'MultiStore prices: monthly, yearly or a one-time licence for up to 3, 10 or 25 shops. Work out your total, with or without a website.',
+  },
+  '/enitexa.ai/multistore/start': {
+    title: 'How to Start with MultiStore: Setup Plan | Enitexa.Ai',
+    description:
+      'From the first demo to every shop in about three weeks: what we need from you, what you receive, and how data and support work.',
+  },
+  '/enitexa.ai/multistore/questions': {
+    title: 'Multi-Store Software Questions Answered | MultiStore',
+    description:
+      'Answers about shops, prices, phones, offline use, GST, setup time, payment, data ownership and what happens if you stop using MultiStore.',
+  },
+  '/enitexa.ai/multistore/order': {
+    title: 'Order Enitexa MultiStore: Choose Your Plan',
+    description:
+      'Choose a plan and send your order request. Nothing is paid on this page. We confirm the plan and price with you in writing first.',
   },
   '/enitexa.ai/products/bakery': {
     title: 'Bakery Management System with POS, Live Demo | Enitexa.Ai',
@@ -358,7 +403,7 @@ export const SITE = 'https://sarangrajan.in';
 export const pageUrl = (path) => `${SITE}${path.replace(/\/+$/, '')}/`;
 export const canonicalUrl = (path) => pageUrl(enitexaSeo[path]?.canonical || path);
 
-const CRUMBS = { services: 'Services', products: 'Products', work: 'Work', learning: 'Learning', saas: 'SaaS platform' };
+const CRUMBS = { services: 'Services', products: 'Products', work: 'Work', learning: 'Learning', saas: 'SaaS platform', multistore: 'Enitexa MultiStore' };
 const ORG = `${SITE}/enitexa.ai/#organization`;
 
 /** Structured data for one page: the company, the page, its breadcrumb and, on service pages, the service. */

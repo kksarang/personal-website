@@ -30,7 +30,7 @@ const TotalsDemo = () => {
                     </div>
                 ))}
             </div>
-            <div className="ms-dark rounded-2xl p-6" aria-live="polite">
+            <div className="ms-dark rounded-2xl border border-ex-line p-6" aria-live="polite">
                 <h3 className="text-xl font-bold">Total to prepare</h3>
                 <dl className="mt-3">
                     {rows.map(([name, list]) => (

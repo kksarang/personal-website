@@ -46,7 +46,7 @@ const Header = () => {
                 </div>
                 <div className="ml-auto flex items-center gap-2">
                     <button type="button" onClick={() => setDark(!dark)} className={`${icon} max-sm:hidden`} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}</button>
-                    <Btn to={`${M}/order`} variant="ghost" size="sm" className="max-md:hidden">Order</Btn>
+                    <span className="max-md:hidden"><Btn to={`${M}/order`} variant="ghost" size="sm">Order</Btn></span>
                     <Btn to={`${M}/demo`} size="sm">Live demo</Btn>
                     <button type="button" onClick={() => setOpen(!open)} className={`${icon} xl:hidden`} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
                 </div>

@@ -190,3 +190,16 @@ export const faqGroups = [
         ['Can we move from monthly to yearly?', 'Yes, at any renewal. Your shops and data stay as they are.'],
     ] },
 ];
+
+/** Who can do what, when the staff roles module is switched on. */
+export const roleNames = ['Owner', 'Shop manager', 'Preparation', 'Shop staff', 'Delivery'];
+export const roles = [
+    ['Place an order', [1, 1, 0, 1, 0]],
+    ['Prepare an order', [1, 1, 1, 0, 0]],
+    ['Update a delivery', [1, 1, 0, 0, 1]],
+    ['Cancel or refund', [1, 1, 0, 0, 0]],
+    ['Change stock', [1, 1, 0, 0, 0]],
+    ['See sales reports', [1, 1, 0, 0, 0]],
+    ['Change the product list', [1, 0, 0, 0, 0]],
+    ['See costs and profit', [1, 0, 0, 0, 0]],
+];

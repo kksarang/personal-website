@@ -2,38 +2,9 @@ import React, { useEffect } from 'react';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import Lenis from 'lenis';
 import KksystemsNavbar from '../components/KkSystems/KksystemsNavbar';
+import ScrollToSection from '../components/KkSystems/ScrollToSection';
 import EnitexaMark from '../components/KkSystems/EnitexaMark';
 import { Btn, Container } from '../components/KkSystems/kit';
-
-const ScrollToSection = () => {
-    const { pathname, hash } = useLocation();
-
-    useEffect(() => {
-        if (hash) {
-            const raw = hash.replace('#', '').trim();
-            if (!raw) return;
-            const element = document.getElementById(raw);
-            const apply = () => {
-                if (!element) return;
-                const headerReserve =
-                    typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches ? 104 : 96;
-                const y = element.getBoundingClientRect().top + window.scrollY - headerReserve;
-                if (window.__lenis) {
-                    window.__lenis.scrollTo(Math.max(0, y), { immediate: true });
-                } else {
-                    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-                }
-            };
-            requestAnimationFrame(() => requestAnimationFrame(apply));
-        } else if (window.__lenis) {
-            window.__lenis.scrollTo(0, { immediate: true });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'auto' });
-        }
-    }, [pathname, hash]);
-
-    return null;
-};
 
 /* App-like routes (dashboards/demos) keep native scrolling for nested panes */
 const isAppRoute = (pathname) =>
@@ -79,7 +50,7 @@ const FOOTER_LINKS = [
     {
         title: 'Products',
         links: [
-            { label: 'Shop and Admin apps', to: '/enitexa.ai/products/orders' },
+            { label: 'MultiStore', to: '/enitexa.ai/multistore' },
             { label: 'ERP', to: '/enitexa.ai/solutions/erp' },
             { label: 'Cleanso', to: '/enitexa.ai/cleanso' },
             { label: 'Bakery system', to: '/enitexa.ai/products/bakery' },

@@ -47,7 +47,7 @@ const SERVICE_GROUPS = [
     },
 ];
 
-const MAIN_PRODUCT = products.find((p) => p.id === 'orders');
+const MAIN_PRODUCT = products.find((p) => p.id === 'multistore');
 const HOME_PRODUCTS = ['bakery', 'infopark'].map((id) => products.find((p) => p.id === id));
 const PICTURED = ['new-scotland-tours', 'nexus-playzone', 'holybro-qatar', 'infopark-daily-app', 'hn-perfumes', 'resumex'].map((slug) => portfolio.find((p) => p.slug === slug));
 const LISTED = ['kk-traveler', 'kkcars', 'kkr-group', 'duotrack', 'activity-tracker', 'expenser-app'].map((slug) => portfolio.find((p) => p.slug === slug));

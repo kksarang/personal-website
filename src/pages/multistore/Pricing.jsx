@@ -14,7 +14,7 @@ export default function Pricing() {
             <Section tint><PriceTable calculator /></Section>
             <Section>
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-                    <div className="lg:col-span-8">
+                    <div className="min-w-0 lg:col-span-8">
                         <h2 className="text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">Which way to pay suits you?</h2>
                         <div className="mt-10 overflow-x-auto">
                             <table className="w-full min-w-[44rem] border-t-2 border-ex-ink text-left">

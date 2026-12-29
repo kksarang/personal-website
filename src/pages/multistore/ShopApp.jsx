@@ -5,11 +5,11 @@ import { Btn, CheckList, PhoneFrame, SectionHead } from '../../components/KkSyst
 import { flow, M, shopFeatures, shopScreens } from '../../data/multistore';
 
 const DETAILS = [
-    ['Six taps for a normal order', 'Three products, checkout, place the order, done. Pictures help new staff, and a number can be typed for large quantities.'],
+    ['A few taps for a normal order', 'Pick the products, check the list, place the order. Pictures help new staff, and a number can be typed for large quantities.'],
     ['No phone calls to check', 'The order shows Pending, In progress or Completed. The shop knows when the goods are coming.'],
     ['It keeps working offline', 'With no connection, the order waits on the phone under Sync. It goes by itself when the internet is back.'],
     ['The owner’s numbers stay private', 'The Shop app has no prices, no sales and no profit. Staff see products and quantities only.'],
-    ['It learns nothing you do not know, but it reminds you', 'A weekly summary shows usual items that are not ordered yet, and items going up or down.'],
+    ['It reminds you', 'A weekly summary shows usual items that are not ordered yet, and items going up or down.'],
 ];
 
 export default function ShopApp() {

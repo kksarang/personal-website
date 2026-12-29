@@ -1,7 +1,7 @@
 /** Prices for Enitexa MultiStore, in rupees before tax. Change them here; every page follows. */
 export const plans = [
     { id: 'starter', name: 'Starter', shops: 3, text: 'For a main store with its first shops.', month: 2499, year: 24990, once: 119000, care: 23800 },
-    { id: 'growth', name: 'Growth', shops: 10, text: 'For a business that opens new shops every year.', month: 4999, year: 49990, once: 199000, care: 39800 },
+    { id: 'growth', name: 'Growth', shops: 10, text: 'For a business opening new shops.', month: 4999, year: 49990, once: 199000, care: 39800 },
     { id: 'chain', name: 'Chain', shops: 25, text: 'For a chain with managers in every area.', month: 8999, year: 89990, once: 349000, care: 69800 },
 ];
 export const SETUP_MONTHLY = 9999;

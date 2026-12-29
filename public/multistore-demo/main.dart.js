@@ -135536,7 +135536,7 @@ this.f=p
 o=p}return o},
 E(a){return A.arD(A.CR(A.Ed(new A.aXC(this)),B.zQ,!0),B.aF)}}
 A.aXC.prototype={
-$2(a,b){var s,r,q,p="Shop app",o="Admin app",n=null,m=b.b,l=m>=760,k=l?72:76,j=b.d-k,i=B.n.aA(l?(m-60)/2:m-24,280,400)
+$2(a,b){var s,r,q,p="Shop app",o="Admin app",n=null,m=b.b,l=m>=760,k=l?72:76,j=b.d-k,i=B.n.aA(l?(m-60)/2:m-8,280,400)
 m=new A.aXE(i,j,a)
 k=this.a
 s=new A.aXD(k,l,i,b)
@@ -161106,7 +161106,7 @@ $.l8=B.aQ0
 $.l7=B.aU4
 $.Ou=B.aGb
 $.a4M=B.bb8
-$.bs9="9800000000"
+$.bs9="9995254290"
 $.zA=0
 $.bGc=A.q(t.S,A.a4("bVp"))
 $.bPh=A.q(A.a4("Cs"),A.a4("Kn<~>"))
