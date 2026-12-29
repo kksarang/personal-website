@@ -36,6 +36,7 @@ export default function WorkDetails() {
         { label: 'Platform', value: project.appDetails?.platform || 'Web / Mobile' },
         { label: 'Availability', value: project.appDetails?.availability || 'Private / Client Usage' },
         { label: 'Core Stack', value: project.appDetails?.techStack || (project.technologies || []).slice(0, 2).join(' + ') || 'Custom Stack' },
+        ...(project.appDetails?.role ? [{ label: 'Our role', value: project.appDetails.role }] : []),
     ];
 
     return (

@@ -58,6 +58,19 @@ const extraProjects = [
         techStack: ['Flutter', 'Dart', 'Firebase', 'Riverpod'],
     },
     {
+        id: 'ex-santhosh',
+        title: 'Santhosh Bakery',
+        slug: 'santhosh-bakery',
+        description: 'Two Android apps that connect a bakery with its shops. Shops order from the phone, and the bakery knows exactly what to make.',
+        github: '#',
+        appDetails: { category: 'Mobile app', platform: 'Android', availability: 'Private build', techStack: 'Flutter + Supabase', role: 'Design and development' },
+        overview: 'Santhosh Bakery is an ordering system for a bakery and its shops. Shops send their orders from the Shop app, and the bakery sees them at once in the Admin app. The screens shown here use sample data.',
+        problem: 'Each shop sends its own order. The bakery then has to add them all up by hand to know how much of each item to make.',
+        solution: 'Shop app: choose products, set the quantity and time, and send the order.\n\nAdmin app: all shops, orders, products and prices in one place, with every order added up item by item.',
+        features: ['Separate login for each shop', 'Order stages: Pending, In progress, Completed', '“Total to make”: every order added up, item by item', 'Prices and sales visible only to the owner', 'Order PDF to download or share', 'Sales, profit margin and improvement tips', 'WhatsApp button between shop and bakery'],
+        techStack: ['Flutter', 'Supabase', 'Firebase'],
+    },
+    {
         id: 'ex-kkcars',
         title: 'KKCARS',
         slug: 'kkcars',
@@ -147,7 +160,7 @@ const extraProjects = [
     },
 ];
 
-const LEAD = ['infopark-daily', 'new-scotland-tours', 'nexus-playzone', 'holybro-qatar', 'kk-traveler', 'infopark-daily-app', 'resumex', 'kkcars', 'hn-perfumes', 'kkr-group', 'duotrack', 'activity-tracker', 'expenser-app', 'travacations', 'clinic-directory', 'sarang-connect'];
+const LEAD = ['infopark-daily', 'santhosh-bakery', 'new-scotland-tours', 'nexus-playzone', 'holybro-qatar', 'kk-traveler', 'infopark-daily-app', 'resumex', 'kkcars', 'hn-perfumes', 'kkr-group', 'duotrack', 'activity-tracker', 'expenser-app', 'travacations', 'clinic-directory', 'sarang-connect'];
 const rank = (slug) => {
     const i = LEAD.indexOf(slug);
     return i === -1 ? LEAD.length : i;

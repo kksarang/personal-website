@@ -17,6 +17,7 @@ export const workShots = {
     'activity-tracker': { phones: ['/assets/work/activity.webp', '/assets/work/activity-2.webp'], color: '#efb8a2' },
     'clinic-directory': { phones: ['/assets/work/clinic.webp', '/assets/work/clinic-2.webp'], color: '#2a8c9e' },
     'sarang-connect': { phones: ['/assets/work/connect.webp', '/assets/work/connect-2.webp'], color: '#1d5c22' },
+    'santhosh-bakery': { phones: ['/assets/work/santhosh.webp', '/assets/work/santhosh-2.webp'], color: '#f3b48c' },
     duotrack: { phones: ['/assets/work/duotrack.webp', '/assets/work/duotrack-2.webp'], color: '#4b3fd6' },
 };
 
@@ -32,6 +33,7 @@ export const workGallery = {
     'hn-perfumes': { desktop: true, shots: [['/assets/work/gallery/perfume-2.webp', 'Brand story'], ['/assets/work/gallery/perfume-3.webp', 'Three-step checkout']] },
     'infopark-daily-app': { shots: [['/assets/work/infopark-app-2.webp', 'Welcome'], ['/assets/work/gallery/ipapp-1.webp', 'Introduction'], ['/assets/work/infopark-app.webp', 'Resume templates'], ['/assets/work/gallery/ipapp-2.webp', 'Sign in']] },
     'resumex': { shots: [['/assets/work/gallery/resumex-1.webp', 'Introduction'], ['/assets/work/gallery/resumex-2.webp', 'Create an account'], ['/assets/work/resumex.webp', 'Home'], ['/assets/work/gallery/resumex-3.webp', 'Saved resumes']] },
+    'santhosh-bakery': { shots: [['/assets/work/gallery/santhosh-1.webp', 'Shop: home'], ['/assets/work/santhosh-2.webp', 'Shop: new order'], ['/assets/work/gallery/santhosh-2.webp', 'Shop: order progress'], ['/assets/work/santhosh.webp', 'Admin: today’s sales and orders'], ['/assets/work/gallery/santhosh-3.webp', 'Admin: orders by shop'], ['/assets/work/gallery/santhosh-4.webp', 'Admin: total to make'], ['/assets/work/gallery/santhosh-5.webp', 'Admin: products and prices'], ['/assets/work/gallery/santhosh-6.webp', 'Admin: sales and profit']] },
     'duotrack': { shots: [['/assets/work/duotrack.webp', 'Choose a module'], ['/assets/work/gallery/duotrack-1.webp', 'Monthly expenses'], ['/assets/work/gallery/duotrack-2.webp', 'New entry'], ['/assets/work/duotrack-2.webp', 'Today’s habits'], ['/assets/work/gallery/duotrack-3.webp', 'New habit'], ['/assets/work/gallery/duotrack-4.webp', 'Overview']] },
     'activity-tracker': { shots: [['/assets/work/activity.webp', 'Wallet'], ['/assets/work/gallery/activity-1.webp', 'Daily budget'], ['/assets/work/gallery/activity-2.webp', 'Analytics'], ['/assets/work/gallery/activity-3.webp', 'Budget by category'], ['/assets/work/gallery/activity-4.webp', 'Add an expense'], ['/assets/work/activity-2.webp', 'Split a bill'], ['/assets/work/gallery/activity-5.webp', 'New group']] },
     'sarang-connect': { shots: [['/assets/work/gallery/connect-1.webp', 'Welcome'], ['/assets/work/connect-2.webp', 'Sign in'], ['/assets/work/gallery/connect-2.webp', 'Create an account'], ['/assets/work/connect.webp', 'Contacts']] },

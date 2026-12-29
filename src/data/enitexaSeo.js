@@ -151,6 +151,11 @@ export const enitexaSeo = {
     description:
       'A Flutter resume builder app with more than 100 templates, live preview and PDF export. See the screens and features built by Enitexa.Ai.',
   },
+  '/enitexa.ai/work/santhosh-bakery': {
+    title: 'Santhosh Bakery, Shop Ordering App | Enitexa.Ai',
+    description:
+      'Two Flutter apps for a bakery and its shops: phone orders, one list of what to make, order PDFs and sales reports for the owner.',
+  },
   '/enitexa.ai/work/duotrack': {
     title: 'DuoTrack, Expense and Habit Tracker App | Enitexa.Ai',
     description:
